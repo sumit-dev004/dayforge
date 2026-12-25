@@ -31,7 +31,3 @@ An offline-first personal life, mind, and study companion built as a single-file
    ```bash
    mkdir dayforge-win && cd dayforge-win
    npm create tauri-app@latest
-
-
-
-   
