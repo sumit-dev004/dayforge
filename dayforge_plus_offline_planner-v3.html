@@ -436,7 +436,7 @@ body.minimal-interface{background:var(--bg)}
         </div>
         <div class="task-list" id="dashTasks"></div>
         <div class="add-row">
-          <input id="newTask" placeholder="What would make today feel complete?">
+          <input id="newTask" placeholder="Add a task">
           <select id="newTaskType"><option>Task</option></select>
           <select id="newTaskArea"><option>Study</option><option>Health</option><option>Work</option><option>Finances</option><option>Home</option></select>
           <button class="btn primary" id="addTaskBtn">Add</button>
@@ -448,7 +448,7 @@ body.minimal-interface{background:var(--bg)}
       </div>
 
       <div class="card">
-        <div class="card-head"><h3>How are you feeling today?</h3><span class="tag sage">CHECK-IN</span></div>
+        <div class="card-head"><h3>Daily check-in</h3><span class="tag sage">CHECK-IN</span></div>
         <div class="mood-grid" id="moodGrid" style="margin-bottom:12px">
           <button class="mood" data-mood="Great"><small>Great</small></button>
           <button class="mood" data-mood="Good"><small>Good</small></button>
@@ -457,7 +457,7 @@ body.minimal-interface{background:var(--bg)}
           <button class="mood" data-mood="Tough"><small>Tough</small></button>
         </div>
         <div class="field"><label>Energy level</label><select id="energy"><option value="">Select energy</option><option>High</option><option>Balanced</option><option>Low</option></select></div>
-        <div class="field"><label>Evening / daily reflection</label><textarea id="dailyNote" placeholder="A win you're proud of, a lesson learned, or what matters tomorrow…"></textarea></div>
+        <div class="field"><label>Note</label><textarea id="dailyNote" placeholder="Add a note about today"></textarea></div>
         <button class="btn sage" id="saveCheckin">Save Check-in</button>
       </div>
     </div>
@@ -854,7 +854,7 @@ body.minimal-interface{background:var(--bg)}
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 // Core utilities
@@ -897,10 +897,12 @@ function normalizeState(data){
   const defaults=defaultState();
   if(!data||typeof data!=='object'||Array.isArray(data))return defaults;
   const objectOrEmpty=value=>value&&typeof value==='object'&&!Array.isArray(value)?value:{};
-  const normalizedHabits=Array.isArray(data.habits)?data.habits.map((habit,index)=>({
+  const records=value=>Array.isArray(value)?value.filter(item=>item&&typeof item==='object'&&!Array.isArray(item)):[];
+  const topics=objectOrEmpty(data.topics);
+  const normalizedHabits=records(data.habits).map((habit,index)=>({
     ...objectOrEmpty(habit),
     id:String(objectOrEmpty(habit).id||'habit-'+(index+1))
-  })):defaults.habits;
+  }));
   const normalized={
     ...defaults,
     ...data,
@@ -908,14 +910,17 @@ function normalizeState(data){
     profile:{...defaults.profile,...objectOrEmpty(data.profile)},
     student:{...defaults.student,...objectOrEmpty(data.student)},
     habits:normalizedHabits,
-    routines:Array.isArray(data.routines)?data.routines:defaults.routines,
-    goals:Array.isArray(data.goals)?data.goals:defaults.goals,
-    study:Array.isArray(data.study)?data.study:defaults.study,
-    topics:objectOrEmpty(data.topics),
-    mocks:Array.isArray(data.mocks)?data.mocks:defaults.mocks,
-    errors:Array.isArray(data.errors)?data.errors:defaults.errors,
-    memories:Array.isArray(data.memories)?data.memories:defaults.memories,
-    reminders:Array.isArray(data.reminders)?data.reminders:defaults.reminders,
+    routines:records(data.routines),
+    goals:records(data.goals),
+    study:records(data.study),
+    topics:Object.keys(topics).reduce((result,subject)=>{
+      result[subject]=records(topics[subject]);
+      return result;
+    },{}),
+    mocks:records(data.mocks),
+    errors:records(data.errors),
+    memories:records(data.memories),
+    reminders:records(data.reminders),
     days:objectOrEmpty(data.days)
   };
   if(['The Builder','The Scholar','The Explorer','The Strategist'].includes(normalized.profile.class)){
@@ -931,7 +936,10 @@ function normalizeState(data){
     const record=objectOrEmpty(normalized.days[date]);
     normalized.days[date]={
       ...record,
-      tasks:Array.isArray(record.tasks)?record.tasks:[],
+      tasks:records(record.tasks).map(task=>({
+        ...task,
+        type:task.type==='Quest'?'Task':task.type||'Task'
+      })),
       habits:Object.entries(objectOrEmpty(record.habits)).reduce((habits,[key,value])=>{
         const migratedId=/^\d+$/.test(key)&&normalizedHabits[Number(key)]
           ?normalizedHabits[Number(key)].id:key;
@@ -1153,7 +1161,12 @@ function renderDashboard(){
   $('#sealNowBtn').disabled=locked(today());
   $('#sealNowBtn').textContent=locked(today())?'Today Archived':'Archive Today';
 
-  $$('.mood').forEach(b=>{b.classList.toggle('selected',b.dataset.mood===r.mood);b.disabled=locked(today())});
+  $$('.mood').forEach(b=>{
+    const selected=b.dataset.mood===r.mood;
+    b.classList.toggle('selected',selected);
+    b.setAttribute('aria-pressed',String(selected));
+    b.disabled=locked(today());
+  });
   $('#energy').value=r.energy||'';$('#energy').disabled=locked(today());
   $('#dailyNote').value=r.note||'';$('#dailyNote').disabled=locked(today());
   $('#saveCheckin').disabled=locked(today());
@@ -1670,7 +1683,11 @@ $('#addTaskBtn').onclick=addTask;
 $('#newTask').addEventListener('keydown',e=>{if(e.key==='Enter')addTask()});
 $$('.mood').forEach(b=>b.onclick=()=>{if(locked(today()))return;rec().mood=b.dataset.mood;save();renderDashboard()});
 $('#saveCheckin').onclick=()=>{if(locked(today()))return;rec().energy=$('#energy').value;rec().note=$('#dailyNote').value;save();notify('Check-in saved. Rest well!')};
-$('#sealNowBtn').onclick=()=>{if(locked(today()))return;rec().sealed=true;rec().sealedAt=Date.now();save();render();notify('Today archived')};
+$('#sealNowBtn').onclick=()=>{
+  if(locked(today()))return;
+  if(!confirm('Archive today? Archived days are read-only.'))return;
+  rec().sealed=true;rec().sealedAt=Date.now();save();render();notify('Today archived');
+};
 
 // Planner Events
 $('#calPrevBtn').onclick=()=>{calViewDate.setDate(1);calViewDate.setMonth(calViewDate.getMonth()-1);renderPlanner()};
@@ -1787,6 +1804,7 @@ $('#importFile').onchange=async e=>{
   try{
     const x=JSON.parse(await f.text());
     if(!x||typeof x!=='object'||!x.days||typeof x.days!=='object'||Array.isArray(x.days))throw Error('Invalid backup structure');
+    if(!confirm('Replace the current Dayforge data with this backup?'))return;
     const previous=state;
     state=normalizeState(x);
     if(!save()){state=previous;return}
