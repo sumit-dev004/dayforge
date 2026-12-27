@@ -177,6 +177,29 @@ input:focus,select:focus,textarea:focus{
   padding:7px 14px;border-radius:99px;font-size:12px;font-weight:600;
 }
 .pill-tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.planning-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 14px}
+.planning-panel{display:none}
+.planning-panel.active{display:block;animation:fadeUp .2s ease}
+.planner-date-control{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;margin:0 0 14px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.planner-date-control label{font-size:12px;font-weight:700}
+.planner-date-control input{width:auto}
+.history-layout{align-items:start}
+.history-list{max-height:65vh;overflow:auto}
+.history-day{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;padding:11px 3px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink)}
+.history-day span:first-child{display:grid;gap:3px}
+.history-day small,.history-preview-row small{display:block;color:var(--muted);font-size:11px}
+.history-day:hover{color:var(--accent)}
+.history-preview{font-size:13px}
+.history-preview-list{margin-top:12px}
+.report-category{margin-top:14px}
+.report-category-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px}
+.report-category-heading h4{margin:0;font-size:11px;color:var(--sage);text-transform:uppercase;letter-spacing:.8px}
+.report-category-heading span{font-size:10px;color:var(--muted)}
+.report-category .excel-table{min-width:520px}
+.report-category .excel-table td{white-space:pre-wrap;overflow-wrap:anywhere}
+.history-preview-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.history-preview-row>span:first-child{min-width:0;overflow-wrap:anywhere}
+.history-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
 
 /* Tasks */
 .task-list{display:grid;gap:8px}
@@ -297,6 +320,7 @@ input:focus,select:focus,textarea:focus{
 }
 .summary-report h2{font-family:var(--serif);margin:0 0 4px;font-size:20px;color:var(--accent)}
 .summary-report h4{margin:15px 0 6px;font-size:11px;color:var(--sage);text-transform:uppercase;letter-spacing:.8px}
+.summary-report .report-category-heading h4{margin:0}
 .memory-item{padding:12px 0;border-bottom:1px dashed var(--line)}
 .memory-item:last-child{border:0}
 .memory-item img{display:block;max-width:100%;max-height:190px;border-radius:12px;margin-top:8px;border:1px solid var(--line)}
@@ -349,6 +373,7 @@ body.minimal-interface{background:var(--bg)}
 @media print{
   body{background:#fff !important}
   .sidebar,.topbar,.period-bar,.no-print,.gentle-note{display:none !important}
+  body.printing-report .app{display:none !important}
   .app{display:block}
   main{padding:0;max-width:100%}
   .card,.summary-report,.sheet-wrap{box-shadow:none !important;border:1px solid #ddd !important}
@@ -384,22 +409,14 @@ body.minimal-interface{background:var(--bg)}
   <div>
     <div class="nav-label">YOUR SPACE</div>
     <nav>
-      <button class="nav-btn active" data-view="dashboard">Today</button>
-      <button class="nav-btn" data-view="planner">Planner</button>
-      <button class="nav-btn" data-view="sheet">Activity</button>
-      <button class="nav-btn" data-view="habits">Habits</button>
-      <button class="nav-btn" data-view="goals">Goals</button>
-      <button class="nav-btn" data-view="student">Study</button>
-      <button class="nav-btn" data-view="analytics">Reports</button>
-      <button class="nav-btn" data-view="archive">Archive</button>
-      <button class="nav-btn" data-view="memories">Memories</button>
-      <button class="nav-btn" data-view="settings">Settings</button>
+      <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+      <button class="nav-btn" data-view="planner">Planning</button>
+      <button class="nav-btn" data-view="journal">Journal</button>
+      <button class="nav-btn" data-view="history">History</button>
     </nav>
   </div>
   <div class="sidebar-bottom">
-    <div class="offline">Saved locally · Archive at midnight</div>
-    <button class="btn sm primary" id="exportExcelGlobal">Export Excel (.xls)</button>
-    <button class="btn sm" id="exportPdfGlobal">Export PDF report</button>
+    <div class="offline">Saved locally · Previous days are read-only</div>
   </div>
 </aside>
 
@@ -415,61 +432,31 @@ body.minimal-interface{background:var(--bg)}
     </div>
     <div class="top-actions">
       <span class="tag sage" id="upcomingBadge">0 upcoming plans</span>
-      <button class="btn primary" id="sealNowBtn">Archive Today</button>
     </div>
   </header>
 
-  <!-- DASHBOARD (Today) -->
-  <section class="view active" id="view-dashboard">
-    <div class="grid four-col" style="margin-bottom:16px">
-      <div class="card metric warm"><div class="muted tiny">TASKS</div><div class="metric-value" id="dTaskPct">0%</div><div class="progress"><span id="dTaskBar"></span></div><div class="metric-label" id="dTaskCount">0 / 0 done</div></div>
-      <div class="card metric sage"><div class="muted tiny">DAILY HABITS</div><div class="metric-value" id="dHabitPct">0%</div><div class="progress sage"><span id="dHabitBar"></span></div><div class="metric-label" id="dHabitCount">0 / 0 done</div></div>
-      <div class="card metric"><div class="muted tiny">STUDY FOCUS TODAY</div><div class="metric-value" id="dStudyTime">0m</div><div class="metric-label" id="dStudySub">Logged focus time</div></div>
-      <div class="card metric"><div class="muted tiny">ARCHIVED DAYS</div><div class="metric-value" id="dArchivedCount">0</div><div class="metric-label">Total archived</div></div>
-    </div>
-
-    <div class="grid two-col">
-      <div class="card">
-        <div class="card-head">
-          <h3>Today's Tasks</h3>
-          <span class="tag warm" id="dLockTag">OPEN</span>
-        </div>
-        <div class="task-list" id="dashTasks"></div>
-        <div class="add-row">
-          <input id="newTask" placeholder="Add a task">
-          <select id="newTaskType"><option>Task</option></select>
-          <select id="newTaskArea"><option>Study</option><option>Health</option><option>Work</option><option>Finances</option><option>Home</option></select>
-          <button class="btn primary" id="addTaskBtn">Add</button>
-        </div>
-        <div class="habit-row" style="margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;border-bottom:0">
-          <span class="tiny muted">Want to schedule something for tomorrow or next week?</span>
-          <button class="btn sm sage" onclick="go('planner')">Plan Future →</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-head"><h3>Daily check-in</h3><span class="tag sage">CHECK-IN</span></div>
-        <div class="mood-grid" id="moodGrid" style="margin-bottom:12px">
-          <button class="mood" data-mood="Great"><small>Great</small></button>
-          <button class="mood" data-mood="Good"><small>Good</small></button>
-          <button class="mood" data-mood="Okay"><small>Okay</small></button>
-          <button class="mood" data-mood="Low"><small>Low</small></button>
-          <button class="mood" data-mood="Tough"><small>Tough</small></button>
-        </div>
-        <div class="field"><label>Energy level</label><select id="energy"><option value="">Select energy</option><option>High</option><option>Balanced</option><option>Low</option></select></div>
-        <div class="field"><label>Note</label><textarea id="dailyNote" placeholder="Add a note about today"></textarea></div>
-        <button class="btn sage" id="saveCheckin">Save Check-in</button>
-      </div>
-    </div>
-  </section>
+  <section class="view active" id="view-dashboard"><div id="dashboardAnalytics"></div></section>
 
   <!-- FUTURE PLANNER (New full JavaScript calendar + upcoming days planner) -->
   <section class="view" id="view-planner">
     <div class="page-heading">
-      <div class="eyebrow">LOOK AHEAD</div>
-      <h1>Future Days Planner</h1>
-      <p>Plan tasks, study blocks, and notes for upcoming days.</p>
+      <div class="eyebrow">PLAN AND PREPARE</div>
+      <h1>Planning</h1>
+      <p>Choose a day, then organize tasks, habits, routines, goals, and study sessions.</p>
     </div>
+    <div class="planning-tabs" id="planningTabs">
+      <button class="pill-tab active" data-plan-panel="day">Day plan</button>
+      <button class="pill-tab" data-plan-panel="habits">Habits & routines</button>
+      <button class="pill-tab" data-plan-panel="goals">Goals</button>
+      <button class="pill-tab" data-plan-panel="student">Study planner</button>
+    </div>
+    <div id="planningPanels">
+    <div class="planning-panel active" id="planningPanel-day">
+      <div class="planner-date-control">
+        <label for="plannerDatePicker">Plan for</label>
+        <input type="date" id="plannerDatePicker">
+        <span class="tiny muted">Past days are read-only.</span>
+      </div>
 
     <!-- Quick 7-day upcoming strip -->
     <div class="upcoming-strip" id="upcomingStrip"></div>
@@ -537,10 +524,15 @@ body.minimal-interface{background:var(--bg)}
       </div>
       <div id="upcomingQueueList"></div>
     </div>
+    </div>
+    <div class="planning-panel" id="planningPanel-habits"></div>
+    <div class="planning-panel" id="planningPanel-goals"></div>
+    <div class="planning-panel" id="planningPanel-student"></div>
+    </div>
   </section>
 
   <!-- EXCEL SHEET VIEW -->
-  <section class="view" id="view-sheet">
+  <section class="view" id="view-history">
     <div class="page-heading">
       <div class="eyebrow">SPREADSHEET FORMAT</div>
       <h1>Tasks & Habits</h1>
@@ -658,14 +650,14 @@ body.minimal-interface{background:var(--bg)}
       </div>
     </div>
     <div class="grid four-col" style="margin-bottom:16px">
-      <div class="card metric warm"><div class="muted tiny">STUDY TODAY</div><div class="metric-value" id="studyToday">0m</div></div>
+      <div class="card metric warm"><div class="muted tiny">STUDY TIME</div><div class="metric-value" id="studyToday">0m</div></div>
       <div class="card metric"><div class="muted tiny">AVG FOCUS QUALITY</div><div class="metric-value" id="studyQualityAvg">—</div></div>
       <div class="card metric sage"><div class="muted tiny">TOPICS DONE</div><div class="metric-value" id="topicsDone">0</div></div>
       <div class="card metric"><div class="muted tiny">MOCK AVG</div><div class="metric-value" id="mockAverage">—</div></div>
     </div>
     <div class="grid two-col">
       <div class="card">
-        <div class="card-head"><h3>Study Session Log</h3><span class="tag">FOCUS</span></div>
+        <div class="card-head"><h3>Study sessions</h3><span class="tag" id="studyDayLabel">FOCUS</span></div>
         <div class="grid two-col">
           <div class="field"><label>Subject</label><select id="studySubject"></select></div>
           <div class="field"><label>Topic</label><input id="studyTopic" placeholder="Chapter name"></div>
@@ -674,7 +666,8 @@ body.minimal-interface{background:var(--bg)}
           <div class="field"><label>Minutes</label><input id="studyMinutes" type="number" min="1" value="60"></div>
           <div class="field"><label>Quality (1-5)</label><select id="studyQuality"><option value="5">5 · Deep</option><option value="4">4 · High</option><option value="3" selected>3 · Okay</option><option value="2">2 · Low</option><option value="1">1 · Poor</option></select></div>
         </div>
-        <button class="btn primary" id="logStudy">＋ Log Session</button>
+        <div class="field"><label for="studyTime">Start time (optional)</label><input type="time" id="studyTime"></div>
+        <button class="btn primary" id="logStudy">Schedule study session</button>
         <div id="studyLog" style="margin-top:10px"></div>
       </div>
 
@@ -738,7 +731,7 @@ body.minimal-interface{background:var(--bg)}
 
     <div class="grid four-col" style="margin-bottom:16px">
       <div class="card metric warm"><div class="muted tiny">ITEMS COMPLETED</div><div class="metric-value" id="anDone">0</div><div class="metric-label" id="anTotal">of 0 total</div></div>
-      <div class="card metric sage"><div class="muted tiny">COMPLETION RATE</div><div class="metric-value" id="anRate">0%</div><div class="metric-label">Tasks and habits</div></div>
+      <div class="card metric sage"><div class="muted tiny">COMPLETION RATE</div><div class="metric-value" id="anRate">0%</div><div class="metric-label">Tasks, habits, routines, and study</div></div>
       <div class="card metric"><div class="muted tiny">STUDY HOURS</div><div class="metric-value" id="anStudy">0h</div><div class="metric-label" id="anFocusQ">Focus avg —</div></div>
       <div class="card metric warm"><div class="muted tiny">AVG MOCK SCORE</div><div class="metric-value" id="anMock">—</div><div class="metric-label" id="anMockCount">0 tests</div></div>
     </div>
@@ -788,8 +781,26 @@ body.minimal-interface{background:var(--bg)}
   </section>
 
   <!-- MEMORIES -->
-  <section class="view" id="view-memories">
-    <div class="page-heading"><div class="eyebrow">TIMELINE</div><h1>Chronological Memories</h1><p>Keep moments worth remembering with photos and voice notes.</p></div>
+  <section class="view" id="view-journal">
+    <div class="page-heading"><div class="eyebrow">PRIVATE NOTES</div><h1>Journal</h1><p>Write a daily note, save a memory, or record a voice memo.</p></div>
+    <div class="planner-date-control">
+      <label for="journalDate">Journal date</label>
+      <input type="date" id="journalDate">
+      <span id="journalReadOnlyNotice" class="tiny muted"></span>
+    </div>
+    <div class="card" id="journalCheckin">
+      <div class="card-head"><h3>Daily check-in</h3><span class="tag sage">PRIVATE</span></div>
+      <div class="mood-grid" id="moodGrid" style="margin-bottom:12px">
+        <button class="mood" data-mood="Great"><small>Great</small></button>
+        <button class="mood" data-mood="Good"><small>Good</small></button>
+        <button class="mood" data-mood="Okay"><small>Okay</small></button>
+        <button class="mood" data-mood="Low"><small>Low</small></button>
+        <button class="mood" data-mood="Tough"><small>Tough</small></button>
+      </div>
+      <div class="field"><label for="energy">Energy level</label><select id="energy"><option value="">Select energy</option><option>High</option><option>Balanced</option><option>Low</option></select></div>
+      <div class="field"><label for="dailyNote">Journal entry</label><textarea id="dailyNote" placeholder="Write about your day"></textarea></div>
+      <button class="btn sage" id="saveCheckin">Save Entry</button>
+    </div>
     <div class="grid two-col">
       <div class="card">
         <div class="card-head"><h3>Add Memory</h3><span class="tag warm">LOCAL</span></div>
@@ -839,11 +850,11 @@ body.minimal-interface{background:var(--bg)}
 </main>
 </div>
 
-<!-- Archived Day Report Modal -->
+<!-- Daily Report Modal -->
 <div class="modal-backdrop" id="reportModal">
   <div class="modal">
     <div class="card-head no-print">
-      <h3 style="margin:0;font-size:17px;font-family:var(--serif)">Archived Day Report</h3>
+      <h3 style="margin:0;font-size:17px;font-family:var(--serif)">Daily Report</h3>
       <div style="display:flex;gap:6px">
         <button class="btn sm primary" id="modalDownloadExcel">Excel (.xls)</button>
         <button class="btn sm sage" id="modalDownloadPdf">PDF / Print</button>
@@ -875,7 +886,7 @@ const formatNiceDate=(dateStr,opts={weekday:'long',month:'long',day:'numeric'})=
   new Date(dateStr+'T00:00:00').toLocaleDateString(undefined,opts);
 
 const AREAS=['Health','Study','Work','Finances','Home'];
-const AREA_COLORS={Health:'#74776f',Study:'#96988f',Work:'#4c5049',Finances:'#b6b7af',Home:'#d0d1ca'};
+const AREA_COLORS={Health:'#74776f',Study:'#96988f',Work:'#4c5049',Finances:'#b6b7af',Home:'#d0d1ca',Routine:'#b4a38d'};
 const subjectSets={
   JEE:['Physics','Chemistry','Maths'],
   NEET:['Physics','Chemistry','Biology'],
@@ -910,7 +921,12 @@ function normalizeState(data){
     profile:{...defaults.profile,...objectOrEmpty(data.profile)},
     student:{...defaults.student,...objectOrEmpty(data.student)},
     habits:normalizedHabits,
-    routines:records(data.routines),
+    routines:records(data.routines).map((routine,index)=>({
+      ...routine,
+      id:String(routine.id||'routine-'+(index+1)),
+      createdAt:routine.createdAt||today(),
+      steps:Array.isArray(routine.steps)?routine.steps:[]
+    })),
     goals:records(data.goals),
     study:records(data.study),
     topics:Object.keys(topics).reduce((result,subject)=>{
@@ -949,9 +965,17 @@ function normalizeState(data){
       mood:record.mood||'',
       energy:record.energy||'',
       note:record.note||'',
+      intention:record.intention||'',
+      routines:objectOrEmpty(record.routines),
+      goalSnapshot:(Array.isArray(record.goalSnapshot)?records(record.goalSnapshot):(date>=today()?records(data.goals):[])).map(goal=>({...goal})),
+      reminderSnapshot:(Array.isArray(record.reminderSnapshot)?records(record.reminderSnapshot):(date>=today()?records(data.reminders):[])).map(reminder=>({...reminder})),
       sealed:!!record.sealed
     };
   });
+  normalized.study=records(data.study).map(session=>({
+    ...session,
+    done:session.done===undefined?true:!!session.done
+  }));
   return normalized;
 }
 
@@ -970,7 +994,7 @@ try{
 }
 
 let sheetPeriod='day', analyticsPeriod='day', archivePeriod='all', currentReportDate=null, activeView='dashboard';
-let plannerSelectedDate=addDays(today(),1);
+let plannerSelectedDate=today();
 let calViewDate=new Date(today()+'T00:00:00');
 
 function dayRecord(date=today(), createIfMissing=true){
@@ -978,7 +1002,10 @@ function dayRecord(date=today(), createIfMissing=true){
     if(!createIfMissing)return null;
     state.days[date]={
       tasks:[],
-      habits:{},mood:'',energy:'',note:'',sealed:false,created:Date.now()
+      habits:{},routines:{},mood:'',energy:'',note:'',intention:'',
+      goalSnapshot:state.goals.map(goal=>({...goal})),
+      reminderSnapshot:state.reminders.map(reminder=>({...reminder})),
+      sealed:false,created:Date.now()
     };
   }
   return state.days[date];
@@ -993,15 +1020,79 @@ function save(){
     return false;
   }
 }
+function refreshCurrentSnapshots(){
+  [...new Set([today(),plannerSelectedDate].filter(date=>date>=today()))].forEach(date=>{
+    const record=state.days[date]||(date===today()?dayRecord(date,true):null);
+    if(!record)return;
+    record.goalSnapshot=state.goals.map(goal=>({...goal}));
+    record.reminderSnapshot=state.reminders.map(reminder=>({...reminder}));
+  });
+}
 function rec(){return dayRecord(today(),true)}
-function locked(d=today()){return !!(state.days[d] && state.days[d].sealed)}
-function activeHabits(){return state.habits.filter(habit=>!habit.archivedAt)}
+function locked(d=today()){return d<today()||!!(state.days[d]&&state.days[d].sealed)}
+function activeHabits(date=plannerSelectedDate){return state.habits.filter(habit=>(!habit.createdAt||date>=habit.createdAt)&&(!habit.archivedAt||date<=habit.archivedAt))}
+function activeRoutines(date=plannerSelectedDate){return state.routines.filter(routine=>date>=routine.createdAt&&(!routine.archivedAt||date<=routine.archivedAt))}
 function notify(msg){
   const t=$('#toast');t.textContent=msg;t.classList.add('show');
   clearTimeout(window.__toastTimer);
   window.__toastTimer=setTimeout(()=>t.classList.remove('show'),2400);
 }
 function safe(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function setupWorkspaceLayout(){
+  const dashboard=$('#view-dashboard');
+  const analytics=$('#view-analytics');
+  analytics.classList.remove('view');
+  dashboard.querySelector('#dashboardAnalytics').append(analytics);
+  analytics.querySelector('.page-heading .eyebrow').textContent='PROGRESS OVER TIME';
+  analytics.querySelector('.page-heading h1').textContent='Progress dashboard';
+  analytics.querySelector('.page-heading p').textContent='Review your day, week, month, or year with clear totals and charts.';
+  const reportButton=document.createElement('button');
+  reportButton.className='btn primary';
+  reportButton.id='dashboardDailyReport';
+  reportButton.textContent='View and export this day';
+  analytics.querySelector('.period-controls').append(reportButton);
+
+  ['habits','goals','student'].forEach(name=>{
+    const section=$('#view-'+name);
+    section.classList.remove('view');
+    $('#planningPanel-'+name).append(section);
+  });
+
+  const journal=$('#view-journal');
+  const settings=$('#view-settings');
+  settings.classList.remove('view');
+  journal.append(settings);
+
+  $('#view-history').innerHTML=`
+    <div class="page-heading">
+      <div class="eyebrow">DAILY RECORDS</div>
+      <h1>History</h1>
+      <p>Open any day to read everything planned, completed, and recorded.</p>
+    </div>
+    <div class="period-bar">
+      <div class="period-controls">
+        <label for="historyDate">Go to date</label>
+        <input type="date" id="historyDate">
+        <button class="btn primary" id="historyOpenReport">Open day</button>
+        <button class="btn" id="historyExportExcel">Excel</button>
+        <button class="btn" id="historyExportPdf">PDF / Print</button>
+      </div>
+    </div>
+    <div class="grid two-col history-layout">
+      <div class="card">
+        <div class="card-head"><h3>Days with data</h3><span class="tag" id="historyCount">0 days</span></div>
+        <input class="search-input" id="historySearch" placeholder="Search dates and entries" aria-label="Search history">
+        <div id="historyList" class="history-list"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3 id="historyPreviewTitle">Select a day</h3></div>
+        <div id="historyDayPreview" class="history-preview"></div>
+      </div>
+    </div>`;
+  $('#view-archive').remove();
+}
+setupWorkspaceLayout();
 
 function updateGreeting(){
   const hr=new Date().getHours();
@@ -1065,7 +1156,11 @@ function getDateRange(period,anchorStr){
 function getDatesInRange(period,anchor){
   if(period==='all')return Object.keys(state.days).filter(d=>state.days[d].sealed).sort().reverse();
   let {start,end}=getDateRange(period,anchor);
-  return Object.keys(state.days).filter(d=>d>=start && d<=end).sort();
+  return [...new Set([
+    ...Object.keys(state.days),
+    ...state.study.map(session=>session.date),
+    ...state.memories.map(memory=>String(memory.date||'').slice(0,10))
+  ])].filter(d=>d>=start&&d<=end).sort();
 }
 
 // Count future scheduled items
@@ -1084,8 +1179,10 @@ function addTaskForDate(date,title,type='Task',area='Study',time=''){
   if(locked(date))return notify('This day is archived.');
   if(!title.trim())return false;
   const r=dayRecord(date,true);
-  r.tasks.push({id:Date.now()+Math.floor(Math.random()*999),title:title.trim(),type,area,time,done:false});
-  save();render();return true;
+  const task={id:Date.now()+Math.floor(Math.random()*999),title:title.trim(),type,area,time,done:false};
+  r.tasks.push(task);
+  if(!save()){r.tasks.pop();return false}
+  render();return true;
 }
 function addTask(){
   if(locked(today()))return notify('Today is archived.');
@@ -1099,29 +1196,54 @@ function toggleTask(date,id){
   const r=dayRecord(date,false);if(!r)return;
   const t=r.tasks.find(x=>x.id==id);if(!t)return;
   t.done=!t.done;
+  if(!save()){t.done=!t.done;return}
   if(t.done)notify('Task completed');
-  save();render();
+  render();
 }
 function deleteTask(date,id){
   if(date<today()||locked(date))return;
   const r=dayRecord(date,false);if(!r)return;
-  r.tasks=r.tasks.filter(t=>t.id!=id);
-  save();render();
+  const index=r.tasks.findIndex(t=>t.id==id);
+  if(index<0)return;
+  const [removed]=r.tasks.splice(index,1);
+  if(!save()){r.tasks.splice(index,0,removed);return}
+  render();
 }
 
 // Habits
-function toggleHabit(id){
-  if(locked(today()))return;
-  if(!activeHabits().some(habit=>habit.id===id))return;
-  rec().habits[id]=!rec().habits[id];
-  save();render();
+function toggleHabit(id,date=plannerSelectedDate){
+  if(locked(date)||!activeHabits(date).some(habit=>habit.id===id))return;
+  const record=dayRecord(date,true);
+  const previous=record.habits[id];
+  record.habits[id]=!record.habits[id];
+  if(!save()){if(previous===undefined)delete record.habits[id];else record.habits[id]=previous;return}
+  render();
 }
-function deleteHabit(id){
-  if(locked(today()))return;
+function deleteHabit(id,date=plannerSelectedDate){
+  if(locked(date))return notify('Past days are read-only.');
   const habit=state.habits.find(item=>item.id===id);
   if(!habit)return;
-  habit.archivedAt=today();
-  save();render();
+  const previous=habit.archivedAt;
+  habit.archivedAt=addDays(date,-1);
+  if(!save()){if(previous===undefined)delete habit.archivedAt;else habit.archivedAt=previous;return}
+  render();
+}
+function toggleRoutine(id,date=plannerSelectedDate){
+  if(locked(date)||!activeRoutines(date).some(routine=>routine.id===id))return;
+  const record=dayRecord(date,true);
+  const previous=record.routines[id];
+  record.routines[id]=!record.routines[id];
+  if(!save()){if(previous===undefined)delete record.routines[id];else record.routines[id]=previous;return}
+  render();
+}
+function deleteRoutine(id,date=plannerSelectedDate){
+  if(locked(date))return notify('Past days are read-only.');
+  const routine=state.routines.find(item=>item.id===id);
+  if(!routine)return;
+  const previous=routine.archivedAt;
+  routine.archivedAt=addDays(date,-1);
+  if(!save()){if(previous===undefined)delete routine.archivedAt;else routine.archivedAt=previous;return}
+  render();
 }
 
 // Dashboard
@@ -1175,6 +1297,7 @@ function renderDashboard(){
 // FUTURE PLANNER RENDERING
 function renderPlanner(){
   const cur=today();
+  $('#plannerDatePicker').value=plannerSelectedDate;
   // Quick 7-day strip (starting from today)
   let stripHtml='';
   for(let i=0;i<7;i++){
@@ -1201,7 +1324,7 @@ function renderPlanner(){
   for(let i=0;i<42;i++){
     const d=new Date(startDate);
     d.setDate(startDate.getDate()+i);
-    const dStr=d.toLocaleDateString('en-CA');
+    const dStr=dateKey(d);
     const r=state.days[dStr];
     const tasks=r?(r.tasks||[]):[];
     const dots=tasks.slice(0,6).map(t=>`<span class="cal-dot ${t.done?'done':dStr>cur?'plan':''}"></span>`).join('');
@@ -1242,7 +1365,8 @@ function renderPlanner(){
       <button class="delete" ${isSealed?'disabled':''} onclick="deleteTask('${plannerSelectedDate}',${t.id})">×</button>
     </div>`).join('')||'<div class="empty">No items scheduled for this day yet.</div>';
 
-  $('#planDayNote').value=selR?(selR.note||''):'';
+  $('#planDayNote').value=selR?(selR.intention||(!selR.mood&&!selR.energy?selR.note||'':'')):'';
+  $('#savePlanNoteBtn').disabled=isSealed;
 
   // All upcoming scheduled items queue
   const futureDates=Object.keys(state.days).filter(d=>d>cur && (state.days[d].tasks||[]).length>0).sort();
@@ -1263,35 +1387,83 @@ function renderPlanner(){
       </div>`;
     }).join('');
   }
+  renderCurrentPlanningPanel();
 }
 function selectPlannerDate(dStr){
+  if(!dStr)return;
   plannerSelectedDate=dStr;
   const d=new Date(dStr+'T00:00:00');
   if(d.getMonth()!==calViewDate.getMonth()||d.getFullYear()!==calViewDate.getFullYear()){
     calViewDate=new Date(d.getFullYear(),d.getMonth(),1);
   }
   renderPlanner();
+  $('#plannerDatePicker').value=dStr;
+}
+function renderCurrentPlanningPanel(){
+  const panel=$('#planningTabs .pill-tab.active')?.dataset.planPanel||'day';
+  if(panel==='habits')renderHabits();
+  if(panel==='goals')renderGoals();
+  if(panel==='student')renderStudent();
 }
 
-// Build flat rows for Excel sheet & export
+function getDayPlanRows(date){
+  const record=state.days[date]||{tasks:[],habits:{},routines:{},note:'',intention:''};
+  const includeRecurringItems=!!state.days[date]||date>=today();
+  const rows=[];
+  (record.tasks||[]).forEach(task=>rows.push({
+    date,category:task.type||'Task',name:task.title,area:task.area||'Study',
+    target:task.time||'Any time',status:task.done?'Completed':'Pending',progressItem:true
+  }));
+  (includeRecurringItems?activeHabits(date):[]).forEach(habit=>rows.push({
+    date,category:'Habit',name:habit.name,area:habit.area||'Health',
+    target:(habit.target||'1x')+(habit.cue?' · '+habit.cue:''),status:record.habits&&record.habits[habit.id]?'Completed':'Pending',progressItem:true
+  }));
+  (includeRecurringItems?activeRoutines(date):[]).forEach(routine=>rows.push({
+    date,category:'Routine',name:routine.name,area:'Routine',
+    target:[routine.time,(routine.steps||[]).join(' · ')].filter(Boolean).join(' · '),
+    status:record.routines&&record.routines[routine.id]?'Completed':'Pending',progressItem:true
+  }));
+  state.study.filter(session=>session.date===date).forEach(session=>rows.push({
+    date,category:'Study session',name:[session.subject,session.topic].filter(Boolean).join(' · '),
+    area:'Study',target:[session.time,session.minutes+' min'].filter(Boolean).join(' · '),
+    status:session.done===false?'Scheduled':'Completed',progressItem:true
+  }));
+  state.mocks.filter(mock=>mock.date===date).forEach(mock=>rows.push({
+    date,category:'Mock test',name:mock.name,area:'Study',
+    target:`${mock.score}/${mock.max} (${Math.round(mock.score/mock.max*100)}%)`,status:'Recorded',progressItem:false
+  }));
+  state.errors.filter(error=>error.date===date).forEach(error=>rows.push({
+    date,category:'Revision item',name:error.title,area:error.subject||'Study',
+    target:error.note||'',status:error.done?'Reviewed':'To review',progressItem:false
+  }));
+  (record.goalSnapshot||[]).forEach(goal=>rows.push({
+    date,category:'Goal',name:goal.title,area:goal.area||'Personal',
+    target:`${goal.current}/${goal.target} ${goal.unit||''}`.trim(),
+    status:goal.current>=goal.target?'Complete':'In progress',progressItem:false
+  }));
+  (record.reminderSnapshot||[]).forEach(reminder=>rows.push({
+    date,category:'Reminder',name:reminder.label,area:'Personal',
+    target:[reminder.time,reminder.context].filter(Boolean).join(' · '),
+    status:'Scheduled',progressItem:false
+  }));
+  if(record.mood)rows.push({date,category:'Check-in',name:'Mood',area:'Personal',target:record.mood,status:'Recorded',progressItem:false});
+  if(record.energy)rows.push({date,category:'Check-in',name:'Energy',area:'Personal',target:record.energy,status:'Recorded',progressItem:false});
+  if(record.intention)rows.push({date,category:'Day intention',name:'Focus',area:'Personal',target:record.intention,status:'Recorded',progressItem:false});
+  if(record.note)rows.push({date,category:'Journal',name:'Daily entry',area:'Personal',target:record.note,status:'Recorded',progressItem:false});
+  state.memories.filter(memory=>String(memory.date||'').slice(0,10)===date).forEach(memory=>rows.push({
+    date,category:'Memory',name:memory.title,area:'Personal',
+    target:[memory.body,memory.photo?'Photo attached':'',memory.audio?'Voice memo attached':''].filter(Boolean).join(' · '),
+    status:'Saved',progressItem:false
+  }));
+  return rows;
+}
+
+// Build day-by-day rows for reports and exports
 function getSheetRows(period,anchor,search=''){
-  let dates=getDatesInRange(period,anchor);
-  if(!dates.includes(today()) && period==='day' && (!anchor||anchor===today()))dates=[today()];
-  let rows=[];
-  dates.forEach(d=>{
-    let r=state.days[d];if(!r)return;
-    (r.tasks||[]).forEach(t=>{
-      rows.push({date:d,category:t.type||'Task',name:t.title,area:t.area||'Study',target:t.time||(r.sealed?'Archived day':'Scheduled'),status:t.done?'Completed':'Pending'});
-    });
-    if(d<=today()){
-      state.habits.filter(habit=>!habit.archivedAt||d<=habit.archivedAt).forEach(h=>{
-        let done=!!(r.habits&&r.habits[h.id]);
-        rows.push({date:d,category:'Habit',name:h.name,area:h.area||'Health',target:(h.target||'1x')+(h.cue?' · '+h.cue:''),status:done?'Completed':'Pending'});
-      });
-    }
-  });
+  const dates=period==='day'?[anchor||today()]:getDatesInRange(period,anchor);
+  let rows=dates.flatMap(getDayPlanRows);
   const q=search.trim().toLowerCase();
-  if(q)rows=rows.filter(r=>(r.name+' '+r.category+' '+r.area+' '+r.date+' '+r.status).toLowerCase().includes(q));
+  if(q)rows=rows.filter(r=>(r.name+' '+r.category+' '+r.area+' '+r.date+' '+r.status+' '+r.target).toLowerCase().includes(q));
   return rows;
 }
 function renderSheet(){
@@ -1349,36 +1521,44 @@ function exportSheetPdf(){go('sheet');setTimeout(()=>window.print(),180)}
 
 // Habits & Routines
 function renderHabits(){
-  const r=rec();
-  const habits=activeHabits();
+  const date=plannerSelectedDate;
+  const r=dayRecord(date,false)||{habits:{},routines:{}};
+  const readOnly=locked(date);
+  const habits=activeHabits(date);
   const done=habits.filter(habit=>r.habits[habit.id]).length;
   const pct=habits.length?Math.round(done/habits.length*100):0;
-  $('#habitRateTag').textContent=pct+'% DONE';
+  $('#habitRateTag').textContent=pct+'% · '+formatNiceDate(date,{month:'short',day:'numeric'});
   $('#habitList').innerHTML=habits.map(h=>`
     <div class="habit-row">
       <label style="display:flex;gap:10px;align-items:center;flex:1;cursor:pointer">
-        <input type="checkbox" ${r.habits[h.id]?'checked':''} ${locked(today())?'disabled':''} onchange="toggleHabit('${safe(h.id)}')" style="accent-color:var(--sage);width:16px;height:16px">
+        <input type="checkbox" aria-label="Mark ${safe(h.name)} complete" ${r.habits[h.id]?'checked':''} ${readOnly?'disabled':''} onchange="toggleHabit('${safe(h.id)}','${date}')" style="accent-color:var(--sage);width:16px;height:16px">
         <div><b>${safe(h.name)}</b><div class="tiny muted">${safe(h.area)} · ${safe(h.target||'1x')}${h.cue?' · '+safe(h.cue):''}</div></div>
       </label>
       <span class="tag ${r.habits[h.id]?'sage':''}">${r.habits[h.id]?'DONE':'PENDING'}</span>
-      <button class="btn sm" aria-label="Delete habit ${safe(h.name)}" ${locked(today())?'disabled':''} onclick="deleteHabit('${safe(h.id)}')">×</button>
+      <button class="btn sm" aria-label="Stop habit ${safe(h.name)}" ${readOnly?'disabled':''} onclick="deleteHabit('${safe(h.id)}','${date}')">Stop</button>
     </div>`).join('')||'<div class="empty">No habits yet.</div>';
 
-  $('#routineList').innerHTML=state.routines.map((rt,i)=>`
+  const routines=activeRoutines(date);
+  $('#routineList').innerHTML=routines.map(rt=>`
     <div class="habit-row">
-      <div><b>${safe(rt.name)}</b> <span class="tag amber">${safe(rt.time)}</span><div class="tiny muted">${(rt.steps||[]).map(safe).join(' → ')}</div></div>
-      <button class="btn sm" onclick="state.routines.splice(${i},1);save();renderHabits()">×</button>
+      <label style="display:flex;gap:9px;align-items:center;flex:1">
+        <input type="checkbox" aria-label="Mark routine ${safe(rt.name)} complete" ${r.routines[rt.id]?'checked':''} ${readOnly?'disabled':''} onchange="toggleRoutine('${safe(rt.id)}','${date}')">
+        <span><b>${safe(rt.name)}</b> <span class="tag amber">${safe(rt.time)}</span><div class="tiny muted">${(rt.steps||[]).map(safe).join(' → ')}</div></span>
+      </label>
+      <button class="btn sm" aria-label="Stop routine ${safe(rt.name)}" ${readOnly?'disabled':''} onclick="deleteRoutine('${safe(rt.id)}','${date}')">Stop</button>
     </div>`).join('')||'<div class="empty">No routines yet.</div>';
 
   $('#reminderList').innerHTML=state.reminders.map((rm,i)=>`
     <div class="habit-row">
       <span><b>${safe(rm.label)}</b> <span class="tag amber">${safe(rm.time)}</span> <small class="muted">${safe(rm.context)}</small></span>
-      <button class="btn sm" onclick="state.reminders.splice(${i},1);save();renderHabits()">×</button>
+      <button class="btn sm" aria-label="Delete reminder ${safe(rm.label)}" ${readOnly?'disabled':''} onclick="deleteReminder(${i})">×</button>
     </div>`).join('')||'<div class="tiny muted">No reminders set.</div>';
+  ['habitInput','habitTarget','habitArea','habitCue','addHabit','routineName','routineTime','routineSteps','addRoutine','reminderLabel','reminderTime','reminderContext','addReminder'].forEach(id=>$('#'+id).disabled=readOnly);
 }
 
 // Goals & Life Areas
 function renderGoals(){
+  const readOnly=locked(plannerSelectedDate);
   $('#areaSummaryGrid').innerHTML=AREAS.map(a=>{
     const gs=state.goals.filter(g=>g.area===a);
     const pct=gs.length?Math.round(gs.reduce((n,g)=>n+Math.min(100,g.current/g.target*100),0)/gs.length):0;
@@ -1393,19 +1573,41 @@ function renderGoals(){
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
         <div><b>${safe(g.title)}</b><div class="tiny muted">${safe(g.area)} · ${g.current}/${g.target} ${safe(g.unit)} (${pct}%)</div></div>
         <div style="display:flex;gap:4px">
-          <button class="btn sm" onclick="updateGoal(${g.id},-1)">−</button>
-          <button class="btn sm sage" onclick="updateGoal(${g.id},1)">＋</button>
-          <button class="btn sm" onclick="state.goals=state.goals.filter(x=>x.id!==${g.id});save();renderGoals()">×</button>
+          <button class="btn sm" ${readOnly?'disabled':''} onclick="updateGoal(${g.id},-1)">−</button>
+          <button class="btn sm sage" ${readOnly?'disabled':''} onclick="updateGoal(${g.id},1)">＋</button>
+          <button class="btn sm" ${readOnly?'disabled':''} onclick="deleteGoal(${g.id})">×</button>
         </div>
       </div>
       <div class="progress"><span style="width:${pct}%"></span></div>
     </div>`;
   }).join('')||'<div class="empty">Create your first measurable goal.</div>';
+  ['goalTitle','goalArea','goalTarget','goalUnit','addGoal'].forEach(id=>$('#'+id).disabled=readOnly);
 }
 function updateGoal(id,delta){
+  if(locked(plannerSelectedDate))return notify('Past days are read-only.');
   const g=state.goals.find(x=>x.id===id);if(!g)return;
+  const previous=g.current;
   g.current=Math.max(0,Math.min(g.target,g.current+delta));
-  save();renderGoals();
+  refreshCurrentSnapshots();
+  if(!save()){g.current=previous;refreshCurrentSnapshots();return}
+  renderGoals();
+}
+function deleteGoal(id){
+  if(locked(plannerSelectedDate))return notify('Past days are read-only.');
+  const index=state.goals.findIndex(goal=>goal.id===id);
+  if(index<0)return;
+  const [goal]=state.goals.splice(index,1);
+  refreshCurrentSnapshots();
+  if(!save()){state.goals.splice(index,0,goal);refreshCurrentSnapshots();return}
+  renderGoals();
+}
+function deleteReminder(index){
+  if(locked(plannerSelectedDate))return notify('Past days are read-only.');
+  if(index<0||index>=state.reminders.length)return;
+  const [reminder]=state.reminders.splice(index,1);
+  refreshCurrentSnapshots();
+  if(!save()){state.reminders.splice(index,0,reminder);refreshCurrentSnapshots();return}
+  renderHabits();
 }
 
 // Student Hub
@@ -1419,12 +1621,17 @@ function fillSubjects(){
 }
 function renderStudent(){
   fillSubjects();
+  $('#mockDate').value=plannerSelectedDate;
+  $('#errorDate').value=plannerSelectedDate;
   $$('#trackTabs .pill-tab').forEach(b=>b.classList.toggle('active',b.dataset.track===state.student.track));
-  const todayS=state.study.filter(s=>s.date===today()), mins=todayS.reduce((n,s)=>n+s.minutes,0);
-  const avgQ=state.study.length?(state.study.reduce((n,s)=>n+s.quality,0)/state.study.length).toFixed(1)+'/5':'—';
+  const daySessions=state.study.filter(s=>s.date===plannerSelectedDate);
+  const completedSessions=daySessions.filter(session=>session.done!==false);
+  const mins=completedSessions.reduce((n,s)=>n+s.minutes,0);
+  const avgQ=completedSessions.length?(completedSessions.reduce((n,s)=>n+(Number(s.quality)||0),0)/completedSessions.length).toFixed(1)+'/5':'—';
   const topics=Object.values(state.topics).flat();
   const mockAvg=state.mocks.length?Math.round(state.mocks.reduce((n,m)=>n+m.score/m.max*100,0)/state.mocks.length)+'%':'—';
   $('#studyToday').textContent=mins>=60?Math.floor(mins/60)+'h '+mins%60+'m':mins+'m';
+  $('#studyDayLabel').textContent=formatNiceDate(plannerSelectedDate,{month:'short',day:'numeric'});
   $('#studyQualityAvg').textContent=avgQ;
   $('#topicsDone').textContent=topics.filter(t=>t.done).length;
   $('#mockAverage').textContent=mockAvg;
@@ -1440,17 +1647,43 @@ function renderStudent(){
       <span class="tag ${t.done?'sage':''}">${t.done?'DONE':'TO DO'}</span>
     </div>`).join('')||'<div class="tiny muted">No topics added for '+safe(sub)+'.</div>';
 
-  $('#studyLog').innerHTML=todayS.slice(-5).reverse().map(s=>`<div class="habit-row"><span><b>${safe(s.subject)}</b> · ${safe(s.topic||'Study')} (Q${s.quality})</span><strong>${s.minutes}m</strong></div>`).join('')||'<div class="tiny muted">No sessions today.</div>';
+  $('#studyLog').innerHTML=daySessions.map(session=>`
+    <div class="habit-row">
+      <span><b>${safe(session.subject)}</b> · ${safe(session.topic||'Study')} ${session.time?'· '+safe(session.time):''}<small class="muted"> · ${session.done===false?'PLANNED':'COMPLETED'}</small><div class="tiny muted">${session.minutes} minutes</div></span>
+      <div style="display:flex;gap:6px">
+        ${session.done===false?`<button class="btn sm sage" ${locked(plannerSelectedDate)?'disabled':''} onclick="completeStudySession('${session.id}','${plannerSelectedDate}')">Complete</button>`:''}
+        <button class="btn sm" aria-label="Delete study session" ${locked(plannerSelectedDate)?'disabled':''} onclick="deleteStudySession('${session.id}','${plannerSelectedDate}')">×</button>
+      </div>
+    </div>`).join('')||'<div class="tiny muted">No study sessions planned for this day.</div>';
   $('#mockList').innerHTML=state.mocks.slice(-5).reverse().map(m=>`<div class="habit-row"><span><b>${safe(m.name)}</b> <small class="muted">${m.date}</small></span><strong>${m.score}/${m.max} (${Math.round(m.score/m.max*100)}%)</strong></div>`).join('')||'<div class="tiny muted">No mocks yet.</div>';
   $('#pendingErrorsTag').textContent=state.errors.filter(e=>!e.done).length+' PENDING';
   $('#errorList').innerHTML=state.errors.slice(-5).reverse().map(e=>`
     <div class="habit-row">
-      <label style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" ${e.done?'checked':''} onchange="toggleError(${e.id})" style="accent-color:var(--sage)"><span><b>${safe(e.title)}</b> <small class="muted">${safe(e.subject)}${e.note?' · '+safe(e.note):''}</small></span></label>
+      <label style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" ${e.done?'checked':''} ${locked(e.date||plannerSelectedDate)?'disabled':''} onchange="toggleError(${e.id})" style="accent-color:var(--sage)"><span><b>${safe(e.title)}</b> <small class="muted">${safe(e.subject)}${e.note?' · '+safe(e.note):''}</small></span></label>
       <span class="tag ${e.done?'sage':'danger'}">${e.done?'REVISED':'REVISE'}</span>
     </div>`).join('')||'<div class="tiny muted">Queue is clear.</div>';
+  ['studySubject','studyTopic','studyMinutes','studyQuality','studyTime','logStudy'].forEach(id=>$('#'+id).disabled=locked(plannerSelectedDate));
+  ['mockDate','mockName','mockScore','mockMax','addMock','errorDate','errorTitle','errorNote','errorSubject','addError'].forEach(id=>$('#'+id).disabled=locked(plannerSelectedDate));
+}
+function completeStudySession(id,date){
+  if(locked(date))return notify('Past days are read-only.');
+  const session=state.study.find(item=>String(item.id)===String(id)&&item.date===date);
+  if(!session)return;
+  const previous=session.done;
+  session.done=true;
+  if(!save()){session.done=previous;return}
+  render();
+}
+function deleteStudySession(id,date){
+  if(locked(date))return notify('Past days are read-only.');
+  const index=state.study.findIndex(item=>String(item.id)===String(id)&&item.date===date);
+  if(index<0)return;
+  const [removed]=state.study.splice(index,1);
+  if(!save()){state.study.splice(index,0,removed);return}
+  render();
 }
 function toggleTopic(sub,id){const t=(state.topics[sub]||[]).find(x=>x.id===id);if(t){t.done=!t.done;save();renderStudent()}}
-function toggleError(id){const e=state.errors.find(x=>x.id===id);if(e){e.done=!e.done;save();renderStudent()}}
+function toggleError(id){const e=state.errors.find(x=>x.id===id);if(e){if(locked(e.date||plannerSelectedDate))return notify('Past days are read-only.');e.done=!e.done;save();renderStudent()}}
 
 // SVG Pie & Donut generator
 function buildPieSVG(items,isDonut=false){
@@ -1482,15 +1715,27 @@ function buildPieSVG(items,isDonut=false){
   return `<div class="pie-layout"><svg class="pie-svg" viewBox="0 0 168 168">${paths}${centerText}</svg><div class="legend">${legend}</div></div>`;
 }
 
+function getAnalyticsDates(period,anchor){
+  if(period==='day')return [anchor||today()];
+  const {start,end}=getDateRange(period,anchor);
+  const last=end>today()?today():end;
+  if(start>last)return [];
+  const dates=[];
+  for(let date=start;date<=last;date=addDays(date,1))dates.push(date);
+  return dates;
+}
+
 function renderAnalytics(){
   const anchor=$('#analyticsAnchorDate').value||today();
   const {start,end,label}=getDateRange(analyticsPeriod,anchor);
   $('#analyticsRangeLabel').textContent=label;
-  const rows=getSheetRows(analyticsPeriod,anchor);
-  const done=rows.filter(r=>r.status==='Completed').length, total=rows.length;
+  const dates=getAnalyticsDates(analyticsPeriod,anchor);
+  const rows=dates.flatMap(getDayPlanRows);
+  const progressRows=rows.filter(row=>row.progressItem);
+  const done=progressRows.filter(r=>r.status==='Completed').length, total=progressRows.length;
   const rate=total?Math.round(done/total*100):0;
 
-  const sessions=state.study.filter(s=>s.date>=start && s.date<=end);
+  const sessions=state.study.filter(s=>s.date>=start&&s.date<=end&&s.done!==false);
   const sMins=sessions.reduce((n,s)=>n+s.minutes,0);
   const avgQ=sessions.length?(sessions.reduce((n,s)=>n+s.quality,0)/sessions.length).toFixed(1):'—';
   const mocks=state.mocks.filter(m=>m.date>=start && m.date<=end);
@@ -1504,7 +1749,7 @@ function renderAnalytics(){
   $('#anMock').textContent=mockAvg;
   $('#anMockCount').textContent=mocks.length+' test(s)';
 
-  const areaItems=AREAS.map(a=>({label:a,value:rows.filter(r=>r.area===a).length,color:AREA_COLORS[a]}));
+  const areaItems=[...AREAS,'Routine'].map(a=>({label:a,value:progressRows.filter(r=>r.area===a).length,color:AREA_COLORS[a]}));
   $('#pieAreaBox').innerHTML=buildPieSVG(areaItems,false);
 
   $('#donutStatusBox').innerHTML=buildPieSVG([
@@ -1512,17 +1757,15 @@ function renderAnalytics(){
     {label:'Pending',value:Math.max(0,total-done),color:'#d97706'}
   ],true);
 
-  const dates=getDatesInRange(analyticsPeriod,anchor).slice(-10);
-  const dateCounts=dates.map(d=>{
-    const r=state.days[d];
-    const c=r?(r.tasks||[]).filter(t=>t.done).length+state.habits.filter(habit=>(!habit.archivedAt||d<=habit.archivedAt)&&r.habits&&r.habits[habit.id]).length:0;
-    return {d,c};
-  });
+  const trendDates=dates.slice(-10);
+  const dateCounts=trendDates.map(d=>({
+    d,c:getDayPlanRows(d).filter(row=>row.progressItem&&row.status==='Completed').length
+  }));
   const maxC=Math.max(4,...dateCounts.map(x=>x.c));
   $('#trendBarBox').innerHTML=dateCounts.length?dateCounts.map(x=>`<div class="bar-wrap"><div class="bar" style="height:${Math.max(4,Math.round(x.c/maxC*100))}%"></div><small>${x.d.slice(5)} (${x.c})</small></div>`).join(''):'<div class="empty" style="width:100%">No data for this period.</div>';
 
-  const sDates=dates.map(d=>{
-    const m=state.study.filter(s=>s.date===d).reduce((n,s)=>n+s.minutes,0);
+  const sDates=trendDates.map(d=>{
+    const m=state.study.filter(s=>s.date===d&&s.done!==false).reduce((n,s)=>n+s.minutes,0);
     return {d,h:Math.round(m/60*10)/10};
   });
   if(sDates.length<1){
@@ -1559,30 +1802,109 @@ function renderArchive(){
   }).join(''):'No archived days match this filter yet.';
 }
 
+function groupRowsByCategory(rows){
+  const groups=new Map();
+  rows.forEach(row=>{
+    const category=String(row.category||'Other');
+    if(!groups.has(category))groups.set(category,[]);
+    groups.get(category).push(row);
+  });
+  return [...groups.entries()];
+}
+function renderCategorizedTables(rows){
+  const groups=groupRowsByCategory(rows);
+  if(!groups.length)return '<div class="empty">No items recorded for this day.</div>';
+  return groups.map(([category,items])=>`
+    <section class="report-category">
+      <div class="report-category-heading"><h4>${safe(category)}</h4><span>${items.length} item${items.length===1?'':'s'}</span></div>
+      <div class="sheet-wrap">
+        <table class="excel-table">
+          <thead><tr><th>Item</th><th>Details</th><th>Area</th><th>Status</th></tr></thead>
+          <tbody>${items.map(row=>`<tr><td><b>${safe(row.name)}</b></td><td>${safe(row.target)}</td><td>${safe(row.area)}</td><td>${safe(row.status)}</td></tr>`).join('')}</tbody>
+        </table>
+      </div>
+    </section>`).join('');
+}
+function downloadCategoryExcel(filename,rows,title){
+  const tables=groupRowsByCategory(rows).map(([category,items])=>`
+    <h3>${safe(category)}</h3>
+    <table border="1" cellspacing="0" cellpadding="6">
+      <tr style="background:#30302d;color:#ffffff;font-weight:bold"><th>Date</th><th>Item</th><th>Details</th><th>Area</th><th>Status</th></tr>
+      ${items.map(row=>`<tr><td>${safe(row.date)}</td><td>${safe(row.name)}</td><td>${safe(row.target)}</td><td>${safe(row.area)}</td><td>${safe(row.status)}</td></tr>`).join('')}
+    </table>`).join('');
+  const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"></head><body><h2>${safe(title)}</h2>${tables||'<p>No items recorded for this day.</p>'}</body></html>`;
+  const blob=new Blob([html],{type:'application/vnd.ms-excel'});
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(blob);
+  link.download=filename+'.xls';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+  notify('Categorized Excel report downloaded');
+}
+
 function openReport(d){
   currentReportDate=d;
-  const v=state.days[d];if(!v)return;
-  const rows=getSheetRows('day',d);
-  const sLogs=state.study.filter(s=>s.date===d);
+  const v=state.days[d]||{mood:'',energy:'',note:'',intention:''};
+  const rows=getDayPlanRows(d);
+  const readOnly=locked(d);
   $('#reportModalBody').innerHTML=`
     <div class="summary-report">
       <h2>Daily Report — ${formatNiceDate(d,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</h2>
-      <div class="tiny muted">Status: <b>ARCHIVED (Read-only)</b> · Mood: <b>${safe(v.mood||'—')}</b> · Energy: <b>${safe(v.energy||'—')}</b></div>
-      ${v.note?`<h4>Note</h4><p style="font-family:var(--serif);font-size:14px;white-space:pre-wrap;color:#4a3f38">${safe(v.note)}</p>`:''}
-      <h4>Tasks & Habits</h4>
-      <div class="sheet-wrap">
-        <table class="excel-table" style="min-width:100%">
-          <thead><tr><th>Category</th><th>Item</th><th>Area</th><th>Status</th></tr></thead>
-          <tbody>${rows.map(r=>`<tr><td>${safe(r.category)}</td><td>${safe(r.name)}</td><td>${safe(r.area)}</td><td>${safe(r.status)}</td></tr>`).join('')}</tbody>
-        </table>
-      </div>
-      ${sLogs.length?`<h4>Study Sessions</h4>${sLogs.map(s=>`<div class="habit-row"><span>${safe(s.subject)} · ${safe(s.topic||'Study')} (Focus ${s.quality}/5)</span><strong>${s.minutes} min</strong></div>`).join('')}`:''}
+      <div class="tiny muted">Status: <b>${readOnly?'READ-ONLY':d===today()?'IN PROGRESS':'PLANNED'}</b> · Mood: <b>${safe(v.mood||'—')}</b> · Energy: <b>${safe(v.energy||'—')}</b></div>
+      ${renderCategorizedTables(rows)}
     </div>`;
   $('#reportModal').classList.add('open');
 }
 function downloadDayExcel(d){
-  const rows=getSheetRows('day',d);
-  downloadExcelTable('dayforge-archived-'+d,rows,'DAYFORGE Archived Day Report — '+d);
+  downloadCategoryExcel('dayforge-day-'+d,getDayPlanRows(d),'DAYFORGE Daily Report — '+d);
+}
+
+function getHistoryDates(){
+  return [...new Set([
+    ...Object.keys(state.days),
+    ...state.study.map(session=>session.date),
+    ...state.memories.map(memory=>String(memory.date||'').slice(0,10)),
+    ...state.habits.map(habit=>habit.createdAt).filter(Boolean),
+    ...state.routines.map(routine=>routine.createdAt).filter(Boolean),
+    today()
+  ])].filter(date=>/^\d{4}-\d{2}-\d{2}$/.test(date)).sort().reverse();
+}
+function showHistoryDate(date){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return;
+  $('#historyDate').value=date;
+  const rows=getDayPlanRows(date);
+  const record=state.days[date]||{};
+  const completed=rows.filter(row=>row.progressItem&&row.status==='Completed').length;
+  const tracked=rows.filter(row=>row.progressItem).length;
+  $('#historyPreviewTitle').textContent=formatNiceDate(date,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  $('#historyDayPreview').innerHTML=`
+    <div class="tiny muted">${locked(date)?'Read-only':date===today()?'In progress':'Planned'} · ${completed} completed of ${tracked} tracked items</div>
+    ${record.mood||record.energy?`<div class="history-checkin"><b>Check-in</b> · ${safe(record.mood||'No mood recorded')}${record.energy?' · '+safe(record.energy)+' energy':''}</div>`:''}
+    ${renderCategorizedTables(rows)}
+    <div class="history-actions"><button class="btn sm primary" onclick="openReport('${date}')">Open daily report</button><button class="btn sm sage" onclick="downloadDayExcel('${date}')">Download Excel</button><button class="btn sm" onclick="printDayReport('${date}')">Print / PDF</button></div>`;
+}
+function renderHistory(){
+  const dates=getHistoryDates();
+  const query=$('#historySearch').value.trim().toLowerCase();
+  const filtered=dates.filter(date=>{
+    if(!query)return true;
+    const content=[date,formatNiceDate(date,{weekday:'long',month:'long',day:'numeric',year:'numeric'}),...getDayPlanRows(date).flatMap(row=>[row.name,row.category,row.target,row.status])].join(' ').toLowerCase();
+    return content.includes(query);
+  });
+  $('#historyCount').textContent=filtered.length+' day'+(filtered.length===1?'':'s');
+  $('#historyList').innerHTML=filtered.map(date=>`
+    <button class="history-day" onclick="showHistoryDate('${date}')">
+      <span><b>${formatNiceDate(date,{weekday:'short',month:'short',day:'numeric',year:'numeric'})}</b><small>${getDayPlanRows(date).filter(row=>row.progressItem).length} planned items</small></span>
+      <span aria-hidden="true">›</span>
+    </button>`).join('')||'<div class="empty">No matching days found.</div>';
+  if(!$('#historyDate').value)$('#historyDate').value=today();
+  showHistoryDate($('#historyDate').value);
+}
+function printDayReport(date){
+  openReport(date);
+  document.body.classList.add('printing-report');
+  window.onafterprint=()=>document.body.classList.remove('printing-report');
+  window.setTimeout(()=>window.print(),50);
 }
 
 // Memories
@@ -1617,32 +1939,63 @@ async function startVoice(){
 function stopVoice(){if(mediaRecorder&&mediaRecorder.state!=='inactive'){mediaRecorder.stop();$('#recordVoice').disabled=false;$('#stopVoice').disabled=true}}
 async function saveMemory(){
   const title=$('#memoryTitle').value.trim();if(!title)return notify('Add a title');
+  const journalDay=$('#journalDate').value||today();
+  if(locked(journalDay))return notify('Past days are read-only.');
   let photo='',pf=$('#memoryPhoto').files[0];
   if(pf){if(pf.size>1200000)return notify('Image must be under 1.2 MB');photo=await readAsDataURL(pf)}
   let audio='';
   if(voiceBlob)audio=await readAsDataURL(voiceBlob);
-  state.memories.push({id:Date.now(),title,date:$('#memoryDate').value||new Date().toISOString(),body:$('#memoryBody').value,photo,audio});
+  const time=$('#memoryDate').value.split('T')[1]||'12:00';
+  state.memories.push({id:Date.now(),title,date:journalDay+'T'+time,body:$('#memoryBody').value,photo,audio});
   if(!save()){state.memories.pop();return}
   ['memoryTitle','memoryBody','memoryPhoto'].forEach(id=>$('#'+id).value='');
   voiceBlob=null;$('#voiceStatus').textContent='Ready';renderMemories();notify('Memory saved');
 }
 function renderMemories(){
-  const list=[...state.memories].sort((a,b)=>new Date(b.date)-new Date(a.date));
+  const journalDay=$('#journalDate').value||today();
+  const list=state.memories.filter(memory=>String(memory.date||'').slice(0,10)===journalDay).sort((a,b)=>new Date(b.date)-new Date(a.date));
   $('#memoryCount').textContent=list.length;
   $('#timelineList').className=list.length?'':'empty';
   $('#timelineList').innerHTML=list.length?list.map(m=>`
     <div class="memory-item">
-      <div style="display:flex;justify-content:space-between"><span class="tiny muted">${new Date(m.date).toLocaleString()}</span><button class="btn sm" onclick="state.memories=state.memories.filter(x=>x.id!==${m.id});save();renderMemories()">Delete</button></div>
+      <div style="display:flex;justify-content:space-between"><span class="tiny muted">${new Date(m.date).toLocaleString()}</span><button class="btn sm" ${locked(journalDay)?'disabled':''} onclick="deleteMemory('${String(m.id)}')">Delete</button></div>
       <b style="display:block;margin:4px 0;font-family:var(--serif);font-size:15px">${safe(m.title)}</b>
       ${m.body?`<div class="tiny muted">${safe(m.body)}</div>`:''}
       ${/^data:image\/(?:png|jpeg|webp|gif);base64,[a-z\d+/=]+$/i.test(m.photo||'')?`<img src="${safe(m.photo)}" alt="Memory">`:''}
       ${/^data:audio\/(?:webm|ogg|mpeg|wav|mp4|aac);base64,[a-z\d+/=]+$/i.test(m.audio||'')?`<audio controls src="${safe(m.audio)}" style="width:100%;margin-top:6px"></audio>`:''}
     </div>`).join(''):'No memories saved yet.';
 }
+function deleteMemory(id){
+  if(locked($('#journalDate').value||today()))return notify('Past days are read-only.');
+  state.memories=state.memories.filter(memory=>String(memory.id)!==String(id));
+  save();renderMemories();
+}
 function renderSettings(){
   const profile=state.profile;
   $('#nameSetting').value=profile.name||'';
   $('#classSetting').value=['Personal','Student','Work','General'].includes(profile.class)?profile.class:'Personal';
+}
+function renderJournal(){
+  const date=$('#journalDate').value||today();
+  const record=dayRecord(date,false)||{};
+  const readOnly=locked(date);
+  $('#journalReadOnlyNotice').textContent=readOnly?'Past entries are read-only.':'Entries are saved for this date.';
+  $$('.mood').forEach(button=>{
+    const selected=button.dataset.mood===record.mood;
+    button.classList.toggle('selected',selected);
+    button.setAttribute('aria-pressed',String(selected));
+    button.disabled=readOnly;
+  });
+  $('#energy').value=record.energy||'';
+  $('#energy').disabled=readOnly;
+  $('#dailyNote').value=record.note||'';
+  $('#dailyNote').disabled=readOnly;
+  $('#saveCheckin').disabled=readOnly;
+  ['memoryTitle','memoryBody','memoryPhoto','memoryDate','saveMemory','recordVoice','stopVoice'].forEach(id=>$('#'+id).disabled=readOnly);
+  const time=$('#memoryDate').value.split('T')[1]||'12:00';
+  $('#memoryDate').value=date+'T'+time;
+  renderMemories();
+  renderSettings();
 }
 
 // Reminders check
@@ -1670,28 +2023,40 @@ function render(){
   $('#dateTitle').textContent=formatNiceDate(today(),{weekday:'long',month:'long',day:'numeric'});
   updateGreeting();
   const renderers={
-    dashboard:renderDashboard,planner:renderPlanner,sheet:renderSheet,habits:renderHabits,
-    goals:renderGoals,student:renderStudent,analytics:renderAnalytics,archive:renderArchive,
-    memories:renderMemories,settings:renderSettings
+    dashboard:renderAnalytics,planner:renderPlanner,journal:renderJournal,history:renderHistory
   };
   if(renderers[activeView])renderers[activeView]();
 }
 
 // Events
 $('#menuBtn').onclick=()=>$('#sidebar').classList.toggle('open');
-$('#addTaskBtn').onclick=addTask;
-$('#newTask').addEventListener('keydown',e=>{if(e.key==='Enter')addTask()});
-$$('.mood').forEach(b=>b.onclick=()=>{if(locked(today()))return;rec().mood=b.dataset.mood;save();renderDashboard()});
-$('#saveCheckin').onclick=()=>{if(locked(today()))return;rec().energy=$('#energy').value;rec().note=$('#dailyNote').value;save();notify('Check-in saved. Rest well!')};
-$('#sealNowBtn').onclick=()=>{
-  if(locked(today()))return;
-  if(!confirm('Archive today? Archived days are read-only.'))return;
-  rec().sealed=true;rec().sealedAt=Date.now();save();render();notify('Today archived');
+$$('.mood').forEach(button=>button.onclick=()=>{
+  const date=$('#journalDate').value||today();
+  if(locked(date))return;
+  const existed=!!state.days[date],record=dayRecord(date,true),previous=record.mood;
+  record.mood=button.dataset.mood;
+  if(!save()){record.mood=previous;if(!existed)delete state.days[date];return}
+  renderJournal();
+});
+$('#saveCheckin').onclick=()=>{
+  const date=$('#journalDate').value||today();
+  if(locked(date))return notify('Past days are read-only.');
+  const existed=!!state.days[date],record=dayRecord(date,true),previous={energy:record.energy,note:record.note};
+  record.energy=$('#energy').value;
+  record.note=$('#dailyNote').value;
+  if(!save()){Object.assign(record,previous);if(!existed)delete state.days[date];return}
+  renderJournal();notify('Journal entry saved.');
 };
 
 // Planner Events
 $('#calPrevBtn').onclick=()=>{calViewDate.setDate(1);calViewDate.setMonth(calViewDate.getMonth()-1);renderPlanner()};
 $('#calNextBtn').onclick=()=>{calViewDate.setDate(1);calViewDate.setMonth(calViewDate.getMonth()+1);renderPlanner()};
+$('#plannerDatePicker').onchange=event=>selectPlannerDate(event.target.value);
+$$('#planningTabs .pill-tab').forEach(button=>button.onclick=()=>{
+  $$('#planningTabs .pill-tab').forEach(tab=>tab.classList.toggle('active',tab===button));
+  $$('.planning-panel').forEach(panel=>panel.classList.toggle('active',panel.id==='planningPanel-'+button.dataset.planPanel));
+  renderCurrentPlanningPanel();
+});
 $('#addPlanTaskBtn').onclick=()=>{
   const title=$('#planTaskTitle').value.trim();if(!title)return notify('Write an item first');
   if(!addTaskForDate(plannerSelectedDate,title,$('#planTaskType').value,$('#planTaskArea').value,$('#planTaskTime').value))return;
@@ -1700,9 +2065,11 @@ $('#addPlanTaskBtn').onclick=()=>{
 };
 $('#planTaskTitle').addEventListener('keydown',e=>{if(e.key==='Enter')$('#addPlanTaskBtn').click()});
 $('#savePlanNoteBtn').onclick=()=>{
-  if(plannerSelectedDate<today()||locked(plannerSelectedDate))return notify('Past days are read-only.');
-  dayRecord(plannerSelectedDate,true).note=$('#planDayNote').value;
-  save();notify('Intention saved for '+plannerSelectedDate);
+  if(locked(plannerSelectedDate))return notify('Past days are read-only.');
+  const existed=!!state.days[plannerSelectedDate],record=dayRecord(plannerSelectedDate,true),previous=record.intention;
+  record.intention=$('#planDayNote').value;
+  if(!save()){record.intention=previous;if(!existed)delete state.days[plannerSelectedDate];return}
+  notify('Intention saved for '+plannerSelectedDate);
 };
 $('#copyPlanToNextBtn').onclick=()=>{
   const src=state.days[plannerSelectedDate];
@@ -1710,54 +2077,68 @@ $('#copyPlanToNextBtn').onclick=()=>{
   const nextD=addDays(plannerSelectedDate,1);
   if(locked(nextD))return notify('Next day is archived');
   const dst=dayRecord(nextD,true);
+  const previousLength=dst.tasks.length;
   src.tasks.forEach(t=>dst.tasks.push({id:Date.now()+Math.floor(Math.random()*9999),title:t.title,type:t.type,area:t.area,time:t.time||'',done:false}));
-  save();selectPlannerDate(nextD);notify('Copied to '+nextD);
+  if(!save()){dst.tasks.splice(previousLength);return}
+  selectPlannerDate(nextD);notify('Copied to '+nextD);
 };
 
-// Period & Search Events
-$$('#sheetPeriodTabs .pill-tab').forEach(b=>b.onclick=()=>{sheetPeriod=b.dataset.period;$$('#sheetPeriodTabs .pill-tab').forEach(x=>x.classList.toggle('active',x===b));renderSheet()});
-$('#sheetAnchorDate').onchange=renderSheet;
-$('#sheetSearch').oninput=renderSheet;
-
+// Dashboard period controls
 $$('#analyticsPeriodTabs .pill-tab').forEach(b=>b.onclick=()=>{analyticsPeriod=b.dataset.period;$$('#analyticsPeriodTabs .pill-tab').forEach(x=>x.classList.toggle('active',x===b));renderAnalytics()});
 $('#analyticsAnchorDate').onchange=renderAnalytics;
-
-$$('#archivePeriodTabs .pill-tab').forEach(b=>b.onclick=()=>{archivePeriod=b.dataset.period;$$('#archivePeriodTabs .pill-tab').forEach(x=>x.classList.toggle('active',x===b));renderArchive()});
+$('#dashboardDailyReport').onclick=()=>openReport($('#analyticsAnchorDate').value||today());
+$('#historyDate').onchange=event=>showHistoryDate(event.target.value);
+$('#historyOpenReport').onclick=()=>showHistoryDate($('#historyDate').value||today());
+$('#historyExportExcel').onclick=()=>downloadDayExcel($('#historyDate').value||today());
+$('#historyExportPdf').onclick=()=>printDayReport($('#historyDate').value||today());
+$('#historySearch').oninput=renderHistory;
 
 $('#addHabit').onclick=()=>{
   const name=$('#habitInput').value.trim();if(!name)return notify('Enter habit name');
-  state.habits.push({id:'habit-'+Date.now(),name,target:$('#habitTarget').value.trim()||'1x',area:$('#habitArea').value,cue:$('#habitCue').value.trim()});
+  if(locked(plannerSelectedDate))return notify('Past days are read-only.');
+  state.habits.push({id:'habit-'+Date.now(),name,createdAt:plannerSelectedDate,target:$('#habitTarget').value.trim()||'1x',area:$('#habitArea').value,cue:$('#habitCue').value.trim()});
+  if(!save()){state.habits.pop();return}
   $('#habitInput').value='';$('#habitTarget').value='';$('#habitCue').value='';
-  save();render();notify('Habit added');
+  render();notify('Habit added');
 };
 $('#addRoutine').onclick=()=>{
   const name=$('#routineName').value.trim();if(!name)return notify('Enter routine name');
-  state.routines.push({id:Date.now(),name,time:$('#routineTime').value||'07:00',steps:$('#routineSteps').value.split(',').map(s=>s.trim()).filter(Boolean)});
+  if(locked(plannerSelectedDate))return notify('Past days are read-only.');
+  state.routines.push({id:'routine-'+Date.now(),createdAt:plannerSelectedDate,name,time:$('#routineTime').value||'07:00',steps:$('#routineSteps').value.split(',').map(s=>s.trim()).filter(Boolean)});
+  if(!save()){state.routines.pop();return}
   $('#routineName').value='';$('#routineSteps').value='';
-  save();renderHabits();notify('Routine added');
+  renderHabits();notify('Routine added');
 };
 $('#addReminder').onclick=()=>{
+  if(locked(plannerSelectedDate))return notify('Past days are read-only.');
   const label=$('#reminderLabel').value.trim(),time=$('#reminderTime').value;
   if(!label||!time)return notify('Enter label and time');
   state.reminders.push({label,time,context:$('#reminderContext').value,lastFired:''});
+  refreshCurrentSnapshots();
+  if(!save()){state.reminders.pop();refreshCurrentSnapshots();return}
   $('#reminderLabel').value='';$('#reminderContext').value='';
-  save();renderHabits();
+  renderHabits();
   if('Notification'in window&&Notification.permission==='default')Notification.requestPermission();
   notify('Reminder set');
 };
 $('#addGoal').onclick=()=>{
+  if(locked(plannerSelectedDate))return notify('Past days are read-only.');
   const title=$('#goalTitle').value.trim(),target=Number($('#goalTarget').value);
   if(!title||target<=0)return notify('Enter goal and target');
   state.goals.push({id:Date.now(),title,area:$('#goalArea').value,target,unit:$('#goalUnit').value||'units',current:0});
-  $('#goalTitle').value='';save();renderGoals();notify('Goal added');
+  refreshCurrentSnapshots();
+  if(!save()){state.goals.pop();refreshCurrentSnapshots();return}
+  $('#goalTitle').value='';renderGoals();notify('Goal added');
 };
 
 $$('#trackTabs .pill-tab').forEach(b=>b.onclick=()=>{state.student.track=b.dataset.track;save();renderStudent()});
 $('#syllabusSubject').onchange=renderStudent;
 $('#logStudy').onclick=()=>{
   const mins=Number($('#studyMinutes').value);if(!mins||mins<1)return notify('Enter valid minutes');
-  state.study.push({id:Date.now(),date:today(),subject:$('#studySubject').value,topic:$('#studyTopic').value.trim(),minutes:mins,quality:Number($('#studyQuality').value)});
-  $('#studyTopic').value='';save();render();notify('Study session logged');
+  if(locked(plannerSelectedDate))return notify('Past days are read-only.');
+  state.study.push({id:'study-'+Date.now(),date:plannerSelectedDate,subject:$('#studySubject').value,topic:$('#studyTopic').value.trim(),time:$('#studyTime').value,minutes:mins,quality:Number($('#studyQuality').value),done:false});
+  if(!save()){state.study.pop();return}
+  $('#studyTopic').value='';$('#studyTime').value='';render();notify('Study session scheduled');
 };
 $('#addTopic').onclick=()=>{
   const sub=$('#syllabusSubject').value,name=$('#newTopic').value.trim();if(!name)return;
@@ -1767,25 +2148,28 @@ $('#addTopic').onclick=()=>{
 $('#addMock').onclick=()=>{
   const name=$('#mockName').value.trim(),score=Number($('#mockScore').value),max=Number($('#mockMax').value);
   if(!name||!Number.isFinite(score)||score<0||!Number.isFinite(max)||max<=0||score>max)return notify('Enter a valid name and score within the maximum marks');
-  state.mocks.push({id:Date.now(),name,date:$('#mockDate').value||today(),score,max});
+  const date=$('#mockDate').value||plannerSelectedDate;
+  if(locked(date))return notify('Past days are read-only.');
+  state.mocks.push({id:Date.now(),name,date,score,max});
   $('#mockName').value='';$('#mockScore').value='';save();render();notify('Mock score saved');
 };
 $('#addError').onclick=()=>{
   const title=$('#errorTitle').value.trim();if(!title)return notify('Enter concept');
-  state.errors.push({id:Date.now(),title,subject:$('#errorSubject').value,date:$('#errorDate').value,note:$('#errorNote').value,done:false});
+  const date=$('#errorDate').value||plannerSelectedDate;
+  if(locked(date))return notify('Past days are read-only.');
+  state.errors.push({id:Date.now(),title,subject:$('#errorSubject').value,date,note:$('#errorNote').value,done:false});
   $('#errorTitle').value='';$('#errorNote').value='';save();renderStudent();notify('Added to revision queue');
 };
 
 $('#recordVoice').onclick=startVoice;$('#stopVoice').onclick=stopVoice;
+$('#journalDate').onchange=renderJournal;
 $('#saveMemory').onclick=()=>saveMemory().catch(error=>{
   console.error('Could not save memory:',error);
   notify('Memory could not be read or saved');
 });
 $('#closeReportModal').onclick=()=>$('#reportModal').classList.remove('open');
 $('#modalDownloadExcel').onclick=()=>{if(currentReportDate)downloadDayExcel(currentReportDate)};
-$('#modalDownloadPdf').onclick=()=>window.print();
-$('#exportExcelGlobal').onclick=exportSheetExcel;
-$('#exportPdfGlobal').onclick=exportSheetPdf;
+$('#modalDownloadPdf').onclick=()=>{if(currentReportDate)printDayReport(currentReportDate)};
 
 $('#saveIdentity').onclick=()=>{
   state.profile.name=$('#nameSetting').value.trim()||'Friend';
@@ -1813,8 +2197,10 @@ $('#importFile').onchange=async e=>{
   finally{e.target.value=''}
 };
 
-$('#sheetAnchorDate').value=today();
 $('#analyticsAnchorDate').value=today();
+$('#plannerDatePicker').value=plannerSelectedDate;
+$('#journalDate').value=today();
+$('#historyDate').value=today();
 $('#memoryDate').value=dateKey()+'T'+String(new Date().getHours()).padStart(2,'0')+':'+String(new Date().getMinutes()).padStart(2,'0');
 $('#nameSetting').value=state.profile.name;
 $('#classSetting').value=state.profile.class;

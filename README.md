@@ -4,15 +4,16 @@ Dayforge is a minimal, offline-first planner delivered as a single HTML file.
 
 ## Features
 
-- Daily tasks, mood, energy, and notes
-- Calendar planning for upcoming days
-- Habits, routines, and reminders
-- Goals across life areas
-- Study sessions, syllabus topics, and mock tests
-- Activity reports, charts, and archived days
-- Memories with optional photos and voice notes
-- Excel, print/PDF, and JSON backup tools
+- Four focused areas: Dashboard, Planning, Journal, and History
+- Day, week, month, and year progress charts
+- Date-based task, habit, routine, and study-session planning
+- Read-only past days to preserve completed records
+- Goals, reminders, syllabus topics, mock tests, and revision notes
+- Category-separated daily reports and history tables for plans, progress, check-ins, and journal entries
+- Searchable day history with Excel and print/PDF exports
+- Journal memories with optional photos and voice notes
+- Local JSON backup and restore
 
 ## Run
 
-Open `dayforge_plus_offline_planner-v3.html` in a modern browser. Data is stored in that browser's local storage; use **Settings → Backup & Restore** to export or restore a JSON backup.
+Open `dayforge_plus_offline_planner-v3.html` in a modern browser. Data is stored in that browser's local storage; use **Journal → Settings → Backup & Restore** to export or restore a JSON backup.
