@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#c2633a">
-<title>DAYFORGE — Your Personal Life & Study Companion</title>
+<meta name="theme-color" content="#f7f7f5">
+<title>Dayforge — Personal Planner</title>
 <style>
 :root{
   --bg:#faf7f2;
@@ -76,16 +76,15 @@ button:active{transform:scale(0.97)}
 }
 .profile-mini b{font-size:14px}
 .profile-mini p{margin:2px 0 10px;color:var(--muted);font-size:11px}
-.xp-line{height:7px;background:#efe6da;border-radius:20px;overflow:hidden}
-.xp-line span{display:block;width:0%;height:100%;background:linear-gradient(90deg,var(--accent),var(--amber));border-radius:20px;transition:width .4s ease}
-.xp-caption{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-top:6px;font-weight:600}
+.profile-progress{height:6px;background:#efe6da;border-radius:20px;overflow:hidden}
+.profile-progress span{display:block;width:0%;height:100%;background:var(--sage);border-radius:20px;transition:width .4s ease}
+.profile-progress-caption{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-top:6px;font-weight:600}
 .nav-label{color:#a19488;font-size:10px;letter-spacing:1.4px;padding:0 10px;margin:0 0 6px;font-weight:700}
 nav{display:grid;gap:4px}
 .nav-btn{
   border:0;background:transparent;color:#5d5148;text-align:left;padding:10px 12px;
   border-radius:12px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;
 }
-.nav-btn span:first-child{width:20px;text-align:center;font-size:15px}
 .nav-btn:hover{background:var(--accent-soft);color:var(--accent)}
 .nav-btn.active{
   background:var(--accent-soft);
@@ -319,6 +318,34 @@ input:focus,select:focus,textarea:focus{
 button:disabled,input:disabled,select:disabled,textarea:disabled{opacity:.55;cursor:not-allowed}
 
 /* Print / PDF */
+.minimal-interface{
+  --bg:#f7f7f5;--panel:#fff;--panel2:#fafaf8;--line:#e5e5e0;
+  --text:#20201e;--muted:#70706b;--accent:#30302d;--accent-soft:#efefeb;
+  --sage:#5f6658;--sage-soft:#eef0ea;--amber:#7a704f;--amber-soft:#f3f1e8;
+  --plum:#66665f;--plum-soft:#efefec;--danger:#9a3a3a;--danger-soft:#f7eaea;
+  --radius:8px;--radius-sm:6px;--shadow:none;--shadow-lg:0 8px 24px rgba(32,32,30,.12);
+}
+body.minimal-interface{background:var(--bg)}
+.minimal-interface .sidebar{background:var(--panel);backdrop-filter:none}
+.minimal-interface .brand-mark{width:36px;height:36px;border-radius:6px;background:var(--text);box-shadow:none;font-size:12px}
+.minimal-interface .profile-mini{background:var(--panel);border-radius:8px;box-shadow:none}
+.minimal-interface .avatar{width:40px;height:40px;border-radius:6px;background:var(--sage);font-size:13px}
+.minimal-interface .btn,.minimal-interface input,.minimal-interface select,.minimal-interface textarea,
+.minimal-interface .task,.minimal-interface .cal-day,.minimal-interface .modal,.minimal-interface .period-bar,
+.minimal-interface .pill-tab,.minimal-interface .mood,.minimal-interface .day-chip{border-radius:6px}
+.minimal-interface .card,.minimal-interface .day-chip,.minimal-interface .period-bar{box-shadow:none}
+.minimal-interface .btn.primary{box-shadow:none}
+.minimal-interface .tag{border-radius:4px}
+.minimal-interface .metric .metric-value,.minimal-interface .date-title,
+.minimal-interface .page-heading h1,.minimal-interface .summary-report h2{font-family:var(--font)}
+.minimal-interface .profile-progress span,.minimal-interface .progress span,.minimal-interface .progress.sage span,
+.minimal-interface .bar,.minimal-interface .bar.sage{background:var(--sage)}
+.minimal-interface .mood span{display:none}
+.minimal-interface .gentle-note{display:none}
+.minimal-interface .modal-backdrop{backdrop-filter:none}
+.minimal-interface .nav-btn.active{box-shadow:inset 2px 0 var(--accent)}
+.minimal-interface .cal-day.selected,.minimal-interface .cal-day{box-shadow:none}
+
 @media print{
   body{background:#fff !important}
   .sidebar,.topbar,.period-bar,.no-print,.gentle-note{display:none !important}
@@ -340,46 +367,46 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{opacity:.55;cur
 }
 </style>
 </head>
-<body>
+<body class="minimal-interface">
 <div class="app">
 <aside class="sidebar" id="sidebar">
   <div class="brand">
-    <div class="brand-mark">✦</div>
-    <div><strong>DAYFORGE</strong><small>PERSONAL LIFE & STUDY</small></div>
+    <div class="brand-mark">DF</div>
+    <div><strong>DAYFORGE</strong><small>PERSONAL PLANNER</small></div>
   </div>
   <div class="profile-mini">
-    <div class="avatar" id="sideAvatar">✧</div>
+    <div class="avatar" id="sideAvatar">F</div>
     <b id="sideName">Friend</b>
-    <p id="sideLevel">Level 01 · The Builder</p>
-    <div class="xp-line"><span id="sideXp"></span></div>
-    <div class="xp-caption"><span id="sideXpText">0 / 250 XP</span><span>XP</span></div>
+    <p id="sideWorkspace">Personal workspace</p>
+    <div class="profile-progress"><span id="sideProgress"></span></div>
+    <div class="profile-progress-caption"><span id="sideProgressText">Today 0%</span><span>Progress</span></div>
   </div>
   <div>
     <div class="nav-label">YOUR SPACE</div>
     <nav>
-      <button class="nav-btn active" data-view="dashboard"><span>⌂</span>Today</button>
-      <button class="nav-btn" data-view="planner"><span>📅</span>Future Planner</button>
-      <button class="nav-btn" data-view="sheet"><span>▦</span>Excel Sheet View</button>
-      <button class="nav-btn" data-view="habits"><span>◷</span>Habits & Routines</button>
-      <button class="nav-btn" data-view="goals"><span>◎</span>Goals & Balance</button>
-      <button class="nav-btn" data-view="student"><span>🎓</span>Student Hub</button>
-      <button class="nav-btn" data-view="analytics"><span>◔</span>Graphs & Reports</button>
-      <button class="nav-btn" data-view="archive"><span>◫</span>Sealed Days</button>
-      <button class="nav-btn" data-view="memories"><span>⌁</span>Memories</button>
-      <button class="nav-btn" data-view="settings"><span>⚙</span>Settings</button>
+      <button class="nav-btn active" data-view="dashboard">Today</button>
+      <button class="nav-btn" data-view="planner">Planner</button>
+      <button class="nav-btn" data-view="sheet">Activity</button>
+      <button class="nav-btn" data-view="habits">Habits</button>
+      <button class="nav-btn" data-view="goals">Goals</button>
+      <button class="nav-btn" data-view="student">Study</button>
+      <button class="nav-btn" data-view="analytics">Reports</button>
+      <button class="nav-btn" data-view="archive">Archive</button>
+      <button class="nav-btn" data-view="memories">Memories</button>
+      <button class="nav-btn" data-view="settings">Settings</button>
     </nav>
   </div>
   <div class="sidebar-bottom">
-    <div class="offline">● Saved offline · Auto-seals at midnight</div>
-    <button class="btn sm primary" id="exportExcelGlobal">⇩ Export Excel (.xls)</button>
-    <button class="btn sm" id="exportPdfGlobal">⇩ Export PDF Report</button>
+    <div class="offline">Saved locally · Archive at midnight</div>
+    <button class="btn sm primary" id="exportExcelGlobal">Export Excel (.xls)</button>
+    <button class="btn sm" id="exportPdfGlobal">Export PDF report</button>
   </div>
 </aside>
 
 <main>
   <header class="topbar">
     <div style="display:flex;gap:12px;align-items:center">
-      <button class="btn icon-btn mobile-menu" id="menuBtn">☰</button>
+      <button class="btn icon-btn mobile-menu" id="menuBtn" aria-label="Open navigation">Menu</button>
       <div>
         <div class="eyebrow" id="greetingEyebrow">GOOD EVENING</div>
         <h1 class="date-title" id="dateTitle">Today</h1>
@@ -388,34 +415,29 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{opacity:.55;cur
     </div>
     <div class="top-actions">
       <span class="tag sage" id="upcomingBadge">0 upcoming plans</span>
-      <button class="btn primary" id="sealNowBtn">Seal Today</button>
+      <button class="btn primary" id="sealNowBtn">Archive Today</button>
     </div>
   </header>
-
-  <div class="gentle-note" id="gentleNote">
-    <span>☕</span>
-    <div id="gentleNoteText"><em>"Small, honest steps today become calm confidence tomorrow."</em></div>
-  </div>
 
   <!-- DASHBOARD (Today) -->
   <section class="view active" id="view-dashboard">
     <div class="grid four-col" style="margin-bottom:16px">
-      <div class="card metric warm"><div class="muted tiny">QUESTS & TASKS</div><div class="metric-value" id="dQuestPct">0%</div><div class="progress"><span id="dQuestBar"></span></div><div class="metric-label" id="dQuestCount">0 / 0 done</div></div>
+      <div class="card metric warm"><div class="muted tiny">TASKS</div><div class="metric-value" id="dTaskPct">0%</div><div class="progress"><span id="dTaskBar"></span></div><div class="metric-label" id="dTaskCount">0 / 0 done</div></div>
       <div class="card metric sage"><div class="muted tiny">DAILY HABITS</div><div class="metric-value" id="dHabitPct">0%</div><div class="progress sage"><span id="dHabitBar"></span></div><div class="metric-label" id="dHabitCount">0 / 0 done</div></div>
       <div class="card metric"><div class="muted tiny">STUDY FOCUS TODAY</div><div class="metric-value" id="dStudyTime">0m</div><div class="metric-label" id="dStudySub">Logged focus time</div></div>
-      <div class="card metric warm"><div class="muted tiny">PROGRESS & XP</div><div class="metric-value" id="dXp">0 XP</div><div class="metric-label"><span id="dStreak">0</span> sealed days</div></div>
+      <div class="card metric"><div class="muted tiny">ARCHIVED DAYS</div><div class="metric-value" id="dArchivedCount">0</div><div class="metric-label">Total archived</div></div>
     </div>
 
     <div class="grid two-col">
       <div class="card">
         <div class="card-head">
-          <h3>Today's Quests & Tasks</h3>
+          <h3>Today's Tasks</h3>
           <span class="tag warm" id="dLockTag">OPEN</span>
         </div>
         <div class="task-list" id="dashTasks"></div>
         <div class="add-row">
           <input id="newTask" placeholder="What would make today feel complete?">
-          <select id="newTaskType"><option>Quest</option><option>Task</option></select>
+          <select id="newTaskType"><option>Task</option></select>
           <select id="newTaskArea"><option>Study</option><option>Health</option><option>Work</option><option>Finances</option><option>Home</option></select>
           <button class="btn primary" id="addTaskBtn">Add</button>
         </div>
@@ -428,11 +450,11 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{opacity:.55;cur
       <div class="card">
         <div class="card-head"><h3>How are you feeling today?</h3><span class="tag sage">CHECK-IN</span></div>
         <div class="mood-grid" id="moodGrid" style="margin-bottom:12px">
-          <button class="mood" data-mood="Great"><span>😄</span><small>Great</small></button>
-          <button class="mood" data-mood="Good"><span>🙂</span><small>Good</small></button>
-          <button class="mood" data-mood="Okay"><span>😐</span><small>Okay</small></button>
-          <button class="mood" data-mood="Low"><span>😕</span><small>Low</small></button>
-          <button class="mood" data-mood="Tough"><span>🌧️</span><small>Tough</small></button>
+          <button class="mood" data-mood="Great"><small>Great</small></button>
+          <button class="mood" data-mood="Good"><small>Good</small></button>
+          <button class="mood" data-mood="Okay"><small>Okay</small></button>
+          <button class="mood" data-mood="Low"><small>Low</small></button>
+          <button class="mood" data-mood="Tough"><small>Tough</small></button>
         </div>
         <div class="field"><label>Energy level</label><select id="energy"><option value="">Select energy</option><option>High</option><option>Balanced</option><option>Low</option></select></div>
         <div class="field"><label>Evening / daily reflection</label><textarea id="dailyNote" placeholder="A win you're proud of, a lesson learned, or what matters tomorrow…"></textarea></div>
@@ -446,7 +468,7 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{opacity:.55;cur
     <div class="page-heading">
       <div class="eyebrow">LOOK AHEAD</div>
       <h1>Future Days Planner</h1>
-      <p>Plan quests, tasks, study blocks, and notes for any upcoming day. When that day arrives, it's already waiting on your Today screen.</p>
+      <p>Plan tasks, study blocks, and notes for upcoming days.</p>
     </div>
 
     <!-- Quick 7-day upcoming strip -->
@@ -482,20 +504,20 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{opacity:.55;cur
         </div>
 
         <div id="plannerLockedNotice" class="lock-banner" style="display:none;margin-bottom:12px">
-          🔒 This past day is sealed (read-only). You can still view its report in Sealed Days.
+          This day is archived and read-only.
         </div>
 
         <div id="plannerTasks" class="task-list"></div>
 
         <div id="plannerAddControls" style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)">
-          <div class="field"><label>Add quest or task for this date</label><input id="planTaskTitle" placeholder="e.g. Revise Electrostatics PYQs, Grocery run…"></div>
+          <div class="field"><label>Add task for this date</label><input id="planTaskTitle" placeholder="Revise a chapter or run an errand"></div>
           <div class="grid three-col">
-            <div class="field"><label>Type</label><select id="planTaskType"><option>Quest</option><option>Task</option><option>Reminder</option></select></div>
+            <div class="field"><label>Type</label><select id="planTaskType"><option>Task</option><option>Reminder</option></select></div>
             <div class="field"><label>Life Area</label><select id="planTaskArea"><option>Study</option><option>Health</option><option>Work</option><option>Finances</option><option>Home</option></select></div>
             <div class="field"><label>Optional time</label><input id="planTaskTime" type="time"></div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn primary" id="addPlanTaskBtn">＋ Schedule Item</button>
+            <button class="btn primary" id="addPlanTaskBtn">Schedule Item</button>
             <button class="btn sm" id="copyPlanToNextBtn">Copy items to next day</button>
           </div>
           <div class="field" style="margin-top:12px">
@@ -511,7 +533,7 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{opacity:.55;cur
     <div class="card" style="margin-top:16px">
       <div class="card-head">
         <h3>All Upcoming Scheduled Items</h3>
-        <button class="btn sm primary" onclick="exportFutureExcel()">⇩ Download Future Plan (.xls)</button>
+        <button class="btn sm primary" onclick="exportFutureExcel()">Download Future Plan (.xls)</button>
       </div>
       <div id="upcomingQueueList"></div>
     </div>
@@ -521,7 +543,7 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{opacity:.55;cur
   <section class="view" id="view-sheet">
     <div class="page-heading">
       <div class="eyebrow">SPREADSHEET FORMAT</div>
-      <h1>Tasks, Quests & Habits Sheet</h1>
+      <h1>Tasks & Habits</h1>
       <p>View and search all items in a clean Excel-style table filtered by Day, Week, Month, or Year.</p>
     </div>
     <div class="period-bar">
@@ -534,8 +556,8 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{opacity:.55;cur
       <div class="period-controls">
         <input class="search-input" id="sheetSearch" placeholder="Search items…">
         <input type="date" id="sheetAnchorDate" class="btn sm" style="padding:6px 8px">
-        <button class="btn sm primary" onclick="exportSheetExcel()">⇩ Excel (.xls)</button>
-        <button class="btn sm" onclick="exportSheetPdf()">⇩ PDF</button>
+        <button class="btn sm primary" onclick="exportSheetExcel()">Excel (.xls)</button>
+        <button class="btn sm" onclick="exportSheetPdf()">PDF</button>
       </div>
     </div>
     <div class="card">
@@ -551,7 +573,6 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{opacity:.55;cur
               <th>Life Area</th>
               <th>Time / Cue</th>
               <th>Status</th>
-              <th>XP</th>
             </tr>
           </thead>
           <tbody id="excelBody"></tbody>
@@ -717,7 +738,7 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{opacity:.55;cur
 
     <div class="grid four-col" style="margin-bottom:16px">
       <div class="card metric warm"><div class="muted tiny">ITEMS COMPLETED</div><div class="metric-value" id="anDone">0</div><div class="metric-label" id="anTotal">of 0 total</div></div>
-      <div class="card metric sage"><div class="muted tiny">COMPLETION RATE</div><div class="metric-value" id="anRate">0%</div><div class="metric-label">Quests, tasks & habits</div></div>
+      <div class="card metric sage"><div class="muted tiny">COMPLETION RATE</div><div class="metric-value" id="anRate">0%</div><div class="metric-label">Tasks and habits</div></div>
       <div class="card metric"><div class="muted tiny">STUDY HOURS</div><div class="metric-value" id="anStudy">0h</div><div class="metric-label" id="anFocusQ">Focus avg —</div></div>
       <div class="card metric warm"><div class="muted tiny">AVG MOCK SCORE</div><div class="metric-value" id="anMock">—</div><div class="metric-label" id="anMockCount">0 tests</div></div>
     </div>
@@ -742,27 +763,27 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{opacity:.55;cur
     </div>
   </section>
 
-  <!-- SEALED DAYS ARCHIVE -->
+  <!-- ARCHIVED DAYS -->
   <section class="view" id="view-archive">
     <div class="page-heading">
-      <div class="eyebrow">AUTO-SEALED HISTORY</div>
-      <h1>Sealed Days Archive</h1>
-      <p>Past days automatically seal after midnight. Open any day to read its complete summary or download as Excel / PDF.</p>
+      <div class="eyebrow">ARCHIVED HISTORY</div>
+      <h1>Archived Days</h1>
+      <p>Past days are archived after midnight. Open any day to read its summary or download it.</p>
     </div>
     <div class="period-bar">
       <div class="pill-tabs" style="margin:0" id="archivePeriodTabs">
-        <button class="pill-tab active" data-period="all">All Sealed</button>
+        <button class="pill-tab active" data-period="all">All Archived</button>
         <button class="pill-tab" data-period="week">This Week</button>
         <button class="pill-tab" data-period="month">This Month</button>
         <button class="pill-tab" data-period="year">This Year</button>
       </div>
       <div class="period-controls">
-        <button class="btn sm primary" onclick="exportSheetExcel()">⇩ Export Excel</button>
-        <button class="btn sm" onclick="window.print()">⇩ Print / PDF</button>
+        <button class="btn sm primary" onclick="exportSheetExcel()">Export Excel</button>
+        <button class="btn sm" onclick="window.print()">Print / PDF</button>
       </div>
     </div>
     <div class="card">
-      <div id="archiveList" class="empty">No sealed days yet. Use "Seal Today" or wait until tomorrow.</div>
+      <div id="archiveList" class="empty">No archived days yet. Use "Archive Today" or wait until tomorrow.</div>
     </div>
   </section>
 
@@ -800,33 +821,32 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{opacity:.55;cur
       <div class="card">
         <h3 style="margin-top:0;font-size:15px">Your Profile</h3>
         <div class="field"><label>Name</label><input id="nameSetting"></div>
-        <div class="field"><label>Role / Class</label><select id="classSetting"><option>The Builder</option><option>The Scholar</option><option>The Explorer</option><option>The Strategist</option></select></div>
-        <div class="field"><label>Avatar</label><select id="avatarSetting"><option value="✧">✧ Star</option><option value="🌿">🌿 Leaf</option><option value="☀">☀ Sun</option><option value="◈">◈ Crystal</option></select></div>
+        <div class="field"><label>Workspace type</label><select id="classSetting"><option>Personal</option><option>Student</option><option>Work</option><option>General</option></select></div>
         <button class="btn primary" id="saveIdentity">Save Profile</button>
       </div>
       <div class="card">
         <h3 style="margin-top:0;font-size:15px">Backup & Restore</h3>
         <p class="tiny muted">Everything is saved directly in your browser. Export a JSON copy whenever you like.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-          <button class="btn" id="exportJsonBtn">⇩ Export JSON</button>
-          <button class="btn sage" id="importJsonBtn">⇧ Import JSON</button>
+          <button class="btn" id="exportJsonBtn">Export JSON</button>
+          <button class="btn sage" id="importJsonBtn">Import JSON</button>
           <input type="file" id="importFile" accept=".json,application/json" hidden>
         </div>
-        <div class="lock-banner" style="margin-top:14px">🔒 Past days automatically seal at midnight when the date changes.</div>
+        <div class="lock-banner" style="margin-top:14px">Past days are archived automatically at midnight.</div>
       </div>
     </div>
   </section>
 </main>
 </div>
 
-<!-- Sealed Day Readable Report Modal -->
+<!-- Archived Day Report Modal -->
 <div class="modal-backdrop" id="reportModal">
   <div class="modal">
     <div class="card-head no-print">
-      <h3 style="margin:0;font-size:17px;font-family:var(--serif)">Sealed Day Report</h3>
+      <h3 style="margin:0;font-size:17px;font-family:var(--serif)">Archived Day Report</h3>
       <div style="display:flex;gap:6px">
-        <button class="btn sm primary" id="modalDownloadExcel">⇩ Excel (.xls)</button>
-        <button class="btn sm sage" id="modalDownloadPdf">⇩ PDF / Print</button>
+        <button class="btn sm primary" id="modalDownloadExcel">Excel (.xls)</button>
+        <button class="btn sm sage" id="modalDownloadPdf">PDF / Print</button>
         <button class="btn sm" id="closeReportModal">Close</button>
       </div>
     </div>
@@ -839,24 +859,23 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{opacity:.55;cur
 <script>
 // Core utilities
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const today=()=>new Date().toLocaleDateString('en-CA');
+const dateKey=(date=new Date())=>{
+  const year=date.getFullYear();
+  const month=String(date.getMonth()+1).padStart(2,'0');
+  const day=String(date.getDate()).padStart(2,'0');
+  return `${year}-${month}-${day}`;
+};
+const today=()=>dateKey();
 const addDays=(dateStr,days)=>{
   const d=new Date(dateStr+'T00:00:00');
   d.setDate(d.getDate()+days);
-  return d.toLocaleDateString('en-CA');
+  return dateKey(d);
 };
 const formatNiceDate=(dateStr,opts={weekday:'long',month:'long',day:'numeric'})=>
   new Date(dateStr+'T00:00:00').toLocaleDateString(undefined,opts);
 
 const AREAS=['Health','Study','Work','Finances','Home'];
-const AREA_COLORS={Health:'#4a7c59',Study:'#6b5b95',Work:'#c2633a',Finances:'#d97706',Home:'#8c7a6b'};
-const QUOTES=[
-  '"Small, honest steps today become calm confidence tomorrow."',
-  '"Progress is quieter than perfection, and far kinder."',
-  '"Plan tomorrow gently so today can rest."',
-  '"You don’t need to do everything — just the next meaningful thing."',
-  '"Consistency is simply showing up with a warm heart."'
-];
+const AREA_COLORS={Health:'#74776f',Study:'#96988f',Work:'#4c5049',Finances:'#b6b7af',Home:'#d0d1ca'};
 const subjectSets={
   JEE:['Physics','Chemistry','Maths'],
   NEET:['Physics','Chemistry','Biology'],
@@ -865,24 +884,84 @@ const subjectSets={
 
 const defaultState=()=>({
   version:4,
-  profile:{name:'Friend',class:'The Builder',avatar:'✧',xp:120},
-  habits:[
-    {name:'Morning hydration',target:'2 glasses',area:'Health',cue:'After waking up'},
-    {name:'Deep study block',target:'90 min',area:'Study',cue:'At study desk'},
-    {name:'Plan tomorrow gently',target:'10 min',area:'Work',cue:'Before sleep'}
-  ],
-  routines:[{id:1,name:'Morning Launch',time:'07:00',steps:['Hydrate','Stretch','Top 3 quests']}],
+  profile:{name:'Friend',class:'Personal',avatar:'F'},
+  habits:[],
+  routines:[],
   goals:[],study:[],topics:{},mocks:[],errors:[],memories:[],reminders:[],
   student:{track:'JEE'},
   days:{},
   activeDate:today()
 });
 
-let state;
-try{state=JSON.parse(localStorage.getItem('dayforge-v4-data'))||JSON.parse(localStorage.getItem('dayforge-v3-data'))||defaultState()}
-catch(e){state=defaultState()}
+function normalizeState(data){
+  const defaults=defaultState();
+  if(!data||typeof data!=='object'||Array.isArray(data))return defaults;
+  const objectOrEmpty=value=>value&&typeof value==='object'&&!Array.isArray(value)?value:{};
+  const normalizedHabits=Array.isArray(data.habits)?data.habits.map((habit,index)=>({
+    ...objectOrEmpty(habit),
+    id:String(objectOrEmpty(habit).id||'habit-'+(index+1))
+  })):defaults.habits;
+  const normalized={
+    ...defaults,
+    ...data,
+    version:4,
+    profile:{...defaults.profile,...objectOrEmpty(data.profile)},
+    student:{...defaults.student,...objectOrEmpty(data.student)},
+    habits:normalizedHabits,
+    routines:Array.isArray(data.routines)?data.routines:defaults.routines,
+    goals:Array.isArray(data.goals)?data.goals:defaults.goals,
+    study:Array.isArray(data.study)?data.study:defaults.study,
+    topics:objectOrEmpty(data.topics),
+    mocks:Array.isArray(data.mocks)?data.mocks:defaults.mocks,
+    errors:Array.isArray(data.errors)?data.errors:defaults.errors,
+    memories:Array.isArray(data.memories)?data.memories:defaults.memories,
+    reminders:Array.isArray(data.reminders)?data.reminders:defaults.reminders,
+    days:objectOrEmpty(data.days)
+  };
+  if(['The Builder','The Scholar','The Explorer','The Strategist'].includes(normalized.profile.class)){
+    normalized.profile.class='Personal';
+  }
+  normalized.profile.name=String(normalized.profile.name||'Friend');
+  normalized.profile.class=String(normalized.profile.class||'Personal');
+  if(!/^[a-z]$/i.test(normalized.profile.avatar||'')){
+    normalized.profile.avatar=(normalized.profile.name||'F').slice(0,1).toUpperCase();
+  }
+  delete normalized.profile.xp;
+  Object.keys(normalized.days).forEach(date=>{
+    const record=objectOrEmpty(normalized.days[date]);
+    normalized.days[date]={
+      ...record,
+      tasks:Array.isArray(record.tasks)?record.tasks:[],
+      habits:Object.entries(objectOrEmpty(record.habits)).reduce((habits,[key,value])=>{
+        const migratedId=/^\d+$/.test(key)&&normalizedHabits[Number(key)]
+          ?normalizedHabits[Number(key)].id:key;
+        habits[migratedId]=value;
+        return habits;
+      },{}),
+      mood:record.mood||'',
+      energy:record.energy||'',
+      note:record.note||'',
+      sealed:!!record.sealed
+    };
+  });
+  return normalized;
+}
 
-let sheetPeriod='day', analyticsPeriod='day', archivePeriod='all', currentReportDate=null;
+let state, stateLoadWarning='', rawSavedData=null;
+try{
+  rawSavedData=localStorage.getItem('dayforge-v4-data')||localStorage.getItem('dayforge-v3-data');
+  state=normalizeState(rawSavedData?JSON.parse(rawSavedData):null);
+}catch(error){
+  state=defaultState();
+  stateLoadWarning='Saved data could not be read. A new workspace was opened.';
+  if(rawSavedData){
+    try{localStorage.setItem('dayforge-unreadable-backup',rawSavedData)}
+    catch(backupError){console.error('Could not preserve unreadable Dayforge data:',backupError)}
+  }
+  console.error('Could not load saved Dayforge data:',error);
+}
+
+let sheetPeriod='day', analyticsPeriod='day', archivePeriod='all', currentReportDate=null, activeView='dashboard';
 let plannerSelectedDate=addDays(today(),1);
 let calViewDate=new Date(today()+'T00:00:00');
 
@@ -890,19 +969,25 @@ function dayRecord(date=today(), createIfMissing=true){
   if(!state.days[date]){
     if(!createIfMissing)return null;
     state.days[date]={
-      tasks:date===today()?[
-        {id:1,title:'Plan top 3 priorities',type:'Quest',area:'Work',done:false,time:''},
-        {id:2,title:'Focused study session',type:'Quest',area:'Study',done:false,time:''},
-        {id:3,title:'Move your body 30 min',type:'Task',area:'Health',done:false,time:''}
-      ]:[],
+      tasks:[],
       habits:{},mood:'',energy:'',note:'',sealed:false,created:Date.now()
     };
   }
   return state.days[date];
 }
-function save(){localStorage.setItem('dayforge-v4-data',JSON.stringify(state))}
+function save(){
+  try{
+    localStorage.setItem('dayforge-v4-data',JSON.stringify(state));
+    return true;
+  }catch(error){
+    console.error('Could not save Dayforge data:',error);
+    notify('Could not save changes. Export a backup or free browser storage.');
+    return false;
+  }
+}
 function rec(){return dayRecord(today(),true)}
 function locked(d=today()){return !!(state.days[d] && state.days[d].sealed)}
+function activeHabits(){return state.habits.filter(habit=>!habit.archivedAt)}
 function notify(msg){
   const t=$('#toast');t.textContent=msg;t.classList.add('show');
   clearTimeout(window.__toastTimer);
@@ -915,19 +1000,18 @@ function updateGreeting(){
   const g=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
   $('#greetingEyebrow').textContent=g.toUpperCase()+', '+state.profile.name.toUpperCase();
   const subs={
-    'Good morning':'A fresh page. What matters most this morning?',
-    'Good afternoon':'Hope your day is flowing smoothly. Check in with yourself.',
-    'Good evening':'Wind down thoughtfully and set up tomorrow with ease.'
+    'Good morning':'Plan your priorities for today.',
+    'Good afternoon':'Review your tasks and progress.',
+    'Good evening':'Review today and plan tomorrow.'
   };
   $('#warmSub').textContent=subs[g];
-  const dayIndex=new Date().getDate()%QUOTES.length;
-  $('#gentleNoteText').innerHTML='<em>'+QUOTES[dayIndex]+'</em>';
 }
 
 function go(v){
+  if(!$('#view-'+v))return;
+  activeView=v;
   $$('.view').forEach(x=>x.classList.remove('active'));
-  const target=$('#view-'+v);
-  if(target)target.classList.add('active');
+  $('#view-'+v).classList.add('active');
   $$('.nav-btn[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
   $('#sidebar').classList.remove('open');
   render();
@@ -948,7 +1032,7 @@ function rollover(){
   state.activeDate=cur;
   dayRecord(cur,true);
   save();
-  if(newlySealed>0)notify(newlySealed+' past day(s) auto-sealed cleanly');
+  if(newlySealed>0)notify(newlySealed+' past day(s) archived');
 }
 setInterval(()=>{if(today()!==state.activeDate){rollover();render()}},30000);
 
@@ -967,7 +1051,7 @@ function getDateRange(period,anchorStr){
     start=new Date(d.getFullYear(),0,1);
     end=new Date(d.getFullYear(),11,31);
   }
-  const fmt=x=>x.toLocaleDateString('en-CA');
+  const fmt=dateKey;
   return {start:fmt(start),end:fmt(end),label:period==='day'?fmt(d):fmt(start)+' → '+fmt(end)};
 }
 function getDatesInRange(period,anchor){
@@ -986,82 +1070,88 @@ function getUpcomingCount(){
   return total;
 }
 
-// Tasks / Quests (works for any unsealed date)
-function addTaskForDate(date,title,type='Quest',area='Study',time=''){
-  if(locked(date))return notify('This day is sealed.');
-  if(!title.trim())return;
+// Tasks (works for today and future dates)
+function addTaskForDate(date,title,type='Task',area='Study',time=''){
+  if(date<today())return notify('Past days are read-only.');
+  if(locked(date))return notify('This day is archived.');
+  if(!title.trim())return false;
   const r=dayRecord(date,true);
   r.tasks.push({id:Date.now()+Math.floor(Math.random()*999),title:title.trim(),type,area,time,done:false});
-  save();render();
+  save();render();return true;
 }
 function addTask(){
-  if(locked(today()))return notify('Today is sealed.');
+  if(locked(today()))return notify('Today is archived.');
   const title=$('#newTask').value.trim();if(!title)return;
-  addTaskForDate(today(),title,$('#newTaskType').value,$('#newTaskArea').value,'');
+  if(!addTaskForDate(today(),title,$('#newTaskType').value,$('#newTaskArea').value,''))return;
   $('#newTask').value='';
   notify('Added to today');
 }
 function toggleTask(date,id){
-  if(locked(date))return;
+  if(date<today()||locked(date))return;
   const r=dayRecord(date,false);if(!r)return;
   const t=r.tasks.find(x=>x.id==id);if(!t)return;
   t.done=!t.done;
-  if(t.done){state.profile.xp+=20;notify('Nice work! +20 XP')}
-  else{state.profile.xp=Math.max(0,state.profile.xp-20)}
+  if(t.done)notify('Task completed');
   save();render();
 }
 function deleteTask(date,id){
-  if(locked(date))return;
+  if(date<today()||locked(date))return;
   const r=dayRecord(date,false);if(!r)return;
   r.tasks=r.tasks.filter(t=>t.id!=id);
   save();render();
 }
 
 // Habits
-function toggleHabit(i){
+function toggleHabit(id){
   if(locked(today()))return;
-  rec().habits[i]=!rec().habits[i];
-  state.profile.xp=Math.max(0,state.profile.xp+(rec().habits[i]?10:-10));
+  if(!activeHabits().some(habit=>habit.id===id))return;
+  rec().habits[id]=!rec().habits[id];
   save();render();
 }
-function deleteHabit(i){if(locked(today()))return;state.habits.splice(i,1);save();render()}
+function deleteHabit(id){
+  if(locked(today()))return;
+  const habit=state.habits.find(item=>item.id===id);
+  if(!habit)return;
+  habit.archivedAt=today();
+  save();render();
+}
 
 // Dashboard
 function renderDashboard(){
   const r=rec(), tasks=r.tasks||[];
   const tDone=tasks.filter(t=>t.done).length, tPct=tasks.length?Math.round(tDone/tasks.length*100):0;
-  const hDone=state.habits.filter((_,i)=>r.habits[i]).length, hPct=state.habits.length?Math.round(hDone/state.habits.length*100):0;
+  const habits=activeHabits();
+  const hDone=habits.filter(habit=>r.habits[habit.id]).length, hPct=habits.length?Math.round(hDone/habits.length*100):0;
   const sMins=state.study.filter(s=>s.date===today()).reduce((n,s)=>n+s.minutes,0);
 
-  $('#dQuestPct').textContent=tPct+'%';
-  $('#dQuestBar').style.width=tPct+'%';
-  $('#dQuestCount').textContent=tDone+' / '+tasks.length+' done';
+  $('#dTaskPct').textContent=tPct+'%';
+  $('#dTaskBar').style.width=tPct+'%';
+  $('#dTaskCount').textContent=tDone+' / '+tasks.length+' done';
   $('#dHabitPct').textContent=hPct+'%';
   $('#dHabitBar').style.width=hPct+'%';
-  $('#dHabitCount').textContent=hDone+' / '+state.habits.length+' done';
+  $('#dHabitCount').textContent=hDone+' / '+habits.length+' done';
   $('#dStudyTime').textContent=sMins>=60?Math.floor(sMins/60)+'h '+sMins%60+'m':sMins+'m';
-  $('#dXp').textContent=state.profile.xp+' XP';
-  $('#dStreak').textContent=Object.values(state.days).filter(d=>d.sealed).length;
-  $('#dLockTag').textContent=locked(today())?'SEALED':'OPEN';
+  $('#dArchivedCount').textContent=Object.values(state.days).filter(d=>d.sealed).length;
+  $('#dLockTag').textContent=locked(today())?'ARCHIVED':'OPEN';
 
   const up=getUpcomingCount();
   $('#upcomingBadge').textContent=up+' upcoming plan'+(up===1?'':'s');
 
   $('#dashTasks').innerHTML=tasks.map(t=>`
     <div class="task ${t.done?'done':''}">
-      <input type="checkbox" ${t.done?'checked':''} ${locked(today())?'disabled':''} onchange="toggleTask('${today()}',${t.id})">
+      <input type="checkbox" aria-label="Complete task: ${safe(t.title)}" ${t.done?'checked':''} ${locked(today())?'disabled':''} onchange="toggleTask('${today()}',${t.id})">
       <span class="task-name">${safe(t.title)}
         ${t.time?`<span class="tag amber">${safe(t.time)}</span>`:''}
-        <span class="tag" style="margin-left:3px">${safe(t.type||'Quest')}</span>
+        <span class="tag" style="margin-left:3px">${safe(t.type||'Task')}</span>
         <span class="tag warm">${safe(t.area||'Study')}</span>
       </span>
-      <small>${t.done?'DONE':'+20 XP'}</small>
-      <button class="delete" ${locked(today())?'disabled':''} onclick="deleteTask('${today()}',${t.id})">×</button>
-    </div>`).join('')||'<div class="empty">No quests or tasks for today yet. Add one below!</div>';
+      <small>${t.done?'DONE':'PENDING'}</small>
+      <button class="delete" aria-label="Delete task: ${safe(t.title)}" ${locked(today())?'disabled':''} onclick="deleteTask('${today()}',${t.id})">×</button>
+    </div>`).join('')||'<div class="empty">No tasks for today yet.</div>';
 
   $('#newTask').disabled=$('#addTaskBtn').disabled=locked(today());
   $('#sealNowBtn').disabled=locked(today());
-  $('#sealNowBtn').textContent=locked(today())?'Today Sealed':'Seal Today';
+  $('#sealNowBtn').textContent=locked(today())?'Today Archived':'Archive Today';
 
   $$('.mood').forEach(b=>{b.classList.toggle('selected',b.dataset.mood===r.mood);b.disabled=locked(today())});
   $('#energy').value=r.energy||'';$('#energy').disabled=locked(today());
@@ -1116,13 +1206,13 @@ function renderPlanner(){
 
   // Selected day details
   const selR=dayRecord(plannerSelectedDate,false);
-  const isSealed=!!(selR&&selR.sealed);
+  const isSealed=plannerSelectedDate<cur||!!(selR&&selR.sealed);
   const isToday=plannerSelectedDate===cur;
   const isFuture=plannerSelectedDate>cur;
 
   $('#plannerSelectedTitle').textContent=formatNiceDate(plannerSelectedDate,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
-  $('#plannerSelectedMeta').textContent=isToday?'Today · Synced with your dashboard':isFuture?'Upcoming day · Ready to plan ahead':'Past day';
-  $('#plannerStatusTag').textContent=isSealed?'SEALED':isToday?'TODAY':'UPCOMING';
+  $('#plannerSelectedMeta').textContent=isToday?'Today · Synced with your dashboard':isFuture?'Upcoming day · Ready to plan ahead':'Past day · Read-only';
+  $('#plannerStatusTag').textContent=isSealed?'ARCHIVED':isToday?'TODAY':'UPCOMING';
   $('#plannerStatusTag').className='tag '+(isSealed?'amber':isToday?'sage':'warm');
   $('#plannerLockedNotice').style.display=isSealed?'flex':'none';
   $('#plannerAddControls').style.display=isSealed?'none':'block';
@@ -1133,7 +1223,7 @@ function renderPlanner(){
       <input type="checkbox" ${t.done?'checked':''} ${isSealed?'disabled':''} onchange="toggleTask('${plannerSelectedDate}',${t.id})">
       <span class="task-name">${safe(t.title)}
         ${t.time?`<span class="tag amber">${safe(t.time)}</span>`:''}
-        <span class="tag">${safe(t.type||'Quest')}</span>
+        <span class="tag">${safe(t.type||'Task')}</span>
         <span class="tag warm">${safe(t.area||'Study')}</span>
       </span>
       <button class="delete" ${isSealed?'disabled':''} onclick="deleteTask('${plannerSelectedDate}',${t.id})">×</button>
@@ -1178,12 +1268,12 @@ function getSheetRows(period,anchor,search=''){
   dates.forEach(d=>{
     let r=state.days[d];if(!r)return;
     (r.tasks||[]).forEach(t=>{
-      rows.push({date:d,category:t.type||'Quest',name:t.title,area:t.area||'Study',target:t.time||(r.sealed?'Sealed day':'Scheduled'),status:t.done?'Completed':'Pending',xp:t.done?20:0});
+      rows.push({date:d,category:t.type||'Task',name:t.title,area:t.area||'Study',target:t.time||(r.sealed?'Archived day':'Scheduled'),status:t.done?'Completed':'Pending'});
     });
     if(d<=today()){
-      state.habits.forEach((h,i)=>{
-        let done=!!(r.habits&&r.habits[i]);
-        rows.push({date:d,category:'Habit',name:h.name,area:h.area||'Health',target:(h.target||'1x')+(h.cue?' · '+h.cue:''),status:done?'Completed':'Pending',xp:done?10:0});
+      state.habits.filter(habit=>!habit.archivedAt||d<=habit.archivedAt).forEach(h=>{
+        let done=!!(r.habits&&r.habits[h.id]);
+        rows.push({date:d,category:'Habit',name:h.name,area:h.area||'Health',target:(h.target||'1x')+(h.cue?' · '+h.cue:''),status:done?'Completed':'Pending'});
       });
     }
   });
@@ -1206,8 +1296,7 @@ function renderSheet(){
       <td>${safe(row.area)}</td>
       <td class="muted">${safe(row.target)}</td>
       <td><span class="tag ${row.status==='Completed'?'sage':'warm'}">${row.status}</span></td>
-      <td>${row.xp}</td>
-    </tr>`).join(''):'<tr><td colspan="8" class="empty">No matching records for this period.</td></tr>';
+    </tr>`).join(''):'<tr><td colspan="7" class="empty">No matching records for this period.</td></tr>';
 }
 
 // Excel (.xls HTML table) export
@@ -1216,16 +1305,16 @@ function downloadExcelTable(filename,rows,title){
     <h2>${safe(title)}</h2>
     <table border="1" cellspacing="0" cellpadding="6">
       <tr style="background:#c2633a;color:#ffffff;font-weight:bold">
-        <th>Date</th><th>Category</th><th>Item Name</th><th>Life Area</th><th>Time / Cue</th><th>Status</th><th>XP</th>
+        <th>Date</th><th>Category</th><th>Item Name</th><th>Life Area</th><th>Time / Cue</th><th>Status</th>
       </tr>
-      ${rows.map(r=>`<tr><td>${r.date}</td><td>${safe(r.category)}</td><td>${safe(r.name)}</td><td>${safe(r.area)}</td><td>${safe(r.target)}</td><td>${r.status}</td><td>${r.xp}</td></tr>`).join('')}
+      ${rows.map(r=>`<tr><td>${r.date}</td><td>${safe(r.category)}</td><td>${safe(r.name)}</td><td>${safe(r.area)}</td><td>${safe(r.target)}</td><td>${safe(r.status)}</td></tr>`).join('')}
     </table></body></html>`;
   const blob=new Blob([html],{type:'application/vnd.ms-excel'});
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);
   a.download=filename+'.xls';
   a.click();
-  URL.revokeObjectURL(a.href);
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
   notify('Excel file downloaded');
 }
 function exportSheetExcel(){
@@ -1238,7 +1327,7 @@ function exportFutureExcel(){
   const rows=[];
   Object.keys(state.days).filter(d=>d>cur).sort().forEach(d=>{
     (state.days[d].tasks||[]).forEach(t=>{
-      rows.push({date:d,category:t.type||'Quest',name:t.title,area:t.area||'Study',target:t.time||'Planned',status:t.done?'Completed':'Planned',xp:0});
+      rows.push({date:d,category:t.type||'Task',name:t.title,area:t.area||'Study',target:t.time||'Planned',status:t.done?'Completed':'Planned'});
     });
   });
   downloadExcelTable('dayforge-future-plan-'+cur,rows,'DAYFORGE — Upcoming Future Plan');
@@ -1248,17 +1337,18 @@ function exportSheetPdf(){go('sheet');setTimeout(()=>window.print(),180)}
 // Habits & Routines
 function renderHabits(){
   const r=rec();
-  const done=state.habits.filter((_,i)=>r.habits[i]).length;
-  const pct=state.habits.length?Math.round(done/state.habits.length*100):0;
+  const habits=activeHabits();
+  const done=habits.filter(habit=>r.habits[habit.id]).length;
+  const pct=habits.length?Math.round(done/habits.length*100):0;
   $('#habitRateTag').textContent=pct+'% DONE';
-  $('#habitList').innerHTML=state.habits.map((h,i)=>`
+  $('#habitList').innerHTML=habits.map(h=>`
     <div class="habit-row">
       <label style="display:flex;gap:10px;align-items:center;flex:1;cursor:pointer">
-        <input type="checkbox" ${r.habits[i]?'checked':''} ${locked(today())?'disabled':''} onchange="toggleHabit(${i})" style="accent-color:var(--sage);width:16px;height:16px">
+        <input type="checkbox" ${r.habits[h.id]?'checked':''} ${locked(today())?'disabled':''} onchange="toggleHabit('${safe(h.id)}')" style="accent-color:var(--sage);width:16px;height:16px">
         <div><b>${safe(h.name)}</b><div class="tiny muted">${safe(h.area)} · ${safe(h.target||'1x')}${h.cue?' · '+safe(h.cue):''}</div></div>
       </label>
-      <span class="tag ${r.habits[i]?'sage':''}">${r.habits[i]?'DONE':'PENDING'}</span>
-      <button class="btn sm" ${locked(today())?'disabled':''} onclick="deleteHabit(${i})">×</button>
+      <span class="tag ${r.habits[h.id]?'sage':''}">${r.habits[h.id]?'DONE':'PENDING'}</span>
+      <button class="btn sm" aria-label="Delete habit ${safe(h.name)}" ${locked(today())?'disabled':''} onclick="deleteHabit('${safe(h.id)}')">×</button>
     </div>`).join('')||'<div class="empty">No habits yet.</div>';
 
   $('#routineList').innerHTML=state.routines.map((rt,i)=>`
@@ -1412,7 +1502,7 @@ function renderAnalytics(){
   const dates=getDatesInRange(analyticsPeriod,anchor).slice(-10);
   const dateCounts=dates.map(d=>{
     const r=state.days[d];
-    const c=r?(r.tasks||[]).filter(t=>t.done).length+state.habits.filter((_,i)=>r.habits&&r.habits[i]).length:0;
+    const c=r?(r.tasks||[]).filter(t=>t.done).length+state.habits.filter(habit=>(!habit.archivedAt||d<=habit.archivedAt)&&r.habits&&r.habits[habit.id]).length:0;
     return {d,c};
   });
   const maxC=Math.max(4,...dateCounts.map(x=>x.c));
@@ -1444,15 +1534,16 @@ function renderArchive(){
   $('#archiveList').innerHTML=dates.length?dates.map(d=>{
     const v=state.days[d];
     const done=(v.tasks||[]).filter(t=>t.done).length;
-    const hDone=state.habits.filter((_,i)=>v.habits&&v.habits[i]).length;
+    const archivedHabits=state.habits.filter(habit=>!habit.archivedAt||d<=habit.archivedAt);
+    const hDone=archivedHabits.filter(habit=>v.habits&&v.habits[habit.id]).length;
     return `<div class="habit-row">
-      <div><b>${formatNiceDate(d,{weekday:'short',month:'long',day:'numeric',year:'numeric'})}</b> <span class="tag amber">SEALED</span><div class="tiny muted">${done}/${(v.tasks||[]).length} quests · ${hDone}/${state.habits.length} habits · Mood: ${safe(v.mood||'—')}</div></div>
+      <div><b>${formatNiceDate(d,{weekday:'short',month:'long',day:'numeric',year:'numeric'})}</b> <span class="tag amber">ARCHIVED</span><div class="tiny muted">${done}/${(v.tasks||[]).length} tasks · ${hDone}/${archivedHabits.length} habits · Mood: ${safe(v.mood||'—')}</div></div>
       <div style="display:flex;gap:6px">
         <button class="btn sm primary" onclick="openReport('${d}')">Read Report</button>
         <button class="btn sm sage" onclick="downloadDayExcel('${d}')">Excel</button>
       </div>
     </div>`;
-  }).join(''):'No sealed days match this filter yet.';
+  }).join(''):'No archived days match this filter yet.';
 }
 
 function openReport(d){
@@ -1463,13 +1554,13 @@ function openReport(d){
   $('#reportModalBody').innerHTML=`
     <div class="summary-report">
       <h2>Daily Report — ${formatNiceDate(d,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</h2>
-      <div class="tiny muted">Status: <b>SEALED (Read-Only)</b> · Mood: <b>${safe(v.mood||'—')}</b> · Energy: <b>${safe(v.energy||'—')}</b></div>
-      ${v.note?`<h4>Reflection</h4><p style="font-family:var(--serif);font-size:14px;white-space:pre-wrap;color:#4a3f38">${safe(v.note)}</p>`:''}
-      <h4>Quests, Tasks & Habits</h4>
+      <div class="tiny muted">Status: <b>ARCHIVED (Read-only)</b> · Mood: <b>${safe(v.mood||'—')}</b> · Energy: <b>${safe(v.energy||'—')}</b></div>
+      ${v.note?`<h4>Note</h4><p style="font-family:var(--serif);font-size:14px;white-space:pre-wrap;color:#4a3f38">${safe(v.note)}</p>`:''}
+      <h4>Tasks & Habits</h4>
       <div class="sheet-wrap">
         <table class="excel-table" style="min-width:100%">
-          <thead><tr><th>Category</th><th>Item</th><th>Area</th><th>Status</th><th>XP</th></tr></thead>
-          <tbody>${rows.map(r=>`<tr><td>${r.category}</td><td>${safe(r.name)}</td><td>${safe(r.area)}</td><td>${r.status}</td><td>${r.xp}</td></tr>`).join('')}</tbody>
+          <thead><tr><th>Category</th><th>Item</th><th>Area</th><th>Status</th></tr></thead>
+          <tbody>${rows.map(r=>`<tr><td>${safe(r.category)}</td><td>${safe(r.name)}</td><td>${safe(r.area)}</td><td>${safe(r.status)}</td></tr>`).join('')}</tbody>
         </table>
       </div>
       ${sLogs.length?`<h4>Study Sessions</h4>${sLogs.map(s=>`<div class="habit-row"><span>${safe(s.subject)} · ${safe(s.topic||'Study')} (Focus ${s.quality}/5)</span><strong>${s.minutes} min</strong></div>`).join('')}`:''}
@@ -1478,29 +1569,49 @@ function openReport(d){
 }
 function downloadDayExcel(d){
   const rows=getSheetRows('day',d);
-  downloadExcelTable('dayforge-sealed-'+d,rows,'DAYFORGE Sealed Day Report — '+d);
+  downloadExcelTable('dayforge-archived-'+d,rows,'DAYFORGE Archived Day Report — '+d);
 }
 
 // Memories
 let mediaRecorder,voiceChunks=[],voiceBlob=null;
+function readAsDataURL(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(reader.result);
+    reader.onerror=()=>reject(reader.error||new Error('File could not be read'));
+    reader.readAsDataURL(file);
+  });
+}
 async function startVoice(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==='undefined'){
+    notify('Voice recording is not supported in this browser');
+    return;
+  }
+  let stream;
   try{
-    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    stream=await navigator.mediaDevices.getUserMedia({audio:true});
     voiceChunks=[];mediaRecorder=new MediaRecorder(stream);
     mediaRecorder.ondataavailable=e=>voiceChunks.push(e.data);
     mediaRecorder.onstop=()=>{voiceBlob=new Blob(voiceChunks,{type:mediaRecorder.mimeType||'audio/webm'});stream.getTracks().forEach(t=>t.stop());$('#voiceStatus').textContent='Voice ready'};
     mediaRecorder.start();$('#recordVoice').disabled=true;$('#stopVoice').disabled=false;$('#voiceStatus').textContent='Recording…';
-  }catch(e){notify('Mic unavailable')}
+  }catch(error){
+    if(stream)stream.getTracks().forEach(track=>track.stop());
+    console.error('Could not start voice recording:',error);
+    $('#voiceStatus').textContent='Unavailable';
+    notify(error.name==='NotAllowedError'?'Microphone permission was denied':'Microphone is unavailable');
+  }
 }
 function stopVoice(){if(mediaRecorder&&mediaRecorder.state!=='inactive'){mediaRecorder.stop();$('#recordVoice').disabled=false;$('#stopVoice').disabled=true}}
 async function saveMemory(){
   const title=$('#memoryTitle').value.trim();if(!title)return notify('Add a title');
   let photo='',pf=$('#memoryPhoto').files[0];
-  if(pf){if(pf.size>1200000)return notify('Image must be < 1.2 MB');photo=await new Promise(res=>{let rd=new FileReader();rd.onload=()=>res(rd.result);rd.readAsDataURL(pf)})}
+  if(pf){if(pf.size>1200000)return notify('Image must be under 1.2 MB');photo=await readAsDataURL(pf)}
   let audio='';
-  if(voiceBlob){audio=await new Promise(res=>{let rd=new FileReader();rd.onload=()=>res(rd.result);rd.readAsDataURL(voiceBlob)})}
+  if(voiceBlob)audio=await readAsDataURL(voiceBlob);
   state.memories.push({id:Date.now(),title,date:$('#memoryDate').value||new Date().toISOString(),body:$('#memoryBody').value,photo,audio});
-  save();['memoryTitle','memoryBody','memoryPhoto'].forEach(id=>$('#'+id).value='');voiceBlob=null;$('#voiceStatus').textContent='Ready';renderMemories();notify('Memory saved');
+  if(!save()){state.memories.pop();return}
+  ['memoryTitle','memoryBody','memoryPhoto'].forEach(id=>$('#'+id).value='');
+  voiceBlob=null;$('#voiceStatus').textContent='Ready';renderMemories();notify('Memory saved');
 }
 function renderMemories(){
   const list=[...state.memories].sort((a,b)=>new Date(b.date)-new Date(a.date));
@@ -1511,9 +1622,14 @@ function renderMemories(){
       <div style="display:flex;justify-content:space-between"><span class="tiny muted">${new Date(m.date).toLocaleString()}</span><button class="btn sm" onclick="state.memories=state.memories.filter(x=>x.id!==${m.id});save();renderMemories()">Delete</button></div>
       <b style="display:block;margin:4px 0;font-family:var(--serif);font-size:15px">${safe(m.title)}</b>
       ${m.body?`<div class="tiny muted">${safe(m.body)}</div>`:''}
-      ${m.photo?`<img src="${m.photo}" alt="Memory">`:''}
-      ${m.audio?`<audio controls src="${m.audio}" style="width:100%;margin-top:6px"></audio>`:''}
+      ${/^data:image\/(?:png|jpeg|webp|gif);base64,[a-z\d+/=]+$/i.test(m.photo||'')?`<img src="${safe(m.photo)}" alt="Memory">`:''}
+      ${/^data:audio\/(?:webm|ogg|mpeg|wav|mp4|aac);base64,[a-z\d+/=]+$/i.test(m.audio||'')?`<audio controls src="${safe(m.audio)}" style="width:100%;margin-top:6px"></audio>`:''}
     </div>`).join(''):'No memories saved yet.';
+}
+function renderSettings(){
+  const profile=state.profile;
+  $('#nameSetting').value=profile.name||'';
+  $('#classSetting').value=['Personal','Student','Work','General'].includes(profile.class)?profile.class:'Personal';
 }
 
 // Reminders check
@@ -1531,14 +1647,21 @@ function checkReminders(){
 function render(){
   const p=state.profile;
   $('#sideName').textContent=p.name;
-  $('#sideAvatar').textContent=p.avatar;
-  const lvl=String(1+Math.floor(p.xp/250)).padStart(2,'0');
-  $('#sideLevel').textContent='Level '+lvl+' · '+p.class;
-  $('#sideXp').style.width=((p.xp%250)/250*100)+'%';
-  $('#sideXpText').textContent=(p.xp%250)+' / 250 XP';
+  $('#sideAvatar').textContent=(p.avatar||p.name||'F').slice(0,1).toUpperCase();
+  $('#sideWorkspace').textContent=(p.class||'Personal')+' workspace';
+  const tasks=rec().tasks||[];
+  const done=tasks.filter(task=>task.done).length;
+  const progress=tasks.length?Math.round(done/tasks.length*100):0;
+  $('#sideProgress').style.width=progress+'%';
+  $('#sideProgressText').textContent='Today '+progress+'%';
   $('#dateTitle').textContent=formatNiceDate(today(),{weekday:'long',month:'long',day:'numeric'});
   updateGreeting();
-  renderDashboard();renderPlanner();renderSheet();renderHabits();renderGoals();renderStudent();renderAnalytics();renderArchive();renderMemories();
+  const renderers={
+    dashboard:renderDashboard,planner:renderPlanner,sheet:renderSheet,habits:renderHabits,
+    goals:renderGoals,student:renderStudent,analytics:renderAnalytics,archive:renderArchive,
+    memories:renderMemories,settings:renderSettings
+  };
+  if(renderers[activeView])renderers[activeView]();
 }
 
 // Events
@@ -1547,20 +1670,20 @@ $('#addTaskBtn').onclick=addTask;
 $('#newTask').addEventListener('keydown',e=>{if(e.key==='Enter')addTask()});
 $$('.mood').forEach(b=>b.onclick=()=>{if(locked(today()))return;rec().mood=b.dataset.mood;save();renderDashboard()});
 $('#saveCheckin').onclick=()=>{if(locked(today()))return;rec().energy=$('#energy').value;rec().note=$('#dailyNote').value;save();notify('Check-in saved. Rest well!')};
-$('#sealNowBtn').onclick=()=>{if(locked(today()))return;rec().sealed=true;rec().sealedAt=Date.now();save();render();notify('Today sealed cleanly! Find it in Sealed Days.')};
+$('#sealNowBtn').onclick=()=>{if(locked(today()))return;rec().sealed=true;rec().sealedAt=Date.now();save();render();notify('Today archived')};
 
 // Planner Events
-$('#calPrevBtn').onclick=()=>{calViewDate.setMonth(calViewDate.getMonth()-1);renderPlanner()};
-$('#calNextBtn').onclick=()=>{calViewDate.setMonth(calViewDate.getMonth()+1);renderPlanner()};
+$('#calPrevBtn').onclick=()=>{calViewDate.setDate(1);calViewDate.setMonth(calViewDate.getMonth()-1);renderPlanner()};
+$('#calNextBtn').onclick=()=>{calViewDate.setDate(1);calViewDate.setMonth(calViewDate.getMonth()+1);renderPlanner()};
 $('#addPlanTaskBtn').onclick=()=>{
   const title=$('#planTaskTitle').value.trim();if(!title)return notify('Write an item first');
-  addTaskForDate(plannerSelectedDate,title,$('#planTaskType').value,$('#planTaskArea').value,$('#planTaskTime').value);
+  if(!addTaskForDate(plannerSelectedDate,title,$('#planTaskType').value,$('#planTaskArea').value,$('#planTaskTime').value))return;
   $('#planTaskTitle').value='';$('#planTaskTime').value='';
   notify('Scheduled for '+plannerSelectedDate);
 };
 $('#planTaskTitle').addEventListener('keydown',e=>{if(e.key==='Enter')$('#addPlanTaskBtn').click()});
 $('#savePlanNoteBtn').onclick=()=>{
-  if(locked(plannerSelectedDate))return;
+  if(plannerSelectedDate<today()||locked(plannerSelectedDate))return notify('Past days are read-only.');
   dayRecord(plannerSelectedDate,true).note=$('#planDayNote').value;
   save();notify('Intention saved for '+plannerSelectedDate);
 };
@@ -1568,7 +1691,7 @@ $('#copyPlanToNextBtn').onclick=()=>{
   const src=state.days[plannerSelectedDate];
   if(!src||!(src.tasks||[]).length)return notify('Nothing to copy yet');
   const nextD=addDays(plannerSelectedDate,1);
-  if(locked(nextD))return notify('Next day is sealed');
+  if(locked(nextD))return notify('Next day is archived');
   const dst=dayRecord(nextD,true);
   src.tasks.forEach(t=>dst.tasks.push({id:Date.now()+Math.floor(Math.random()*9999),title:t.title,type:t.type,area:t.area,time:t.time||'',done:false}));
   save();selectPlannerDate(nextD);notify('Copied to '+nextD);
@@ -1586,7 +1709,7 @@ $$('#archivePeriodTabs .pill-tab').forEach(b=>b.onclick=()=>{archivePeriod=b.dat
 
 $('#addHabit').onclick=()=>{
   const name=$('#habitInput').value.trim();if(!name)return notify('Enter habit name');
-  state.habits.push({name,target:$('#habitTarget').value.trim()||'1x',area:$('#habitArea').value,cue:$('#habitCue').value.trim()});
+  state.habits.push({id:'habit-'+Date.now(),name,target:$('#habitTarget').value.trim()||'1x',area:$('#habitArea').value,cue:$('#habitCue').value.trim()});
   $('#habitInput').value='';$('#habitTarget').value='';$('#habitCue').value='';
   save();render();notify('Habit added');
 };
@@ -1626,7 +1749,7 @@ $('#addTopic').onclick=()=>{
 };
 $('#addMock').onclick=()=>{
   const name=$('#mockName').value.trim(),score=Number($('#mockScore').value),max=Number($('#mockMax').value);
-  if(!name||max<=0)return notify('Enter test name and max marks');
+  if(!name||!Number.isFinite(score)||score<0||!Number.isFinite(max)||max<=0||score>max)return notify('Enter a valid name and score within the maximum marks');
   state.mocks.push({id:Date.now(),name,date:$('#mockDate').value||today(),score,max});
   $('#mockName').value='';$('#mockScore').value='';save();render();notify('Mock score saved');
 };
@@ -1636,7 +1759,11 @@ $('#addError').onclick=()=>{
   $('#errorTitle').value='';$('#errorNote').value='';save();renderStudent();notify('Added to revision queue');
 };
 
-$('#recordVoice').onclick=startVoice;$('#stopVoice').onclick=stopVoice;$('#saveMemory').onclick=saveMemory;
+$('#recordVoice').onclick=startVoice;$('#stopVoice').onclick=stopVoice;
+$('#saveMemory').onclick=()=>saveMemory().catch(error=>{
+  console.error('Could not save memory:',error);
+  notify('Memory could not be read or saved');
+});
 $('#closeReportModal').onclick=()=>$('#reportModal').classList.remove('open');
 $('#modalDownloadExcel').onclick=()=>{if(currentReportDate)downloadDayExcel(currentReportDate)};
 $('#modalDownloadPdf').onclick=()=>window.print();
@@ -1645,29 +1772,38 @@ $('#exportPdfGlobal').onclick=exportSheetPdf;
 
 $('#saveIdentity').onclick=()=>{
   state.profile.name=$('#nameSetting').value.trim()||'Friend';
-  state.profile.class=$('#classSetting').value;state.profile.avatar=$('#avatarSetting').value;
+  state.profile.class=$('#classSetting').value;
+  state.profile.avatar=state.profile.name.slice(0,1).toUpperCase();
   save();render();notify('Profile updated');
 };
 $('#exportJsonBtn').onclick=()=>{
   const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);a.download='dayforge-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href);notify('JSON backup exported');
+  a.href=URL.createObjectURL(blob);a.download='dayforge-backup-'+today()+'.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);notify('JSON backup exported');
 };
 $('#importJsonBtn').onclick=()=>$('#importFile').click();
 $('#importFile').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
-  try{const x=JSON.parse(await f.text());if(!x.days)throw Error();state=x;rollover();render();notify('Backup restored!')}
-  catch(err){notify('Invalid backup file')}
+  try{
+    const x=JSON.parse(await f.text());
+    if(!x||typeof x!=='object'||!x.days||typeof x.days!=='object'||Array.isArray(x.days))throw Error('Invalid backup structure');
+    const previous=state;
+    state=normalizeState(x);
+    if(!save()){state=previous;return}
+    rollover();render();notify('Backup restored');
+  }catch(err){console.error('Could not restore Dayforge backup:',err);notify('Invalid backup file')}
+  finally{e.target.value=''}
 };
 
 $('#sheetAnchorDate').value=today();
 $('#analyticsAnchorDate').value=today();
-$('#memoryDate').value=new Date().toISOString().slice(0,16);
+$('#memoryDate').value=dateKey()+'T'+String(new Date().getHours()).padStart(2,'0')+':'+String(new Date().getMinutes()).padStart(2,'0');
 $('#nameSetting').value=state.profile.name;
 $('#classSetting').value=state.profile.class;
-$('#avatarSetting').value=state.profile.avatar;
 
 setInterval(checkReminders,15000);
 rollover();render();
+if(stateLoadWarning)notify(stateLoadWarning);
 </script>
 </body>
 </html>
