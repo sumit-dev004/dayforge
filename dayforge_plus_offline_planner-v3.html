@@ -1159,6 +1159,17 @@ body.app-ready .launch-screen{display:none!important}
         <button class="btn" id="saveAppearance" style="margin-top:14px">Save appearance</button>
       </div>
       <div class="card">
+        <h3 style="margin-top:0;font-size:15px">Desktop notifications</h3>
+        <p class="tiny muted">Show reminder pop-ups through Windows, macOS, or Linux when this app is open and the browser or desktop package supports notifications.</p>
+        <p id="notificationStatus" class="data-file-status" role="status">Checking notification support…</p>
+        <label class="settings-check"><input id="desktopNotificationsSetting" type="checkbox"> Enable system notifications for reminders</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+          <button class="btn primary" id="requestNotificationPermission">Enable OS notifications</button>
+          <button class="btn" id="testDesktopNotification">Send test notification</button>
+        </div>
+        <p class="tiny muted" style="margin-top:12px">Because Dayforge is offline-first, scheduled notifications cannot run after the app is closed. Permission is controlled by your browser and operating system.</p>
+      </div>
+      <div class="card">
         <h3 style="margin-top:0;font-size:15px">Local data file</h3>
         <p id="dataFileStatus" class="data-file-status" role="status">Checking your local storage…</p>
         <p class="tiny muted">Connect a JSON text file to keep an automatic, portable copy on this computer.</p>
@@ -1279,7 +1290,7 @@ const defaultState=()=>({
   habits:[],
   routines:[],
   goals:[],study:[],topics:{},mocks:[],errors:[],memories:[],reminders:[],
-  preferences:{density:'comfortable',reduceMotion:false},
+  preferences:{density:'comfortable',reduceMotion:false,desktopNotifications:true},
   student:{track:'JEE'},
   days:{},
   activeDate:today()
@@ -1330,7 +1341,8 @@ function normalizeState(data){
       ...defaults.preferences,
       ...savedPreferences,
       density:savedPreferences.density==='compact'?'compact':'comfortable',
-      reduceMotion:savedPreferences.reduceMotion===true
+      reduceMotion:savedPreferences.reduceMotion===true,
+      desktopNotifications:savedPreferences.desktopNotifications!==false
     },
     habits:normalizedHabits,
     routines:records(data.routines).map((routine,index)=>({
@@ -2849,6 +2861,63 @@ function updateJournalInsights(){
   $('#journalWordCount').textContent=String(words);
   $('#journalMemorySummary').textContent=memoryCount+' memor'+(memoryCount===1?'y':'ies');
 }
+function renderNotificationSettings(){
+  const available='Notification'in window;
+  const permission=available?Notification.permission:'unsupported';
+  const enabled=state.preferences.desktopNotifications===true;
+  $('#desktopNotificationsSetting').checked=enabled;
+  $('#desktopNotificationsSetting').disabled=!available;
+  $('#requestNotificationPermission').disabled=!available||permission!=='default';
+  $('#testDesktopNotification').disabled=!available||permission!=='granted'||!enabled;
+  if(!available){
+    $('#notificationStatus').textContent='OS notifications are unavailable in this browser context. In-app reminders will still appear while Dayforge is open.';
+    $('#requestNotificationPermission').textContent='Not supported here';
+  }else if(permission==='granted'){
+    $('#notificationStatus').textContent=enabled?'Permission granted. Reminder alerts will be sent to your operating system while Dayforge is running.':'Permission granted, but system reminders are turned off.';
+    $('#requestNotificationPermission').textContent='Permission granted';
+  }else if(permission==='denied'){
+    $('#notificationStatus').textContent='Notifications are blocked. Allow them for Dayforge in your browser and operating system settings.';
+    $('#requestNotificationPermission').textContent='Permission blocked';
+  }else{
+    $('#notificationStatus').textContent='Permission has not been requested. Enable OS notifications to receive reminder pop-ups.';
+    $('#requestNotificationPermission').textContent='Enable OS notifications';
+  }
+}
+async function requestDesktopNotificationPermission(){
+  if(!('Notification'in window)){
+    renderNotificationSettings();
+    notify('OS notifications are not supported in this app context.');
+    return;
+  }
+  try{
+    const permission=await Notification.requestPermission();
+    if(permission==='granted'&&!state.preferences.desktopNotifications){
+      const previous=state.preferences;
+      state.preferences={...previous,desktopNotifications:true};
+      if(!save()){state.preferences=previous;renderNotificationSettings();return}
+    }
+    renderNotificationSettings();
+    notify(permission==='granted'?'Desktop reminders enabled':permission==='denied'?'Notification permission was denied':'Notification permission was not granted');
+  }catch(error){
+    console.error('Could not request desktop notification permission:',error);
+    renderNotificationSettings();
+    notify('Could not request OS notification permission.');
+  }
+}
+function sendTestDesktopNotification(){
+  if(!('Notification'in window)||Notification.permission!=='granted'||!state.preferences.desktopNotifications){
+    notify('Enable desktop notifications before sending a test.');
+    return;
+  }
+  try{
+    const notification=new Notification('Dayforge test',{body:'Desktop reminders are ready on this device.'});
+    notification.onclick=()=>{window.focus();notification.close()};
+    notify('Test notification sent');
+  }catch(error){
+    console.error('Could not display a desktop notification:',error);
+    notify('The operating system could not display this notification.');
+  }
+}
 function renderSettings(){
   const profile=state.profile;
   $('#nameSetting').value=profile.name||'';
@@ -2856,6 +2925,7 @@ function renderSettings(){
   $('#classSetting').value=['Personal','Student','Work','General'].includes(profile.class)?profile.class:'Personal';
   $('#displayDensity').value=state.preferences.density;
   $('#reduceMotionSetting').checked=state.preferences.reduceMotion===true;
+  renderNotificationSettings();
   renderDataFileStatus();
 }
 function renderJournal(){
@@ -2888,7 +2958,13 @@ function checkReminders(){
     if(r.time===time&&r.lastFired!==key){
       r.lastFired=key;save();
       notify('Reminder: '+r.label);
-      if('Notification'in window&&Notification.permission==='granted')new Notification(r.label,{body:r.context||'Dayforge'});
+      if(state.preferences.desktopNotifications&&'Notification'in window&&Notification.permission==='granted'){
+        try{new Notification(r.label,{body:r.context||'Dayforge'})}
+        catch(error){
+          console.error('Could not display reminder notification:',error);
+          notify('Reminder saved, but the operating system could not display its notification.');
+        }
+      }
     }
   });
 }
@@ -3004,7 +3080,7 @@ $('#addReminder').onclick=()=>{
   if(!save()){state.reminders.pop();refreshCurrentSnapshots();return}
   $('#reminderLabel').value='';$('#reminderContext').value='';
   renderHabits();
-  if('Notification'in window&&Notification.permission==='default')Notification.requestPermission();
+  if(state.preferences.desktopNotifications&&'Notification'in window&&Notification.permission==='default')requestDesktopNotificationPermission();
   notify('Reminder set');
 };
 $('#addGoal').onclick=()=>{
@@ -3149,6 +3225,19 @@ $('#saveAppearance').onclick=()=>{
   }
   notify('Appearance updated');
 };
+$('#desktopNotificationsSetting').onchange=()=>{
+  const previous=state.preferences;
+  state.preferences={...previous,desktopNotifications:$('#desktopNotificationsSetting').checked};
+  if(!save()){
+    state.preferences=previous;
+    renderNotificationSettings();
+    return;
+  }
+  renderNotificationSettings();
+  notify(state.preferences.desktopNotifications?'Desktop reminders enabled':'Desktop reminders disabled');
+};
+$('#requestNotificationPermission').onclick=requestDesktopNotificationPermission;
+$('#testDesktopNotification').onclick=sendTestDesktopNotification;
 $('#connectDataFileBtn').onclick=connectDataFile;
 $('#disconnectDataFileBtn').onclick=disconnectDataFile;
 $('#exportJsonBtn').onclick=()=>{
@@ -3268,6 +3357,7 @@ async function initializeApp(){
   $('#journalDate').value=today();
   $('#historyDate').value=today();
   setInterval(checkReminders,15000);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkReminders()});
   rollover();
   render();
   renderDataFileStatus();
