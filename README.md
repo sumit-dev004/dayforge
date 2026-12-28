@@ -13,7 +13,8 @@ Dayforge is an offline-first planner that runs locally in a browser.
 - Searchable day history with Excel and print/PDF exports
 - Journal memories with optional photos and voice notes
 - Local JSON backup and restore
+- First-use name and email setup, followed by an optional, skippable quick guide
 
 ## Run
 
-Keep `Dayforge Logo.png` beside `dayforge_plus_offline_planner-v3.html`, then open the HTML file in a modern browser. Data is stored in that browser's local storage; use **Journal > Settings > Backup & Restore** to export or restore a JSON backup.
+Keep `Dayforge Logo.png` beside `dayforge_plus_offline_planner-v3.html`, then open the HTML file in a modern browser. Your profile and planner data stay in that browser's local storage; use **Journal > Settings > Backup & Restore** to export or restore a JSON backup.

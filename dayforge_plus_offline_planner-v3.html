@@ -450,6 +450,33 @@ main{padding:28px clamp(18px,3.5vw,52px) 48px;max-width:1540px}
 input,select,textarea{background:#fbfcfb;border-radius:10px}
 :focus-visible{outline:3px solid rgba(53,107,86,.3);outline-offset:2px}
 .modal{border-radius:18px}
+.onboarding-backdrop{z-index:25;background:rgba(35,27,21,.58)}
+.onboarding-modal{width:min(540px,100%);padding:clamp(22px,5vw,38px);border-radius:24px}
+.onboarding-brand{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:28px}
+.onboarding-logo-wrap{flex:0 0 auto;width:min(48%,190px);padding:6px 9px;border-radius:9px;background:#211b18}
+.onboarding-brand img{display:block;width:100%;height:auto}
+.onboarding-modal h2{margin:6px 0 9px;font-size:clamp(23px,4vw,30px);letter-spacing:-.8px;line-height:1.18}
+.onboarding-copy{margin:0 0 20px;color:var(--muted);font-size:13px;line-height:1.65}
+.onboarding-modal .field{margin-bottom:14px}
+.onboarding-modal .field label{font-size:12px}
+.onboarding-modal .field input{font-size:14px;padding:12px 13px}
+.onboarding-private{margin:2px 0 17px;color:var(--muted);font-size:11px}
+.onboarding-submit{width:100%;padding:12px 16px}
+.onboarding-step-count{font-size:10px;letter-spacing:1.2px;font-weight:800;color:var(--accent)}
+.onboarding-progress{display:flex;gap:6px;margin:10px 0 26px}
+.onboarding-progress span{width:27px;height:4px;border-radius:99px;background:#eee4da}
+.onboarding-progress span.active{background:var(--accent)}
+.onboarding-tip{border:1px solid #f2dfc8;background:#fff8ee;color:#725234;padding:13px 15px;border-radius:12px;font-size:12px;line-height:1.55}
+.onboarding-actions{display:flex;align-items:center;gap:8px;margin-top:26px}
+.onboarding-skip{margin-left:auto;border-color:transparent;background:transparent;color:var(--muted)}
+.onboarding-skip:hover{background:var(--accent-soft);color:var(--accent)}
+[hidden]{display:none!important}
+@media(max-width:520px){
+  .onboarding-modal{padding:20px}
+  .onboarding-brand{margin-bottom:22px}
+  .onboarding-actions{flex-wrap:wrap}
+  .onboarding-actions .btn{padding-left:10px;padding-right:10px;font-size:11px}
+}
 .launch-screen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:#211b18;animation:launchFadeOut .45s ease 1.25s forwards}
 .launch-content{display:grid;justify-items:center;width:min(88vw,780px);text-align:center;animation:logoFadeIn .75s cubic-bezier(.2,.75,.25,1) both}
 .launch-logo{display:block;width:100%;height:auto}
@@ -979,6 +1006,7 @@ input,select,textarea{background:#fbfcfb;border-radius:10px}
       <div class="card">
         <h3 style="margin-top:0;font-size:15px">Your Profile</h3>
         <div class="field"><label>Name</label><input id="nameSetting"></div>
+        <div class="field"><label>Email address</label><input id="emailSetting" type="email" autocomplete="email" placeholder="you@example.com"></div>
         <div class="field"><label>Workspace type</label><select id="classSetting"><option>Personal</option><option>Student</option><option>Work</option><option>General</option></select></div>
         <button class="btn primary" id="saveIdentity">Save Profile</button>
       </div>
@@ -1012,6 +1040,44 @@ input,select,textarea{background:#fbfcfb;border-radius:10px}
   </div>
 </div>
 
+<div class="modal-backdrop onboarding-backdrop" id="onboardingModal" role="dialog" aria-modal="true" aria-labelledby="onboardingTitle" aria-describedby="onboardingDescription">
+  <section class="modal onboarding-modal">
+    <div class="onboarding-brand">
+      <div class="onboarding-logo-wrap"><img src="Dayforge Logo.png" alt="Dayforge"></div>
+      <span class="tag warm">YOUR PERSONAL SPACE</span>
+    </div>
+    <div id="onboardingDetails">
+      <div class="eyebrow">A WARM WELCOME</div>
+      <h2 id="onboardingTitle">Let's make this space yours.</h2>
+      <p id="onboardingDescription" class="onboarding-copy">Tell us what to call you. Your details stay in this browser; Dayforge won’t send emails or create an online account.</p>
+      <form id="onboardingForm">
+        <div class="field">
+          <label for="onboardingName">Your name</label>
+          <input id="onboardingName" name="name" autocomplete="name" maxlength="80" placeholder="What should we call you?" required>
+        </div>
+        <div class="field">
+          <label for="onboardingEmail">Email address</label>
+          <input id="onboardingEmail" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
+        </div>
+        <div class="onboarding-private">Your name and email are saved only on this device.</div>
+        <button class="btn primary onboarding-submit" type="submit">Save and continue</button>
+      </form>
+    </div>
+    <div id="onboardingGuide" hidden>
+      <div class="onboarding-step-count" id="onboardingStepCount">STEP 1 OF 3</div>
+      <div class="onboarding-progress" id="onboardingProgress" aria-hidden="true"><span></span><span></span><span></span></div>
+      <h2 id="onboardingGuideTitle"></h2>
+      <p id="onboardingGuideCopy" class="onboarding-copy"></p>
+      <div class="onboarding-tip" id="onboardingGuideTip"></div>
+      <div class="onboarding-actions">
+        <button class="btn" type="button" id="onboardingBack">Back</button>
+        <button class="btn onboarding-skip" type="button" id="onboardingSkip">Skip instructions</button>
+        <button class="btn primary" type="button" id="onboardingNext">Next</button>
+      </div>
+    </div>
+  </section>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1042,7 +1108,7 @@ const subjectSets={
 
 const defaultState=()=>({
   version:4,
-  profile:{name:'Friend',class:'Personal',avatar:'F'},
+  profile:{name:'Friend',email:'',class:'Personal',avatar:'F',onboardingComplete:false,onboardingStage:'details'},
   habits:[],
   routines:[],
   goals:[],study:[],topics:{},mocks:[],errors:[],memories:[],reminders:[],
@@ -1056,7 +1122,23 @@ function normalizeState(data){
   if(!data||typeof data!=='object'||Array.isArray(data))return defaults;
   const objectOrEmpty=value=>value&&typeof value==='object'&&!Array.isArray(value)?value:{};
   const records=value=>Array.isArray(value)?value.filter(item=>item&&typeof item==='object'&&!Array.isArray(item)):[];
+  const savedProfile=objectOrEmpty(data.profile);
+  const hasOnboardingFlag=Object.prototype.hasOwnProperty.call(savedProfile,'onboardingComplete');
   const topics=objectOrEmpty(data.topics);
+  const hasPriorActivity=
+    ['habits','routines','goals','study','mocks','errors','memories','reminders'].some(key=>records(data[key]).length>0)
+    ||Object.values(topics).some(subjectTopics=>records(subjectTopics).length>0)
+    ||Object.values(objectOrEmpty(data.days)).some(value=>{
+      const day=objectOrEmpty(value);
+      return records(day.tasks).length>0
+        ||records(day.goalSnapshot).length>0
+        ||records(day.reminderSnapshot).length>0
+        ||!!(day.mood||day.energy||day.note||day.intention)
+        ||Object.values(objectOrEmpty(day.habits)).some(Boolean)
+        ||Object.values(objectOrEmpty(day.routines)).some(Boolean);
+    });
+  const hasPersonalizedProfile=String(savedProfile.name||'Friend').trim().toLowerCase()!=='friend'||!!savedProfile.email;
+  const needsOnboarding=!hasOnboardingFlag&&!hasPriorActivity&&!hasPersonalizedProfile;
   const normalizedHabits=records(data.habits).map((habit,index)=>({
     ...objectOrEmpty(habit),
     id:String(objectOrEmpty(habit).id||'habit-'+(index+1))
@@ -1065,7 +1147,15 @@ function normalizeState(data){
     ...defaults,
     ...data,
     version:4,
-    profile:{...defaults.profile,...objectOrEmpty(data.profile)},
+    profile:{
+      ...defaults.profile,
+      ...savedProfile,
+      email:String(savedProfile.email||''),
+      onboardingComplete:hasOnboardingFlag?savedProfile.onboardingComplete===true:!needsOnboarding,
+      onboardingStage:hasOnboardingFlag
+        ?savedProfile.onboardingComplete===true?'complete':savedProfile.onboardingStage==='guide'?'guide':'details'
+        :needsOnboarding?'details':'complete'
+    },
     student:{...defaults.student,...objectOrEmpty(data.student)},
     habits:normalizedHabits,
     routines:records(data.routines).map((routine,index)=>({
@@ -1140,7 +1230,7 @@ try{
   console.error('Could not load saved Dayforge data:',error);
 }
 
-let sheetPeriod='day', analyticsPeriod='day', archivePeriod='all', currentReportDate=null, activeView='dashboard';
+let sheetPeriod='day', analyticsPeriod='day', archivePeriod='all', currentReportDate=null, activeView='dashboard', onboardingStep=0;
 let plannerSelectedDate=today();
 let calViewDate=new Date(today()+'T00:00:00');
 
@@ -1261,6 +1351,64 @@ function updateGreeting(){
     'Good evening':'Give yourself credit for today. Tomorrow can start fresh.'
   };
   $('#warmSub').textContent=subs[g];
+}
+
+const onboardingGuideSteps=[
+  {
+    label:'01 · YOUR DASHBOARD',
+    title:'Start with today.',
+    copy:'Your dashboard gathers completed items, focus time, and activity charts in one calm overview.',
+    tip:'Use the Day, Week, Month, and Year filters to change the view.'
+  },
+  {
+    label:'02 · MAKE A PLAN',
+    title:'Plan around real life.',
+    copy:'In Planning, choose a date and add tasks. The other tabs hold your habits, routines, goals, and subject-based study plans.',
+    tip:'You can plan ahead anytime. Past days stay read-only so your history remains safe.'
+  },
+  {
+    label:'03 · REFLECT AND REMEMBER',
+    title:'Keep the moments that matter.',
+    copy:'Use Journal for check-ins, notes, photos, and voice memories. History brings each day together by category and subject.',
+    tip:'Your entries stay in this browser. Export a backup from Journal > Settings whenever you need one.'
+  }
+];
+function renderOnboardingGuide(){
+  const step=onboardingGuideSteps[onboardingStep];
+  $('#onboardingDetails').hidden=true;
+  $('#onboardingGuide').hidden=false;
+  $('#onboardingModal').setAttribute('aria-labelledby','onboardingGuideTitle');
+  $('#onboardingModal').setAttribute('aria-describedby','onboardingGuideCopy');
+  $('#onboardingStepCount').textContent=step.label;
+  $('#onboardingGuideTitle').textContent=step.title;
+  $('#onboardingGuideCopy').textContent=step.copy;
+  $('#onboardingGuideTip').textContent=step.tip;
+  $$('#onboardingProgress span').forEach((bar,index)=>bar.classList.toggle('active',index<=onboardingStep));
+  $('#onboardingBack').disabled=onboardingStep===0;
+  $('#onboardingNext').textContent=onboardingStep===onboardingGuideSteps.length-1?'Finish and get started':'Next';
+}
+function startOnboarding(){
+  if(state.profile.onboardingComplete)return;
+  $('#onboardingModal').classList.add('open');
+  if(state.profile.onboardingStage==='guide'){
+    renderOnboardingGuide();
+    $('#onboardingNext').focus();
+    return;
+  }
+  $('#onboardingModal').setAttribute('aria-labelledby','onboardingTitle');
+  $('#onboardingModal').setAttribute('aria-describedby','onboardingDescription');
+  $('#onboardingDetails').hidden=false;
+  $('#onboardingGuide').hidden=true;
+  $('#onboardingName').value=state.profile.name==='Friend'?'':state.profile.name;
+  $('#onboardingEmail').value=state.profile.email||'';
+  window.requestAnimationFrame(()=>$('#onboardingName').focus());
+}
+function finishOnboarding(){
+  const previousProfile=state.profile;
+  state.profile={...previousProfile,onboardingComplete:true,onboardingStage:'complete'};
+  if(!save()){state.profile=previousProfile;return}
+  $('#onboardingModal').classList.remove('open');
+  render();
 }
 
 function go(v){
@@ -2164,6 +2312,7 @@ function deleteMemory(id){
 function renderSettings(){
   const profile=state.profile;
   $('#nameSetting').value=profile.name||'';
+  $('#emailSetting').value=profile.email||'';
   $('#classSetting').value=['Personal','Student','Work','General'].includes(profile.class)?profile.class:'Personal';
 }
 function renderJournal(){
@@ -2362,11 +2511,45 @@ $('#closeReportModal').onclick=()=>$('#reportModal').classList.remove('open');
 $('#modalDownloadExcel').onclick=()=>{if(currentReportDate)downloadDayExcel(currentReportDate)};
 $('#modalDownloadPdf').onclick=()=>{if(currentReportDate)printDayReport(currentReportDate)};
 
+$('#onboardingForm').onsubmit=event=>{
+  event.preventDefault();
+  if(!event.currentTarget.reportValidity())return;
+  const name=$('#onboardingName').value.trim();
+  const email=$('#onboardingEmail').value.trim();
+  if(!name){
+    $('#onboardingName').setCustomValidity('Please enter your name.');
+    $('#onboardingName').reportValidity();
+    return;
+  }
+  const previousProfile=state.profile;
+  state.profile={...previousProfile,name,email,avatar:name.slice(0,1).toUpperCase(),onboardingComplete:false,onboardingStage:'guide'};
+  if(!save()){state.profile=previousProfile;return}
+  render();
+  onboardingStep=0;
+  renderOnboardingGuide();
+  $('#onboardingNext').focus();
+};
+$('#onboardingName').oninput=event=>event.target.setCustomValidity('');
+$('#onboardingBack').onclick=()=>{
+  if(onboardingStep===0)return;
+  onboardingStep--;
+  renderOnboardingGuide();
+};
+$('#onboardingNext').onclick=()=>{
+  if(onboardingStep===onboardingGuideSteps.length-1){finishOnboarding();return}
+  onboardingStep++;
+  renderOnboardingGuide();
+};
+$('#onboardingSkip').onclick=finishOnboarding;
+
 $('#saveIdentity').onclick=()=>{
-  state.profile.name=$('#nameSetting').value.trim()||'Friend';
-  state.profile.class=$('#classSetting').value;
-  state.profile.avatar=state.profile.name.slice(0,1).toUpperCase();
-  save();render();notify('Profile updated');
+  const email=$('#emailSetting').value.trim();
+  if(email&&!$('#emailSetting').checkValidity())return notify('Enter a valid email address');
+  const name=$('#nameSetting').value.trim()||'Friend';
+  const previousProfile=state.profile;
+  state.profile={...previousProfile,name,email,class:$('#classSetting').value,avatar:name.slice(0,1).toUpperCase()};
+  if(!save()){state.profile=previousProfile;return}
+  render();notify('Profile updated');
 };
 $('#exportJsonBtn').onclick=()=>{
   const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');
@@ -2394,11 +2577,13 @@ $('#journalDate').value=today();
 $('#historyDate').value=today();
 $('#memoryDate').value=dateKey()+'T'+String(new Date().getHours()).padStart(2,'0')+':'+String(new Date().getMinutes()).padStart(2,'0');
 $('#nameSetting').value=state.profile.name;
+$('#emailSetting').value=state.profile.email||'';
 $('#classSetting').value=state.profile.class;
 
 setInterval(checkReminders,15000);
 rollover();render();
 if(stateLoadWarning)notify(stateLoadWarning);
+startOnboarding();
 </script>
 </body>
 </html>
