@@ -1,6 +1,6 @@
 # Dayforge
 
-Dayforge is a minimal, offline-first planner delivered as a single HTML file.
+Dayforge is an offline-first planner that runs locally in a browser.
 
 ## Features
 
@@ -16,4 +16,4 @@ Dayforge is a minimal, offline-first planner delivered as a single HTML file.
 
 ## Run
 
-Keep `Dayforge Sunrise Logo.png` beside `dayforge_plus_offline_planner-v3.html`, then open the HTML file in a modern browser. Data is stored in that browser's local storage; use **Journal > Settings > Backup & Restore** to export or restore a JSON backup.
+Keep `Dayforge Logo.png` beside `dayforge_plus_offline_planner-v3.html`, then open the HTML file in a modern browser. Data is stored in that browser's local storage; use **Journal > Settings > Backup & Restore** to export or restore a JSON backup.
