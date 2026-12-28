@@ -16,4 +16,4 @@ Dayforge is a minimal, offline-first planner delivered as a single HTML file.
 
 ## Run
 
-Open `dayforge_plus_offline_planner-v3.html` in a modern browser. Data is stored in that browser's local storage; use **Journal → Settings → Backup & Restore** to export or restore a JSON backup.
+Keep `Dayforge Sunrise Logo.png` beside `dayforge_plus_offline_planner-v3.html`, then open the HTML file in a modern browser. Data is stored in that browser's local storage; use **Journal > Settings > Backup & Restore** to export or restore a JSON backup.
