@@ -323,6 +323,30 @@ input:focus,select:focus,textarea:focus{
 .memory-item{padding:12px 0;border-bottom:1px dashed var(--line)}
 .memory-item:last-child{border:0}
 .memory-item img{display:block;max-width:100%;max-height:190px;border-radius:12px;margin-top:8px;border:1px solid var(--line)}
+.journal-export-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-left:auto}
+.journal-insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:0 0 14px}
+.journal-insight{display:flex;align-items:center;gap:12px;min-width:0;padding:13px 15px;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:var(--shadow)}
+.journal-insight-icon{display:grid;place-items:center;width:35px;height:35px;flex:0 0 35px;border-radius:11px;background:#f0f0f0;color:#222;font-size:18px}
+.journal-insight small,.journal-insight b{display:block}
+.journal-insight small{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.45px}
+.journal-insight b{margin-top:3px;font-size:13px;overflow-wrap:anywhere}
+.journal-photo-preview{display:flex;align-items:center;gap:12px;margin-top:-4px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#f8f8f8}
+.journal-photo-preview img{width:78px;height:66px;object-fit:cover;border-radius:8px}
+.journal-photo-preview span{min-width:0;flex:1;font-size:11px;overflow-wrap:anywhere}
+.journal-search{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fafafa;color:var(--muted)}
+.journal-search input{width:100%;border:0;padding:0;background:transparent;outline:none}
+.memory-grid{display:grid;gap:10px}
+.memory-item{overflow:hidden;padding:0;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow)}
+.memory-item-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px 0}
+.memory-item-date{color:var(--muted);font-size:10px}
+.memory-item-body{padding:6px 13px 12px}
+.memory-item-body h4{margin:0 0 5px;font-size:14px;overflow-wrap:anywhere}
+.memory-item-text{font-size:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.memory-photo-link{display:block}
+.memory-item-body img{display:block;width:100%;max-height:280px;object-fit:cover;border-radius:11px;margin:10px 0 4px;border:1px solid var(--line)}
+.memory-item-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 13px;border-top:1px solid #eee}
+.memory-item-bottom .tiny{min-width:0;overflow-wrap:anywhere}
+.journal-print-report{display:none}
 
 /* Search bar */
 .search-input{min-width:190px;padding:7px 11px;border-radius:10px;font-size:12px}
@@ -331,6 +355,42 @@ input:focus,select:focus,textarea:focus{
 .modal-backdrop{position:fixed;inset:0;background:rgba(45,38,34,0.45);backdrop-filter:blur(4px);display:none;place-items:center;padding:16px;z-index:20}
 .modal-backdrop.open{display:grid}
 .modal{width:min(760px,100%);max-height:88vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow-lg)}
+#reportModal{padding:clamp(8px,1.5vw,22px)}
+#reportModal .day-report-modal{display:flex;flex-direction:column;width:min(1480px,96vw);height:94vh;height:94dvh;max-height:94vh;max-height:94dvh;padding:0;overflow:hidden;border-radius:18px}
+.report-modal-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px clamp(16px,2vw,26px);border-bottom:1px solid var(--line);background:#fff}
+.report-modal-header h2{margin:0;font-size:19px;letter-spacing:-.35px}
+.report-modal-header p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.report-modal-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}
+#reportModalBody{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:18px clamp(16px,2vw,28px) 28px}
+.daily-report-title{margin:0 0 5px;font-size:24px;letter-spacing:-.7px}
+.daily-report-meta{margin-bottom:16px;color:var(--muted);font-size:12px;line-height:1.6}
+.agenda-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:17px}
+.agenda-summary-card{min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#f8f8f8}
+.agenda-summary-card b{display:block;font-size:19px;line-height:1.2}
+.agenda-summary-card span{display:block;margin-top:4px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.45px;text-transform:uppercase}
+.agenda-list{display:grid;gap:9px}
+.agenda-item{--agenda-color:#476eaa;display:grid;grid-template-columns:74px minmax(0,1fr) auto;align-items:center;gap:13px;padding:12px 14px;border:1px solid var(--line);border-left:3px solid var(--agenda-color);border-radius:12px;background:#fff}
+.agenda-item.tone-habit{--agenda-color:#328164}
+.agenda-item.tone-routine{--agenda-color:#a56c27}
+.agenda-item.tone-study{--agenda-color:#735ab0}
+.agenda-item.tone-mock{--agenda-color:#2d7081}
+.agenda-item.tone-revision{--agenda-color:#b04452}
+.agenda-item.tone-journal,.agenda-item.tone-memory{--agenda-color:#a05b77}
+.agenda-item.tone-checkin{--agenda-color:#567b61}
+.agenda-item.tone-goal{--agenda-color:#4a7195}
+.agenda-item.tone-reminder{--agenda-color:#ad6e27}
+.agenda-item.tone-intention{--agenda-color:#52786c}
+.agenda-time{align-self:start;padding-top:3px;color:#333;font-size:13px;font-weight:750;font-variant-numeric:tabular-nums}
+.agenda-content{min-width:0}
+.agenda-item-heading{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.agenda-category{color:var(--agenda-color);font-size:10px;font-weight:750;letter-spacing:.35px;text-transform:uppercase}
+.agenda-item-heading strong{font-size:13px;overflow-wrap:anywhere}
+.agenda-detail{margin-top:4px;color:var(--muted);font-size:11px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.agenda-status{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.agenda-status-label{padding:5px 8px;border-radius:99px;background:#f1f1f1;color:#444;font-size:10px;font-weight:750;white-space:nowrap}
+.agenda-status-label.is-complete{background:#e6f3eb;color:#286443}
+.agenda-status .btn{white-space:nowrap}
+.agenda-readonly{color:var(--muted);font-size:10px;font-weight:650;white-space:nowrap}
 .toast{
   position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;
   background:var(--text);color:#fff;padding:11px 18px;border-radius:12px;font-size:12px;font-weight:600;
@@ -521,6 +581,8 @@ body.app-ready .launch-screen{display:none!important}
   .card,.summary-report,.sheet-wrap{box-shadow:none !important;border:1px solid #ddd !important}
   .modal-backdrop.open{position:static;background:none;display:block;padding:0}
   .modal{max-height:none;border:0;box-shadow:none;width:100%}
+  #reportModal .day-report-modal{height:auto;max-height:none;overflow:visible}
+  #reportModalBody{overflow:visible}
 }
 @media(max-width:1020px){
   .planner-split{grid-template-columns:1fr}
@@ -571,6 +633,25 @@ body.app-ready .launch-screen{display:none!important}
   .cal-day{min-height:46px;padding:5px}
   .cal-grid{gap:3px}
   .chart-grid{grid-template-columns:1fr}
+  #reportModal{padding:5px}
+  #reportModal .day-report-modal{width:100%;height:96vh;height:96dvh;max-height:96vh;max-height:96dvh;border-radius:14px}
+  .report-modal-header{align-items:flex-start;padding:12px 13px;gap:9px}
+  .report-modal-header h2{font-size:16px}
+  .report-modal-header p{font-size:10px}
+  .report-modal-actions{gap:4px}
+  .report-modal-actions .btn{padding:6px 7px;font-size:10px}
+  #reportModalBody{padding:14px 12px 20px}
+  .daily-report-title{font-size:20px}
+  .agenda-summary{gap:6px}
+  .agenda-summary-card{padding:9px 8px}
+  .agenda-summary-card b{font-size:16px}
+  .agenda-summary-card span{font-size:9px}
+  .agenda-item{grid-template-columns:50px minmax(0,1fr);gap:6px 9px;padding:10px}
+  .agenda-time{font-size:11px}
+  .agenda-item-heading{gap:5px}
+  .agenda-item-heading strong{font-size:12px}
+  .agenda-detail{font-size:10px}
+  .agenda-status{grid-column:2;justify-content:flex-start}
 }
 </style>
 </head>
@@ -977,6 +1058,16 @@ body.app-ready .launch-screen{display:none!important}
       <label for="journalDate">Journal date</label>
       <input type="date" id="journalDate">
       <span id="journalReadOnlyNotice" class="tiny muted"></span>
+      <div class="journal-export-actions">
+        <button class="btn sm" id="journalOpenDayReport">Full day report</button>
+        <button class="btn sm" id="journalExportExcel">Export journal Excel</button>
+        <button class="btn sm primary" id="journalExportPdf">Print / Save PDF</button>
+      </div>
+    </div>
+    <div class="journal-insights" aria-label="Journal summary">
+      <div class="journal-insight"><span class="journal-insight-icon">✦</span><div><small>Today’s mood</small><b id="journalMoodSummary">Not checked in</b></div></div>
+      <div class="journal-insight"><span class="journal-insight-icon">≋</span><div><small>Words in entry</small><b id="journalWordCount">0</b></div></div>
+      <div class="journal-insight"><span class="journal-insight-icon">♡</span><div><small>Moments saved</small><b id="journalMemorySummary">0 memories</b></div></div>
     </div>
     <div class="card" id="journalCheckin">
       <div class="card-head"><h3>Daily check-in</h3><span class="tag sage">PRIVATE</span></div>
@@ -998,6 +1089,7 @@ body.app-ready .launch-screen{display:none!important}
         <div class="field"><label>Date & time</label><input id="memoryDate" type="datetime-local"></div>
         <div class="field"><label>Details</label><textarea id="memoryBody" placeholder="What happened?"></textarea></div>
         <div class="field"><label>Photo (&lt; 1.2 MB)</label><input id="memoryPhoto" type="file" accept="image/*"></div>
+        <div id="memoryPhotoPreview" class="journal-photo-preview" hidden></div>
         <div class="field">
           <label>Voice memo</label>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
@@ -1009,10 +1101,12 @@ body.app-ready .launch-screen{display:none!important}
         <button class="btn sage" id="saveMemory">Save Memory</button>
       </div>
       <div class="card">
-        <div class="card-head"><h3>Timeline</h3><span class="tag" id="memoryCount">0</span></div>
+        <div class="card-head"><h3>Moments from this day</h3><span class="tag" id="memoryCount">0</span></div>
+        <label class="journal-search"><span aria-hidden="true">⌕</span><input id="memorySearch" type="search" placeholder="Find a memory…" aria-label="Search memories for this day"></label>
         <div id="timelineList" class="empty">No memories saved yet.</div>
       </div>
     </div>
+    <div id="journalPrintReport" class="journal-print-report"></div>
   </section>
 
   <!-- SETTINGS -->
@@ -1066,17 +1160,20 @@ body.app-ready .launch-screen{display:none!important}
 
 <!-- Daily Report Modal -->
 <div class="modal-backdrop" id="reportModal">
-  <div class="modal">
-    <div class="card-head no-print">
-      <h3 style="margin:0;font-size:17px;font-family:var(--serif)">Daily Report</h3>
-      <div style="display:flex;gap:6px">
+  <section class="modal day-report-modal" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle" aria-describedby="reportModalSubtitle">
+    <header class="report-modal-header no-print">
+      <div>
+        <h2 id="reportModalTitle">Daily agenda</h2>
+        <p id="reportModalSubtitle">Full-day timeline and status</p>
+      </div>
+      <div class="report-modal-actions">
         <button class="btn sm primary" id="modalDownloadExcel">Excel (.xls)</button>
         <button class="btn sm sage" id="modalDownloadPdf">PDF / Print</button>
         <button class="btn sm" id="closeReportModal">Close</button>
       </div>
-    </div>
-    <div id="reportModalBody"></div>
-  </div>
+    </header>
+    <div id="reportModalBody" tabindex="0"></div>
+  </section>
 </div>
 
 <div class="modal-backdrop onboarding-backdrop" id="onboardingModal" role="dialog" aria-modal="true" aria-labelledby="onboardingTitle" aria-describedby="onboardingDescription">
@@ -1962,38 +2059,42 @@ function getDayPlanRows(date){
   const rows=[];
   (record.tasks||[]).forEach(task=>rows.push({
     date,category:task.type||'Task',name:task.title,area:task.area||'Study',
-    target:task.time||'Any time',status:task.done?'Completed':'Pending',progressItem:true
+    time:task.time||'',target:task.time||'Any time',status:task.done?'Completed':'Pending',
+    progressItem:true,statusEditable:true,statusType:'task',statusId:task.id
   }));
   (includeRecurringItems?activeHabits(date):[]).forEach(habit=>rows.push({
     date,category:'Habit',name:habit.name,area:habit.area||'Health',
-    target:(habit.target||'1x')+(habit.cue?' · '+habit.cue:''),status:record.habits&&record.habits[habit.id]?'Completed':'Pending',progressItem:true
+    time:habit.time||'',target:(habit.target||'1x')+(habit.cue?' · '+habit.cue:''),status:record.habits&&record.habits[habit.id]?'Completed':'Pending',
+    progressItem:true,statusEditable:true,statusType:'habit',statusId:habit.id
   }));
   (includeRecurringItems?activeRoutines(date):[]).forEach(routine=>rows.push({
     date,category:'Routine',name:routine.name,area:'Routine',
-    target:[routine.time,(routine.steps||[]).join(' · ')].filter(Boolean).join(' · '),
-    status:record.routines&&record.routines[routine.id]?'Completed':'Pending',progressItem:true
+    time:routine.time||'',target:[routine.time,(routine.steps||[]).join(' · ')].filter(Boolean).join(' · '),
+    status:record.routines&&record.routines[routine.id]?'Completed':'Pending',
+    progressItem:true,statusEditable:true,statusType:'routine',statusId:routine.id
   }));
   state.study.filter(session=>session.date===date).forEach(session=>rows.push({
     date,category:'Study session',name:session.topic||'Study session',subject:session.subject||'',
-    area:'Study',target:[session.time,session.minutes+' min'].filter(Boolean).join(' · '),
-    status:session.done===false?'Scheduled':'Completed',progressItem:true
+    area:'Study',time:session.time||'',target:[session.time,session.minutes+' min'].filter(Boolean).join(' · '),
+    status:session.done===false?'Scheduled':'Completed',
+    progressItem:true,statusEditable:true,statusType:'study',statusId:session.id
   }));
   state.mocks.filter(mock=>mock.date===date).forEach(mock=>rows.push({
     date,category:'Mock test',name:mock.name,area:'Study',
-    target:`${mock.score}/${mock.max} (${Math.round(mock.score/mock.max*100)}%)`,status:'Recorded',progressItem:false
+    time:mock.time||'',target:`${mock.score}/${mock.max} (${Math.round(mock.score/mock.max*100)}%)`,status:'Recorded',progressItem:false
   }));
   state.errors.filter(error=>error.date===date).forEach(error=>rows.push({
     date,category:'Revision item',name:error.title,area:error.subject||'Study',
-    target:error.note||'',status:error.done?'Reviewed':'To review',progressItem:false
+    time:error.time||'',target:error.note||'',status:error.done?'Reviewed':'To review',progressItem:false
   }));
   (record.goalSnapshot||[]).forEach(goal=>rows.push({
     date,category:'Goal',name:goal.title,area:goal.area||'Personal',
-    target:`${goal.current}/${goal.target} ${goal.unit||''}`.trim(),
+    time:goal.time||'',target:`${goal.current}/${goal.target} ${goal.unit||''}`.trim(),
     status:goal.current>=goal.target?'Complete':'In progress',progressItem:false
   }));
   (record.reminderSnapshot||[]).forEach(reminder=>rows.push({
     date,category:'Reminder',name:reminder.label,area:'Personal',
-    target:[reminder.time,reminder.context].filter(Boolean).join(' · '),
+    time:reminder.time||'',target:[reminder.time,reminder.context].filter(Boolean).join(' · '),
     status:'Scheduled',progressItem:false
   }));
   if(record.mood)rows.push({date,category:'Check-in',name:'Mood',area:'Personal',target:record.mood,status:'Recorded',progressItem:false});
@@ -2002,6 +2103,7 @@ function getDayPlanRows(date){
   if(record.note)rows.push({date,category:'Journal',name:'Daily entry',area:'Personal',target:record.note,status:'Recorded',progressItem:false});
   state.memories.filter(memory=>String(memory.date||'').slice(0,10)===date).forEach(memory=>rows.push({
     date,category:'Memory',name:memory.title,area:'Personal',
+    time:/T\d{2}:\d{2}/.test(String(memory.date||''))?String(memory.date).slice(11,16):'',
     target:[memory.body,memory.photo?'Photo attached':'',memory.audio?'Voice memo attached':''].filter(Boolean).join(' · '),
     status:'Saved',progressItem:false
   }));
@@ -2215,14 +2317,20 @@ function renderStudent(){
   ['studySubject','studyTopic','studyMinutes','studyQuality','studyTime','logStudy'].forEach(id=>$('#'+id).disabled=locked(plannerSelectedDate));
   ['mockDate','mockName','mockScore','mockMax','addMock','errorDate','errorTitle','errorNote','errorSubject','addError'].forEach(id=>$('#'+id).disabled=locked(plannerSelectedDate));
 }
-function completeStudySession(id,date){
+function setStudySessionDone(id,date,done){
   if(locked(date))return notify('Past days are read-only.');
   const session=state.study.find(item=>String(item.id)===String(id)&&item.date===date);
   if(!session)return;
   const previous=session.done;
-  session.done=true;
+  session.done=done;
   if(!save()){session.done=previous;return}
   render();
+}
+function completeStudySession(id,date){setStudySessionDone(id,date,true)}
+function toggleStudySession(id,date){
+  const session=state.study.find(item=>String(item.id)===String(id)&&item.date===date);
+  if(!session)return;
+  setStudySessionDone(id,date,session.done===false);
 }
 function deleteStudySession(id,date){
   if(locked(date))return notify('Past days are read-only.');
@@ -2408,18 +2516,71 @@ function downloadCategoryExcel(filename,rows,title){
   notify('Categorized Excel report downloaded');
 }
 
+function sortAgendaRows(rows){
+  return rows.map((row,index)=>({row,index})).sort((a,b)=>{
+    const timeA=/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(a.row.time||'')?a.row.time:'99:99';
+    const timeB=/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(b.row.time||'')?b.row.time:'99:99';
+    return timeA.localeCompare(timeB)||a.index-b.index;
+  }).map(entry=>entry.row);
+}
+function renderDailyAgenda(rows,date,readOnly){
+  const tracked=rows.filter(row=>row.progressItem);
+  const completed=tracked.filter(row=>row.status==='Completed').length;
+  const studyMinutes=state.study.filter(session=>session.date===date).reduce((total,session)=>total+(Number(session.minutes)||0),0);
+  const formattedStudy=studyMinutes>=60?Math.floor(studyMinutes/60)+'h '+studyMinutes%60+'m':studyMinutes+'m';
+  const timeline=sortAgendaRows(rows);
+  const items=timeline.map(row=>{
+    const validTime=/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(row.time||'');
+    const timeLabel=validTime?row.time:row.statusType==='task'||row.statusType==='habit'?'Flexible':row.statusType==='study'?'Unscheduled':'—';
+    let detail=String(row.target||'');
+    if(row.time&&detail.startsWith(row.time))detail=detail.slice(row.time.length).replace(/^\s*[·|]\s*/,'').trim();
+    if(row.statusType==='task'&&!row.time)detail='';
+    const statusButton=row.statusEditable
+      ?readOnly?'<span class="agenda-readonly">Read only</span>':`<button class="btn sm agenda-toggle" type="button" data-report-status data-status-type="${safe(row.statusType)}" data-status-id="${safe(String(row.statusId===undefined?'':row.statusId))}" data-date="${safe(date)}" aria-label="${row.status==='Completed'?'Mark pending':'Mark completed'}: ${safe(row.name)}">${row.status==='Completed'?'Mark pending':'Mark completed'}</button>`
+      :'<span class="agenda-readonly">—</span>';
+    return `<article class="agenda-item tone-${categoryTone(row.category)}">
+      <div class="agenda-time">${safe(timeLabel)}</div>
+      <div class="agenda-content">
+        <div class="agenda-item-heading"><span class="agenda-category">${safe(row.category)}</span><strong>${safe(row.name)}</strong>${row.subject?`<span class="subject-chip">${safe(row.subject)}</span>`:''}</div>
+        ${detail?`<div class="agenda-detail">${safe(detail)}</div>`:''}
+        <div class="agenda-detail">${safe(row.area||'General')}${row.statusType==='study'&&row.target.includes('min')&&!detail?` · ${safe(row.target)}`:''}</div>
+      </div>
+      <div class="agenda-status"><span class="agenda-status-label ${row.status==='Completed'?'is-complete':''}">${safe(row.status)}</span>${statusButton}</div>
+    </article>`;
+  }).join('');
+  return `<div class="agenda-summary">
+      <div class="agenda-summary-card"><b>${completed}<span style="display:inline;font:inherit;color:var(--muted)"> / ${tracked.length}</span></b><span>Items completed</span></div>
+      <div class="agenda-summary-card"><b>${rows.length}</b><span>Day records</span></div>
+      <div class="agenda-summary-card"><b>${safe(formattedStudy)}</b><span>Study time</span></div>
+    </div>
+    <div class="agenda-list">${items||'<div class="empty">Nothing is recorded for this day yet. Add tasks, routines, or study sessions from Planning.</div>'}</div>`;
+}
+let reportReturnFocus=null;
 function openReport(d){
+  const body=$('#reportModalBody');
+  const wasOpen=$('#reportModal').classList.contains('open');
+  const keepScroll=wasOpen&&currentReportDate===d;
+  const scrollTop=body.scrollTop;
+  if(!wasOpen)reportReturnFocus=document.activeElement;
   currentReportDate=d;
   const v=state.days[d]||{mood:'',energy:'',note:'',intention:''};
   const rows=getDayPlanRows(d);
   const readOnly=locked(d);
-  $('#reportModalBody').innerHTML=`
-    <div class="summary-report">
-      <h2>Daily Report — ${formatNiceDate(d,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</h2>
-      <div class="tiny muted">Status: <b>${readOnly?'READ-ONLY':d===today()?'IN PROGRESS':'PLANNED'}</b> · Mood: <b>${safe(v.mood||'—')}</b> · Energy: <b>${safe(v.energy||'—')}</b></div>
-      ${renderCategorizedTables(rows)}
+  $('#reportModalSubtitle').textContent=formatNiceDate(d,{weekday:'long',month:'long',day:'numeric',year:'numeric'})+' · '+(readOnly?'Archived, read-only':d===today()?'In progress':'Planned');
+  body.innerHTML=`
+    <div class="daily-report">
+      <h2 class="daily-report-title">${formatNiceDate(d,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</h2>
+      <div class="daily-report-meta">${rows.length} day record${rows.length===1?'':'s'} · ${trackedCountLabel(rows)}${v.mood?' · Mood: '+safe(v.mood):''}${v.energy?' · Energy: '+safe(v.energy):''}</div>
+      ${renderDailyAgenda(rows,d,readOnly)}
     </div>`;
+  if(keepScroll)body.scrollTop=scrollTop;
+  else body.scrollTop=0;
   $('#reportModal').classList.add('open');
+  if(!wasOpen)$('#closeReportModal').focus();
+}
+function trackedCountLabel(rows){
+  const tracked=rows.filter(row=>row.progressItem);
+  return tracked.filter(row=>row.status==='Completed').length+' of '+tracked.length+' tracked items completed';
 }
 function downloadDayExcel(d){
   downloadCategoryExcel('dayforge-day-'+d,getDayPlanRows(d),'DAYFORGE Daily Report — '+d);
@@ -2754,7 +2915,34 @@ $('#saveMemory').onclick=()=>saveMemory().catch(error=>{
   console.error('Could not save memory:',error);
   notify('Memory could not be read or saved');
 });
-$('#closeReportModal').onclick=()=>$('#reportModal').classList.remove('open');
+function closeReportModal(){
+  $('#reportModal').classList.remove('open');
+  currentReportDate=null;
+  if(reportReturnFocus&&reportReturnFocus.isConnected)reportReturnFocus.focus();
+  reportReturnFocus=null;
+}
+$('#closeReportModal').onclick=closeReportModal;
+$('#reportModal').addEventListener('click',event=>{
+  if(event.target===$('#reportModal'))closeReportModal();
+});
+$('#reportModalBody').addEventListener('click',event=>{
+  const button=event.target.closest('[data-report-status]');
+  if(!button)return;
+  const {date,statusType,statusId}=button.dataset;
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date||''))return;
+  if(locked(date)){notify('Past days are read-only.');return}
+  if(statusType==='task')toggleTask(date,statusId);
+  else if(statusType==='habit')toggleHabit(statusId,date);
+  else if(statusType==='routine')toggleRoutine(statusId,date);
+  else if(statusType==='study')toggleStudySession(statusId,date);
+  else return;
+  openReport(date);
+  const refreshedButton=$$('#reportModalBody [data-report-status]').find(item=>item.dataset.statusType===statusType&&item.dataset.statusId===statusId);
+  if(refreshedButton)refreshedButton.focus();
+});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&$('#reportModal').classList.contains('open'))closeReportModal();
+});
 $('#modalDownloadExcel').onclick=()=>{if(currentReportDate)downloadDayExcel(currentReportDate)};
 $('#modalDownloadPdf').onclick=()=>{if(currentReportDate)printDayReport(currentReportDate)};
 
