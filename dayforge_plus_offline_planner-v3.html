@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f8f4ee">
+<meta name="theme-color" content="#f4f4f4">
 <title>Dayforge — Personal Planner</title>
 <style>
 :root{
-  --bg:#f8f4ee;
+  --bg:#f3f3f3;
   --panel:#ffffff;
-  --panel2:#fdf9f3;
-  --line:#eee3d8;
-  --text:#2c2824;
-  --muted:#786e64;
-  --accent:#d96327;
-  --accent-soft:#fff0e4;
+  --panel2:#f8f8f8;
+  --line:#e3e3e3;
+  --text:#191919;
+  --muted:#666666;
+  --accent:#111111;
+  --accent-soft:#eeeeee;
   --sage:#547b59;
   --sage-soft:#eaf2e8;
   --amber:#b66d16;
@@ -341,37 +341,37 @@ input:focus,select:focus,textarea:focus{
 button:disabled,input:disabled,select:disabled,textarea:disabled{opacity:.55;cursor:not-allowed}
 
 /* Refined workspace */
-body{background:radial-gradient(ellipse at 88% 0%,rgba(244,158,65,.12),transparent 36%),radial-gradient(ellipse at 0% 95%,rgba(212,99,39,.055),transparent 38%),var(--bg);color:var(--text)}
+body{background:radial-gradient(ellipse at 88% 0%,rgba(0,0,0,.035),transparent 36%),radial-gradient(ellipse at 0% 95%,rgba(0,0,0,.025),transparent 38%),var(--bg);color:var(--text)}
 .app{grid-template-columns:252px minmax(0,1fr)}
-.sidebar{background:#211b18;color:#fffaf4;border:0;padding:26px 16px 18px;gap:24px}
+.sidebar{background:#111111;color:#f7f7f7;border:0;padding:26px 16px 18px;gap:24px}
 .brand{display:grid;gap:9px;padding:0 2px}
 .brand-mark{position:relative;width:100%;height:68px;overflow:hidden;border-radius:9px;background:transparent;box-shadow:none}
 .brand-logo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
-.brand-caption{color:#d7b9a1;font-size:9px;letter-spacing:1.1px}
-.profile-mini{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.11);box-shadow:none;color:#fffaf4}
-.profile-mini p,.profile-progress-caption{color:#c7b8ac}
+.brand-caption{color:#b9b9b9;font-size:9px;letter-spacing:1.1px}
+.profile-mini{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.12);box-shadow:none;color:#f7f7f7}
+.profile-mini p,.profile-progress-caption{color:#bcbcbc}
 .profile-progress{background:rgba(255,255,255,.14)}
-.profile-progress span{background:#f4a45b}
-.avatar{background:linear-gradient(135deg,#f6b54d,#e9672d);color:#3e2517;border-radius:13px}
-.nav-label{color:#b7a294;font-size:9px;letter-spacing:1.5px}
-.nav-btn{color:#e5d9cf;padding:11px 12px;border-radius:11px;font-size:13px;gap:12px}
+.profile-progress span{background:var(--sage)}
+.avatar{background:#f0f0f0;color:#171717;border-radius:13px}
+.nav-label{color:#a5a5a5;font-size:9px;letter-spacing:1.5px}
+.nav-btn{color:#d5d5d5;padding:11px 12px;border-radius:11px;font-size:13px;gap:12px}
 .nav-btn:hover{background:rgba(255,255,255,.09);color:white}
-.nav-btn.active{background:#fff0e4;color:#843a1d;box-shadow:none;font-weight:750}
-.nav-btn.active::before{content:"";width:5px;height:5px;border-radius:50%;background:#df702e;margin-left:-1px}
+.nav-btn.active{background:#f2f2f2;color:#111111;box-shadow:none;font-weight:750}
+.nav-btn.active::before{content:"";width:5px;height:5px;border-radius:50%;background:#111111;margin-left:-1px}
 .nav-icon{width:18px;display:inline-grid;place-items:center;font-size:16px;line-height:1}
 .sidebar-bottom{border-color:rgba(255,255,255,.14)}
-.offline{background:rgba(242,165,96,.1);border-color:rgba(242,165,96,.2);color:#f1c8a5;line-height:1.5}
+.offline{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15);color:#d2d2d2;line-height:1.5}
 main{padding:28px clamp(18px,3.5vw,52px) 48px;max-width:1540px}
 .topbar{align-items:center;margin-bottom:25px;padding-bottom:18px;border-bottom:1px solid var(--line)}
 .date-title{font-family:var(--font);font-size:clamp(23px,2.7vw,31px);font-weight:760;letter-spacing:-1px}
-.eyebrow{font-size:10px;letter-spacing:1.45px;color:var(--sage)}
+.eyebrow{font-size:10px;letter-spacing:1.45px;color:var(--muted)}
 .warm-sub{font-size:13px}
 .page-heading{margin:0 0 20px}
 .page-heading h1{font-family:var(--font);font-size:clamp(24px,2.4vw,30px);font-weight:750;letter-spacing:-.9px}
 .page-heading p{max-width:720px;line-height:1.6}
 .card{border-color:var(--line);box-shadow:var(--shadow);padding:19px}
 .card-head h3{font-size:14px}
-.card:hover{border-color:#d6e2d9}
+.card:hover{border-color:#d1d1d1}
 .metric{position:relative;overflow:hidden;padding:16px 17px}
 .metric::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:#a9b9ae}
 .metric.warm::before{background:#c47c43}
@@ -380,11 +380,13 @@ main{padding:28px clamp(18px,3.5vw,52px) 48px;max-width:1540px}
 .metric .metric-label{line-height:1.45}
 .tag{padding:4px 9px;font-size:10px;letter-spacing:.15px}
 .btn{border-radius:10px;font-size:12px}
-.btn.primary{background:var(--accent);box-shadow:0 4px 12px rgba(217,99,39,.2)}
-.btn.primary:hover{background:#bc4f1b}
+.btn.primary{background:#111111;border-color:#111111;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.btn.primary:hover{background:#333333;border-color:#333333;color:#fff}
 .btn.sage{background:#378163;border-color:#378163}
+.btn.danger{background:#a8323e;border-color:#a8323e;color:#fff}
+.btn.danger:hover{background:#8d2530;border-color:#8d2530;color:#fff}
 .pill-tab{padding:8px 14px}
-.pill-tab.active{background:#d96327;border-color:#d96327}
+.pill-tab.active{background:#111111;border-color:#111111}
 .period-bar{border-radius:14px;padding:10px 13px}
 .planner-date-control{border-radius:13px}
 .task{border-radius:11px;padding:10px 12px}
@@ -394,10 +396,10 @@ main{padding:28px clamp(18px,3.5vw,52px) 48px;max-width:1540px}
 .cal-grid{gap:5px}
 .day-chip{border-radius:12px}
 .excel-table{font-size:12px}
-.excel-table th{background:#eef4ef;color:#33463a}
+.excel-table th{background:#eeeeee;color:#222222}
 .excel-table td{line-height:1.5}
 .report-category{margin-top:12px}
-.report-category-heading{padding:8px 10px;border-radius:9px;background:#f5f8f5}
+.report-category-heading{padding:8px 10px;border-radius:9px;background:#f3f3f3}
 .report-category-heading h4{color:var(--category-color,var(--sage))}
 .report-category.tone-task{--category-color:#476eaa}
 .report-category.tone-habit{--category-color:#328164}
@@ -423,7 +425,7 @@ main{padding:28px clamp(18px,3.5vw,52px) 48px;max-width:1540px}
 .history-day:hover,.history-day.selected{background:#edf5ef;color:var(--accent)}
 .history-day.selected{box-shadow:inset 3px 0 var(--sage)}
 .history-day span:last-child{font-size:18px;color:#8a9b8f}
-.history-checkin{margin-top:9px;padding:9px 10px;border-radius:9px;background:#f4f7f4;color:#455b4b}
+.history-checkin{margin-top:9px;padding:9px 10px;border-radius:9px;background:#f1f1f1;color:#333}
 .history-insights{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px}
 .history-insight{min-width:0;background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px 14px;box-shadow:var(--shadow)}
 .history-insight small{display:block;font-size:9px;letter-spacing:.8px;color:var(--muted);font-weight:750;text-transform:uppercase}
@@ -447,13 +449,17 @@ main{padding:28px clamp(18px,3.5vw,52px) 48px;max-width:1540px}
 .mood{padding:12px 4px;background:#fdf9f3}
 .mood.selected{background:var(--accent-soft)}
 .memory-item{padding:11px 0}
-input,select,textarea{background:#fbfcfb;border-radius:10px}
-:focus-visible{outline:3px solid rgba(53,107,86,.3);outline-offset:2px}
+input,select,textarea{background:#fafafa;border-radius:10px}
+:focus-visible{outline:3px solid rgba(0,0,0,.22);outline-offset:2px}
 .modal{border-radius:18px}
-.onboarding-backdrop{z-index:25;background:rgba(35,27,21,.58)}
+.settings-check{display:flex;align-items:center;gap:9px;color:var(--text);font-size:12px;font-weight:600}
+.settings-check input{accent-color:#111;width:16px;height:16px}
+.data-file-status{margin:0 0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#f5f5f5;color:var(--text);font-size:12px;line-height:1.5}
+.settings-danger{border-color:#edcdd0;background:#fffdfd}
+.onboarding-backdrop{z-index:25;background:rgba(15,15,15,.58)}
 .onboarding-modal{width:min(540px,100%);padding:clamp(22px,5vw,38px);border-radius:24px}
 .onboarding-brand{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:28px}
-.onboarding-logo-wrap{flex:0 0 auto;width:min(48%,190px);padding:6px 9px;border-radius:9px;background:#211b18}
+.onboarding-logo-wrap{flex:0 0 auto;width:min(48%,190px);padding:6px 9px;border-radius:9px;background:#111}
 .onboarding-brand img{display:block;width:100%;height:auto}
 .onboarding-modal h2{margin:6px 0 9px;font-size:clamp(23px,4vw,30px);letter-spacing:-.8px;line-height:1.18}
 .onboarding-copy{margin:0 0 20px;color:var(--muted);font-size:13px;line-height:1.65}
@@ -466,7 +472,7 @@ input,select,textarea{background:#fbfcfb;border-radius:10px}
 .onboarding-progress{display:flex;gap:6px;margin:10px 0 26px}
 .onboarding-progress span{width:27px;height:4px;border-radius:99px;background:#eee4da}
 .onboarding-progress span.active{background:var(--accent)}
-.onboarding-tip{border:1px solid #f2dfc8;background:#fff8ee;color:#725234;padding:13px 15px;border-radius:12px;font-size:12px;line-height:1.55}
+.onboarding-tip{border:1px solid #e2e2e2;background:#f6f6f6;color:#444;padding:13px 15px;border-radius:12px;font-size:12px;line-height:1.55}
 .onboarding-actions{display:flex;align-items:center;gap:8px;margin-top:26px}
 .onboarding-skip{margin-left:auto;border-color:transparent;background:transparent;color:var(--muted)}
 .onboarding-skip:hover{background:var(--accent-soft);color:var(--accent)}
@@ -477,7 +483,7 @@ input,select,textarea{background:#fbfcfb;border-radius:10px}
   .onboarding-actions{flex-wrap:wrap}
   .onboarding-actions .btn{padding-left:10px;padding-right:10px;font-size:11px}
 }
-.launch-screen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:#211b18;animation:launchFadeOut .45s ease 1.25s forwards}
+.launch-screen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:#111111;animation:launchFadeOut .45s ease 1.25s forwards}
 .launch-content{display:grid;justify-items:center;width:min(88vw,780px);text-align:center;animation:logoFadeIn .75s cubic-bezier(.2,.75,.25,1) both}
 .launch-logo{display:block;width:100%;height:auto}
 .launch-caption{margin:8px 0 0;color:#f6c9a5;font-family:var(--serif);font-size:clamp(15px,2vw,19px);letter-spacing:.15px;animation:captionFadeIn .55s ease .4s both}
@@ -496,6 +502,15 @@ input,select,textarea{background:#fbfcfb;border-radius:10px}
   .launch-screen{display:none}
   .app{opacity:1}
 }
+body.compact-mode .grid{gap:11px}
+body.compact-mode .card{padding:14px}
+body.compact-mode .task{padding:7px 9px}
+body.compact-mode .habit-row{padding:7px 0}
+body.compact-mode .page-heading{margin-bottom:14px}
+body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+body.reduce-motion .launch-screen{display:none!important}
+body.reduce-motion .app{opacity:1;animation:none}
+body.app-ready .launch-screen{display:none!important}
 
 @media print{
   body{background:#fff !important}
@@ -529,7 +544,7 @@ input,select,textarea{background:#fbfcfb;border-radius:10px}
   .sidebar,.sidebar.open{inset:auto 0 0;width:100%;height:auto;transform:none;padding:7px 8px calc(7px + env(safe-area-inset-bottom));gap:0;border-top:1px solid rgba(255,255,255,.12);box-shadow:0 -8px 28px rgba(20,40,28,.18)}
   .sidebar .brand,.sidebar .profile-mini,.sidebar .nav-label,.sidebar .sidebar-bottom{display:none}
   .sidebar>div:nth-child(3){width:100%}
-  .sidebar nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .sidebar nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
   .nav-btn{justify-content:center;flex-direction:column;gap:2px;padding:7px 3px;font-size:10px}
   .nav-icon{font-size:17px;width:auto}
   .nav-btn.active::before{display:none}
@@ -587,6 +602,7 @@ input,select,textarea{background:#fbfcfb;border-radius:10px}
       <button class="nav-btn" data-view="planner"><span class="nav-icon" aria-hidden="true">▦</span>Planning</button>
       <button class="nav-btn" data-view="journal"><span class="nav-icon" aria-hidden="true">✎</span>Journal</button>
       <button class="nav-btn" data-view="history"><span class="nav-icon" aria-hidden="true">◷</span>History</button>
+      <button class="nav-btn" data-view="settings"><span class="nav-icon" aria-hidden="true">⚙</span>Settings</button>
     </nav>
   </div>
   <div class="sidebar-bottom">
@@ -1001,7 +1017,7 @@ input,select,textarea{background:#fbfcfb;border-radius:10px}
 
   <!-- SETTINGS -->
   <section class="view" id="view-settings">
-    <div class="page-heading"><div class="eyebrow">SYSTEM</div><h1>Settings & Backup</h1><p>Personalize your profile and back up your data offline.</p></div>
+    <div class="page-heading"><div class="eyebrow">YOUR PREFERENCES</div><h1>Settings</h1><p>Shape your workspace, manage your local data file, and control your backups.</p></div>
     <div class="grid two-col">
       <div class="card">
         <h3 style="margin-top:0;font-size:15px">Your Profile</h3>
@@ -1011,14 +1027,37 @@ input,select,textarea{background:#fbfcfb;border-radius:10px}
         <button class="btn primary" id="saveIdentity">Save Profile</button>
       </div>
       <div class="card">
-        <h3 style="margin-top:0;font-size:15px">Backup & Restore</h3>
-        <p class="tiny muted">Everything is saved directly in your browser. Export a JSON copy whenever you like.</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-          <button class="btn" id="exportJsonBtn">Export JSON</button>
-          <button class="btn sage" id="importJsonBtn">Import JSON</button>
-          <input type="file" id="importFile" accept=".json,application/json" hidden>
+        <h3 style="margin-top:0;font-size:15px">Appearance</h3>
+        <p class="tiny muted">Keep the monochrome canvas comfortable for the way you work.</p>
+        <div class="field"><label for="displayDensity">Layout density</label><select id="displayDensity"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select></div>
+        <label class="settings-check"><input id="reduceMotionSetting" type="checkbox"> Reduce motion and transitions</label>
+        <button class="btn" id="saveAppearance" style="margin-top:14px">Save appearance</button>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;font-size:15px">Local data file</h3>
+        <p id="dataFileStatus" class="data-file-status" role="status">Checking your local storage…</p>
+        <p class="tiny muted">Connect a JSON text file to keep an automatic, portable copy on this computer.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn primary" id="connectDataFileBtn">Choose or reconnect file</button>
+          <button class="btn" id="disconnectDataFileBtn" hidden>Disconnect file</button>
         </div>
-        <div class="lock-banner" style="margin-top:14px">Past days are archived automatically at midnight.</div>
+        <p class="tiny muted" id="dataFileFallback" hidden>This browser cannot write to local files automatically. Use TXT or JSON export below.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;font-size:15px">Backup & Restore</h3>
+        <p class="tiny muted">Save a readable copy or restore a previous backup.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          <button class="btn" id="exportTxtBtn">Export TXT</button>
+          <button class="btn" id="exportJsonBtn">Export JSON</button>
+          <button class="btn sage" id="importJsonBtn">Import TXT / JSON</button>
+          <input type="file" id="importFile" accept=".json,.txt,application/json,text/plain" hidden>
+        </div>
+        <p class="tiny muted" style="margin-top:14px">Exports contain your complete planner data as readable JSON-formatted text.</p>
+      </div>
+      <div class="card settings-danger">
+        <h3 style="margin-top:0;font-size:15px">Delete all data</h3>
+        <p class="tiny muted">Permanently reset your profile, plans, journal, and history in this app. Download a backup first if you may need it later.</p>
+        <button class="btn danger" id="deleteAllDataBtn">Delete all Dayforge data</button>
       </div>
     </div>
   </section>
@@ -1112,6 +1151,7 @@ const defaultState=()=>({
   habits:[],
   routines:[],
   goals:[],study:[],topics:{},mocks:[],errors:[],memories:[],reminders:[],
+  preferences:{density:'comfortable',reduceMotion:false},
   student:{track:'JEE'},
   days:{},
   activeDate:today()
@@ -1123,6 +1163,7 @@ function normalizeState(data){
   const objectOrEmpty=value=>value&&typeof value==='object'&&!Array.isArray(value)?value:{};
   const records=value=>Array.isArray(value)?value.filter(item=>item&&typeof item==='object'&&!Array.isArray(item)):[];
   const savedProfile=objectOrEmpty(data.profile);
+  const savedPreferences=objectOrEmpty(data.preferences);
   const hasOnboardingFlag=Object.prototype.hasOwnProperty.call(savedProfile,'onboardingComplete');
   const topics=objectOrEmpty(data.topics);
   const hasPriorActivity=
@@ -1157,6 +1198,12 @@ function normalizeState(data){
         :needsOnboarding?'details':'complete'
     },
     student:{...defaults.student,...objectOrEmpty(data.student)},
+    preferences:{
+      ...defaults.preferences,
+      ...savedPreferences,
+      density:savedPreferences.density==='compact'?'compact':'comfortable',
+      reduceMotion:savedPreferences.reduceMotion===true
+    },
     habits:normalizedHabits,
     routines:records(data.routines).map((routine,index)=>({
       ...routine,
@@ -1217,6 +1264,7 @@ function normalizeState(data){
 }
 
 let state, stateLoadWarning='', rawSavedData=null;
+let dataFileHandle=null, dataFileStatus='browser', dataFileWriteQueue=Promise.resolve();
 try{
   rawSavedData=localStorage.getItem('dayforge-v4-data')||localStorage.getItem('dayforge-v3-data');
   state=normalizeState(rawSavedData?JSON.parse(rawSavedData):null);
@@ -1247,15 +1295,217 @@ function dayRecord(date=today(), createIfMissing=true){
   }
   return state.days[date];
 }
+function openDataFileDatabase(){
+  return new Promise((resolve,reject)=>{
+    const request=indexedDB.open('dayforge-local-files',1);
+    request.onupgradeneeded=()=>{
+      if(!request.result.objectStoreNames.contains('handles'))request.result.createObjectStore('handles');
+    };
+    request.onsuccess=()=>resolve(request.result);
+    request.onerror=()=>reject(request.error||new Error('Could not open local file settings.'));
+  });
+}
+async function getStoredDataFileHandle(){
+  const database=await openDataFileDatabase();
+  try{
+    return await new Promise((resolve,reject)=>{
+      const request=database.transaction('handles','readonly').objectStore('handles').get('connected-file');
+      request.onsuccess=()=>resolve(request.result||null);
+      request.onerror=()=>reject(request.error||new Error('Could not read the saved data-file connection.'));
+    });
+  }finally{database.close()}
+}
+async function storeDataFileHandle(handle){
+  const database=await openDataFileDatabase();
+  try{
+    await new Promise((resolve,reject)=>{
+      const transaction=database.transaction('handles','readwrite');
+      transaction.objectStore('handles').put(handle,'connected-file');
+      transaction.oncomplete=resolve;
+      transaction.onerror=()=>reject(transaction.error||new Error('Could not remember the data-file connection.'));
+      transaction.onabort=()=>reject(transaction.error||new Error('The data-file connection could not be saved.'));
+    });
+  }finally{database.close()}
+}
+async function forgetStoredDataFileHandle(){
+  const database=await openDataFileDatabase();
+  try{
+    await new Promise((resolve,reject)=>{
+      const transaction=database.transaction('handles','readwrite');
+      transaction.objectStore('handles').delete('connected-file');
+      transaction.oncomplete=resolve;
+      transaction.onerror=()=>reject(transaction.error||new Error('Could not forget the data-file connection.'));
+      transaction.onabort=()=>reject(transaction.error||new Error('The data-file connection could not be removed.'));
+    });
+  }finally{database.close()}
+}
+function isDayforgeData(data){
+  return !!data&&typeof data==='object'&&!Array.isArray(data)
+    &&!!data.days&&typeof data.days==='object'&&!Array.isArray(data.days);
+}
+async function readDataFileState(handle){
+  const file=await handle.getFile();
+  if(file.size===0)return null;
+  let data;
+  try{data=JSON.parse(await file.text())}
+  catch(error){throw new Error('The selected file is not valid JSON text.')}
+  if(!isDayforgeData(data))throw new Error('The selected file is not a Dayforge data file.');
+  return normalizeState(data);
+}
+async function writeDataFile(handle,text){
+  const writable=await handle.createWritable();
+  try{
+    await writable.write(text);
+    await writable.close();
+  }catch(error){
+    try{await writable.abort()}catch(abortError){console.error('Could not safely close the failed data-file write:',abortError)}
+    throw error;
+  }
+}
+function renderDataFileStatus(){
+  const status=$('#dataFileStatus');
+  const supported=typeof window.showSaveFilePicker==='function'&&!!window.indexedDB;
+  $('#connectDataFileBtn').hidden=!supported;
+  $('#disconnectDataFileBtn').hidden=!supported||!dataFileHandle;
+  $('#dataFileFallback').hidden=supported;
+  if(!supported){
+    status.textContent='Browser storage is active. Use TXT or JSON export to keep a local file copy.';
+    return;
+  }
+  if(dataFileStatus==='connected')status.textContent='Connected: '+(dataFileHandle.name||'Dayforge data file')+'. Changes save to this file and this browser.';
+  else if(dataFileStatus==='saving')status.textContent='Saving your latest changes to '+(dataFileHandle&&dataFileHandle.name||'your data file')+'…';
+  else if(dataFileStatus==='permission')status.textContent='A data file is remembered, but file access needs your permission. Reconnect it to continue automatic saving.';
+  else if(dataFileStatus==='error')status.textContent='The data file could not be read or updated. Your browser copy remains available; reconnect the file or restore a backup.';
+  else status.textContent='Browser storage is active. Choose a JSON text file to keep an automatic local copy.';
+  $('#connectDataFileBtn').textContent=dataFileStatus==='permission'?'Reconnect chosen file':'Choose or reconnect file';
+}
+function queueDataFileWrite(text){
+  const handle=dataFileHandle;
+  if(!handle||dataFileStatus!=='connected')return;
+  dataFileStatus='saving';
+  renderDataFileStatus();
+  dataFileWriteQueue=dataFileWriteQueue.then(async()=>{
+    if(handle!==dataFileHandle)return;
+    await writeDataFile(handle,text);
+    if(handle===dataFileHandle){dataFileStatus='connected';renderDataFileStatus()}
+  }).catch(error=>{
+    console.error('Could not save the Dayforge data file:',error);
+    if(handle===dataFileHandle){
+      dataFileStatus='error';
+      renderDataFileStatus();
+      notify('Browser copy saved, but the local data file could not be updated.');
+    }
+  });
+}
+async function restoreConnectedDataFile(){
+  if(!window.indexedDB)return;
+  const handle=await getStoredDataFileHandle();
+  if(!handle)return;
+  dataFileHandle=handle;
+  const permission=await handle.queryPermission({mode:'readwrite'});
+  if(permission!=='granted'){dataFileStatus='permission';return}
+  const fileState=await readDataFileState(handle);
+  if(fileState)state=fileState;
+  dataFileStatus='connected';
+}
+function applyPreferences(){
+  document.body.classList.toggle('compact-mode',state.preferences.density==='compact');
+  document.body.classList.toggle('reduce-motion',state.preferences.reduceMotion===true);
+}
+async function connectDataFile(){
+  if(typeof window.showSaveFilePicker!=='function'||!window.indexedDB){
+    notify('Automatic local-file saving is not supported in this browser. Export a TXT or JSON backup instead.');
+    return;
+  }
+  const reconnecting=dataFileStatus==='permission'&&dataFileHandle;
+  let handle;
+  try{
+    handle=reconnecting?dataFileHandle:await window.showSaveFilePicker({
+      suggestedName:'dayforge-data.json',
+      types:[{description:'Dayforge JSON data',accept:{'application/json':['.json']}}]
+    });
+    const permission=await handle.requestPermission({mode:'readwrite'});
+    if(permission!=='granted'){
+      if(reconnecting)dataFileStatus='permission';
+      renderDataFileStatus();
+      notify('File access was not granted. Your browser copy is unchanged.');
+      return;
+    }
+    if(dataFileHandle&&dataFileHandle!==handle&&['connected','saving'].includes(dataFileStatus)){
+      await dataFileWriteQueue;
+      if(dataFileStatus!=='connected')throw new Error('The current data file could not finish saving. Keep using it or export a backup before switching files.');
+    }
+    const fileState=await readDataFileState(handle);
+    if(fileState&&!confirm('This file already contains Dayforge data. Load it and replace the current workspace?')){
+      if(reconnecting){
+        await forgetStoredDataFileHandle();
+        dataFileHandle=null;
+        dataFileStatus='browser';
+        renderDataFileStatus();
+        notify('The file was left unchanged. Browser storage remains active.');
+      }
+      return;
+    }
+    const previousState=state;
+    if(fileState)state=fileState;
+    try{
+      if(!fileState)await writeDataFile(handle,JSON.stringify(state,null,2));
+      await storeDataFileHandle(handle);
+    }catch(error){
+      state=previousState;
+      throw error;
+    }
+    dataFileHandle=handle;
+    dataFileStatus='connected';
+    save();
+    applyPreferences();
+    render();
+    renderDataFileStatus();
+    notify(fileState?'Planner data loaded from the local file.':'Local data file connected.');
+  }catch(error){
+    if(error&&error.name==='AbortError')return;
+    console.error('Could not connect the Dayforge data file:',error);
+    if(reconnecting)dataFileStatus='error';
+    renderDataFileStatus();
+    notify(error&&error.message?'Could not connect data file: '+error.message:'Could not connect the data file.');
+  }
+}
+async function disconnectDataFile(){
+  if(!dataFileHandle)return;
+  const warning=dataFileStatus==='error'?' The file may not contain your latest changes.':'';
+  if(!confirm('Disconnect '+(dataFileHandle.name||'the local data file')+'? The file itself will not be changed.'+warning))return;
+  try{
+    if(['connected','saving'].includes(dataFileStatus)){
+      await dataFileWriteQueue;
+      if(dataFileStatus!=='connected'){
+        notify('The latest file save failed. Keep the connection active or export a browser backup before disconnecting.');
+        return;
+      }
+    }
+    await forgetStoredDataFileHandle();
+    dataFileHandle=null;
+    dataFileStatus='browser';
+    renderDataFileStatus();
+    notify('Local file disconnected. Browser storage remains active.');
+  }catch(error){
+    console.error('Could not disconnect the Dayforge data file:',error);
+    notify('Could not disconnect the data file. Your current storage connection is unchanged.');
+  }
+}
 function save(){
+  const fileText=JSON.stringify(state,null,2);
   try{
     localStorage.setItem('dayforge-v4-data',JSON.stringify(state));
-    return true;
   }catch(error){
     console.error('Could not save Dayforge data:',error);
-    notify('Could not save changes. Export a backup or free browser storage.');
-    return false;
+    if(!dataFileHandle||dataFileStatus!=='connected'){
+      notify('Could not save changes. Export a backup or free browser storage.');
+      return false;
+    }
+    notify('Browser storage is full; saving to the connected local file.');
   }
+  queueDataFileWrite(fileText);
+  return true;
 }
 function refreshCurrentSnapshots(){
   [...new Set([today(),plannerSelectedDate].filter(date=>date>=today()))].forEach(date=>{
@@ -1295,11 +1545,6 @@ function setupWorkspaceLayout(){
     section.classList.remove('view');
     $('#planningPanel-'+name).append(section);
   });
-
-  const journal=$('#view-journal');
-  const settings=$('#view-settings');
-  settings.classList.remove('view');
-  journal.append(settings);
 
   $('#view-history').innerHTML=`
     <div class="page-heading">
@@ -1370,7 +1615,7 @@ const onboardingGuideSteps=[
     label:'03 · REFLECT AND REMEMBER',
     title:'Keep the moments that matter.',
     copy:'Use Journal for check-ins, notes, photos, and voice memories. History brings each day together by category and subject.',
-    tip:'Your entries stay in this browser. Export a backup from Journal > Settings whenever you need one.'
+    tip:'Your entries stay on this device. Export a backup from Settings whenever you need one.'
   }
 ];
 function renderOnboardingGuide(){
@@ -2314,6 +2559,9 @@ function renderSettings(){
   $('#nameSetting').value=profile.name||'';
   $('#emailSetting').value=profile.email||'';
   $('#classSetting').value=['Personal','Student','Work','General'].includes(profile.class)?profile.class:'Personal';
+  $('#displayDensity').value=state.preferences.density;
+  $('#reduceMotionSetting').checked=state.preferences.reduceMotion===true;
+  renderDataFileStatus();
 }
 function renderJournal(){
   const date=$('#journalDate').value||today();
@@ -2335,7 +2583,6 @@ function renderJournal(){
   const time=$('#memoryDate').value.split('T')[1]||'12:00';
   $('#memoryDate').value=date+'T'+time;
   renderMemories();
-  renderSettings();
 }
 
 // Reminders check
@@ -2363,7 +2610,7 @@ function render(){
   $('#dateTitle').textContent=formatNiceDate(today(),{weekday:'long',month:'long',day:'numeric'});
   updateGreeting();
   const renderers={
-    dashboard:renderAnalytics,planner:renderPlanner,journal:renderJournal,history:renderHistory
+    dashboard:renderAnalytics,planner:renderPlanner,journal:renderJournal,history:renderHistory,settings:renderSettings
   };
   if(renderers[activeView])renderers[activeView]();
 }
@@ -2551,24 +2798,113 @@ $('#saveIdentity').onclick=()=>{
   if(!save()){state.profile=previousProfile;return}
   render();notify('Profile updated');
 };
+$('#saveAppearance').onclick=()=>{
+  const previous=state.preferences;
+  state.preferences={
+    ...previous,
+    density:$('#displayDensity').value==='compact'?'compact':'comfortable',
+    reduceMotion:$('#reduceMotionSetting').checked
+  };
+  applyPreferences();
+  if(!save()){
+    state.preferences=previous;
+    applyPreferences();
+    return;
+  }
+  notify('Appearance updated');
+};
+$('#connectDataFileBtn').onclick=connectDataFile;
+$('#disconnectDataFileBtn').onclick=disconnectDataFile;
 $('#exportJsonBtn').onclick=()=>{
   const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');
   a.href=URL.createObjectURL(blob);a.download='dayforge-backup-'+today()+'.json';a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),1000);notify('JSON backup exported');
+};
+$('#exportTxtBtn').onclick=()=>{
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='dayforge-backup-'+today()+'.txt';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);notify('TXT backup exported');
 };
 $('#importJsonBtn').onclick=()=>$('#importFile').click();
 $('#importFile').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
   try{
     const x=JSON.parse(await f.text());
-    if(!x||typeof x!=='object'||!x.days||typeof x.days!=='object'||Array.isArray(x.days))throw Error('Invalid backup structure');
+    if(!isDayforgeData(x))throw Error('Invalid backup structure');
     if(!confirm('Replace the current Dayforge data with this backup?'))return;
     const previous=state;
     state=normalizeState(x);
     if(!save()){state=previous;return}
+    applyPreferences();
     rollover();render();notify('Backup restored');
-  }catch(err){console.error('Could not restore Dayforge backup:',err);notify('Invalid backup file')}
+  }catch(err){console.error('Could not restore Dayforge backup:',err);notify(err&&err.message==='Invalid backup structure'?'Invalid backup file':'Could not read this backup file')}
   finally{e.target.value=''}
+};
+$('#deleteAllDataBtn').onclick=async()=>{
+  if(!confirm('Permanently delete your profile, plans, journal, and history? The connected data file will also be cleared. This cannot be undone.'))return;
+  if(dataFileHandle&&['permission','error'].includes(dataFileStatus)){
+    notify('Reconnect the data file before deleting everything, so both copies can be cleared.');
+    return;
+  }
+  const previousState=state;
+  const storageKeys=['dayforge-v4-data','dayforge-v3-data','dayforge-unreadable-backup'];
+  let browserBackup=null;
+  let fileCleared=false;
+  try{
+    browserBackup=storageKeys.reduce((backup,key)=>{backup[key]=localStorage.getItem(key);return backup},{});
+    if(dataFileHandle){
+      await dataFileWriteQueue;
+      if(dataFileStatus!=='connected')throw new Error('The connected data file is not writable.');
+      await writeDataFile(dataFileHandle,'');
+      fileCleared=true;
+    }
+    localStorage.removeItem('dayforge-v4-data');
+    localStorage.removeItem('dayforge-v3-data');
+    localStorage.removeItem('dayforge-unreadable-backup');
+  }catch(error){
+    console.error('Could not delete all Dayforge data:',error);
+    let restoreFailed=false;
+    if(browserBackup){
+      storageKeys.forEach(key=>{
+        try{
+          if(browserBackup[key]===null)localStorage.removeItem(key);
+          else localStorage.setItem(key,browserBackup[key]);
+        }catch(restoreError){
+          restoreFailed=true;
+          console.error('Could not restore browser data after deletion failed:',restoreError);
+        }
+      });
+    }
+    if(fileCleared&&dataFileHandle){
+      try{await writeDataFile(dataFileHandle,JSON.stringify(previousState,null,2))}
+      catch(restoreError){
+        dataFileStatus='error';
+        renderDataFileStatus();
+        restoreFailed=true;
+        console.error('Could not restore the data file after deletion failed:',restoreError);
+      }
+    }
+    if(restoreFailed){
+      notify('Deletion failed and one or more data copies could not be restored. Export a backup before closing Dayforge.');
+      return;
+    }
+    notify('Could not delete all data. Your existing workspace remains active.');
+    return;
+  }
+  state=defaultState();
+  dataFileStatus=dataFileHandle?'connected':'browser';
+  plannerSelectedDate=today();
+  sheetDate=today();
+  applyPreferences();
+  $('#analyticsAnchorDate').value=today();
+  $('#plannerDatePicker').value=today();
+  $('#journalDate').value=today();
+  $('#historyDate').value=today();
+  rollover();
+  render();
+  renderDataFileStatus();
+  startOnboarding();
+  notify('Data cleared. Let’s set up your fresh workspace.');
 };
 
 $('#analyticsAnchorDate').value=today();
@@ -2580,10 +2916,36 @@ $('#nameSetting').value=state.profile.name;
 $('#emailSetting').value=state.profile.email||'';
 $('#classSetting').value=state.profile.class;
 
-setInterval(checkReminders,15000);
-rollover();render();
-if(stateLoadWarning)notify(stateLoadWarning);
-startOnboarding();
+async function initializeApp(){
+  if(typeof window.showSaveFilePicker==='function'&&window.indexedDB){
+    try{await restoreConnectedDataFile()}
+    catch(error){
+      dataFileStatus='error';
+      stateLoadWarning=stateLoadWarning||'Could not read the connected data file. Your browser copy is available.';
+      console.error('Could not restore the connected Dayforge data file:',error);
+    }
+  }
+  applyPreferences();
+  if(state.preferences.reduceMotion||window.matchMedia('(prefers-reduced-motion: reduce)').matches)document.body.classList.add('app-ready');
+  $('#analyticsAnchorDate').value=today();
+  $('#plannerDatePicker').value=plannerSelectedDate;
+  $('#journalDate').value=today();
+  $('#historyDate').value=today();
+  setInterval(checkReminders,15000);
+  rollover();
+  render();
+  renderDataFileStatus();
+  if(stateLoadWarning)notify(stateLoadWarning);
+  startOnboarding();
+}
+const startupScreen=$('.launch-screen');
+if(startupScreen){
+  startupScreen.addEventListener('animationend',event=>{
+    if(event.animationName==='launchFadeOut')document.body.classList.add('app-ready');
+  },{once:true});
+  window.setTimeout(()=>document.body.classList.add('app-ready'),2200);
+}
+initializeApp();
 </script>
 </body>
 </html>
