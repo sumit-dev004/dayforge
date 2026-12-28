@@ -7,26 +7,26 @@
 <title>Dayforge — Personal Planner</title>
 <style>
 :root{
-  --bg:#faf7f2;
+  --bg:#f4f6f4;
   --panel:#ffffff;
-  --panel2:#fdfaf5;
-  --line:#ece3d5;
-  --text:#2d2622;
-  --muted:#786c63;
-  --accent:#c2633a;
-  --accent-soft:#fae8df;
-  --sage:#4a7c59;
-  --sage-soft:#e6f0e9;
-  --amber:#d97706;
-  --amber-soft:#fef3c7;
-  --plum:#6b5b95;
-  --plum-soft:#f0ecf7;
-  --danger:#be123c;
-  --danger-soft:#ffe4e6;
-  --radius:20px;
-  --radius-sm:12px;
-  --shadow:0 8px 28px rgba(60,42,28,0.05);
-  --shadow-lg:0 20px 50px rgba(60,42,28,0.12);
+  --panel2:#f8faf8;
+  --line:#e3e9e4;
+  --text:#202b25;
+  --muted:#69766e;
+  --accent:#356b56;
+  --accent-soft:#e7f2eb;
+  --sage:#2d8061;
+  --sage-soft:#e5f3ec;
+  --amber:#a96a18;
+  --amber-soft:#fbf0dc;
+  --plum:#6c5b9b;
+  --plum-soft:#f0edfa;
+  --danger:#b04452;
+  --danger-soft:#fcebed;
+  --radius:18px;
+  --radius-sm:11px;
+  --shadow:0 8px 24px rgba(28,48,36,0.055);
+  --shadow-lg:0 20px 50px rgba(24,40,30,0.16);
   --font:"Inter",ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   --serif:"Georgia","Iowan Old Style","Palatino Linotype",serif;
 }
@@ -341,34 +341,115 @@ input:focus,select:focus,textarea:focus{
 .mobile-menu{display:none}
 button:disabled,input:disabled,select:disabled,textarea:disabled{opacity:.55;cursor:not-allowed}
 
-/* Print / PDF */
-.minimal-interface{
-  --bg:#f7f7f5;--panel:#fff;--panel2:#fafaf8;--line:#e5e5e0;
-  --text:#20201e;--muted:#70706b;--accent:#30302d;--accent-soft:#efefeb;
-  --sage:#5f6658;--sage-soft:#eef0ea;--amber:#7a704f;--amber-soft:#f3f1e8;
-  --plum:#66665f;--plum-soft:#efefec;--danger:#9a3a3a;--danger-soft:#f7eaea;
-  --radius:8px;--radius-sm:6px;--shadow:none;--shadow-lg:0 8px 24px rgba(32,32,30,.12);
-}
-body.minimal-interface{background:var(--bg)}
-.minimal-interface .sidebar{background:var(--panel);backdrop-filter:none}
-.minimal-interface .brand-mark{width:36px;height:36px;border-radius:6px;background:var(--text);box-shadow:none;font-size:12px}
-.minimal-interface .profile-mini{background:var(--panel);border-radius:8px;box-shadow:none}
-.minimal-interface .avatar{width:40px;height:40px;border-radius:6px;background:var(--sage);font-size:13px}
-.minimal-interface .btn,.minimal-interface input,.minimal-interface select,.minimal-interface textarea,
-.minimal-interface .task,.minimal-interface .cal-day,.minimal-interface .modal,.minimal-interface .period-bar,
-.minimal-interface .pill-tab,.minimal-interface .mood,.minimal-interface .day-chip{border-radius:6px}
-.minimal-interface .card,.minimal-interface .day-chip,.minimal-interface .period-bar{box-shadow:none}
-.minimal-interface .btn.primary{box-shadow:none}
-.minimal-interface .tag{border-radius:4px}
-.minimal-interface .metric .metric-value,.minimal-interface .date-title,
-.minimal-interface .page-heading h1,.minimal-interface .summary-report h2{font-family:var(--font)}
-.minimal-interface .profile-progress span,.minimal-interface .progress span,.minimal-interface .progress.sage span,
-.minimal-interface .bar,.minimal-interface .bar.sage{background:var(--sage)}
-.minimal-interface .mood span{display:none}
-.minimal-interface .gentle-note{display:none}
-.minimal-interface .modal-backdrop{backdrop-filter:none}
-.minimal-interface .nav-btn.active{box-shadow:inset 2px 0 var(--accent)}
-.minimal-interface .cal-day.selected,.minimal-interface .cal-day{box-shadow:none}
+/* Refined workspace */
+body{background:radial-gradient(ellipse at 85% 0%,rgba(75,133,103,.08),transparent 38%),var(--bg);color:var(--text)}
+.app{grid-template-columns:252px minmax(0,1fr)}
+.sidebar{background:#1f352c;color:#f7fbf8;border:0;padding:26px 16px 18px;gap:24px}
+.brand strong{color:#f7fbf8;font-size:13px;letter-spacing:1.7px}
+.brand small{color:#a9bbb0}
+.brand-mark{background:#d5eddf;color:#244734;box-shadow:none;border-radius:12px}
+.profile-mini{background:rgba(255,255,255,.075);border-color:rgba(255,255,255,.12);box-shadow:none;color:#f7fbf8}
+.profile-mini p,.profile-progress-caption{color:#b5c6bb}
+.profile-progress{background:rgba(255,255,255,.15)}
+.profile-progress span{background:#9bd1ad}
+.avatar{background:#88b999;color:#173626;border-radius:13px}
+.nav-label{color:#91a99a;font-size:9px;letter-spacing:1.5px}
+.nav-btn{color:#cfdbd2;padding:11px 12px;border-radius:11px;font-size:13px;gap:12px}
+.nav-btn:hover{background:rgba(255,255,255,.09);color:white}
+.nav-btn.active{background:#e3f1e8;color:#244d37;box-shadow:none;font-weight:750}
+.nav-btn.active::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--sage);margin-left:-1px}
+.nav-icon{width:18px;display:inline-grid;place-items:center;font-size:16px;line-height:1}
+.sidebar-bottom{border-color:rgba(255,255,255,.15)}
+.offline{background:rgba(166,213,179,.12);border-color:rgba(166,213,179,.22);color:#c7e4cf;line-height:1.5}
+main{padding:28px clamp(18px,3.5vw,52px) 48px;max-width:1540px}
+.topbar{align-items:center;margin-bottom:25px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.date-title{font-family:var(--font);font-size:clamp(23px,2.7vw,31px);font-weight:760;letter-spacing:-1px}
+.eyebrow{font-size:10px;letter-spacing:1.45px;color:var(--sage)}
+.warm-sub{font-size:13px}
+.page-heading{margin:0 0 20px}
+.page-heading h1{font-family:var(--font);font-size:clamp(24px,2.4vw,30px);font-weight:750;letter-spacing:-.9px}
+.page-heading p{max-width:720px;line-height:1.6}
+.card{border-color:var(--line);box-shadow:var(--shadow);padding:19px}
+.card-head h3{font-size:14px}
+.card:hover{border-color:#d6e2d9}
+.metric{position:relative;overflow:hidden;padding:16px 17px}
+.metric::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:#a9b9ae}
+.metric.warm::before{background:#c47c43}
+.metric.sage::before{background:var(--sage)}
+.metric .metric-value{font-family:var(--font);font-size:27px;letter-spacing:-1px}
+.metric .metric-label{line-height:1.45}
+.tag{padding:4px 9px;font-size:10px;letter-spacing:.15px}
+.btn{border-radius:10px;font-size:12px}
+.btn.primary{background:var(--accent);box-shadow:0 4px 12px rgba(53,107,86,.16)}
+.btn.primary:hover{background:#285640}
+.btn.sage{background:#378163;border-color:#378163}
+.pill-tab{padding:8px 14px}
+.pill-tab.active{background:#2e6650;border-color:#2e6650}
+.period-bar{border-radius:14px;padding:10px 13px}
+.planner-date-control{border-radius:13px}
+.task{border-radius:11px;padding:10px 12px}
+.task .task-name{line-height:1.55}
+.task .tag{margin-left:4px}
+.cal-day{min-height:54px;border-radius:10px;padding:6px}
+.cal-grid{gap:5px}
+.day-chip{border-radius:12px}
+.excel-table{font-size:12px}
+.excel-table th{background:#eef4ef;color:#33463a}
+.excel-table td{line-height:1.5}
+.report-category{margin-top:12px}
+.report-category-heading{padding:8px 10px;border-radius:9px;background:#f5f8f5}
+.report-category-heading h4{color:var(--category-color,var(--sage))}
+.report-category.tone-task{--category-color:#476eaa}
+.report-category.tone-habit{--category-color:#328164}
+.report-category.tone-routine{--category-color:#a56c27}
+.report-category.tone-study{--category-color:#735ab0}
+.report-category.tone-mock{--category-color:#2d7081}
+.report-category.tone-revision{--category-color:#b04452}
+.report-category.tone-journal,.report-category.tone-memory{--category-color:#a05b77}
+.report-category.tone-checkin{--category-color:#567b61}
+.report-category.tone-goal{--category-color:#4a7195}
+.report-category.tone-reminder{--category-color:#ad6e27}
+.report-category.tone-intention{--category-color:#52786c}
+.report-category details>summary{cursor:pointer;list-style:none}
+.report-category details>summary::-webkit-details-marker{display:none}
+.report-category details>summary::after{content:"＋";color:var(--muted);font-weight:700}
+.report-category details[open]>summary::after{content:"−"}
+.subject-chip{display:inline-flex;align-items:center;border-radius:99px;background:#eeeafd;color:#66519a;font-size:10px;font-weight:700;padding:3px 8px;white-space:nowrap}
+.history-layout{grid-template-columns:minmax(230px,.75fr) minmax(0,1.65fr);gap:14px}
+.history-layout>.card{min-height:0}
+.history-list{max-height:42vh;overflow:auto;padding-right:4px;margin-top:8px}
+.history-preview{font-size:12px;max-height:60vh;overflow:auto;padding-right:4px}
+.history-day{border-radius:9px;padding:10px 9px;border-bottom:1px solid #edf1ed;color:var(--text);gap:8px}
+.history-day:hover,.history-day.selected{background:#edf5ef;color:var(--accent)}
+.history-day.selected{box-shadow:inset 3px 0 var(--sage)}
+.history-day span:last-child{font-size:18px;color:#8a9b8f}
+.history-checkin{margin-top:9px;padding:9px 10px;border-radius:9px;background:#f4f7f4;color:#455b4b}
+.history-insights{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.history-insight{min-width:0;background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px 14px;box-shadow:var(--shadow)}
+.history-insight small{display:block;font-size:9px;letter-spacing:.8px;color:var(--muted);font-weight:750;text-transform:uppercase}
+.history-insight strong{display:block;margin-top:5px;font-size:21px;letter-spacing:-.6px}
+.history-insight p{margin:2px 0 0;color:var(--muted);font-size:10px}
+.history-trend{grid-column:1/-1;display:grid;grid-template-columns:minmax(135px,.55fr) minmax(0,1.45fr);align-items:center;gap:14px;padding:10px 14px}
+.history-trend .bar-chart{height:74px;gap:7px;padding-top:4px}
+.history-trend .bar-wrap{gap:2px}
+.history-trend .bar{width:min(24px,70%)}
+.history-trend .bar-wrap small{font-size:9px}
+.history-trend .card-head{margin:0}
+.history-actions{position:sticky;bottom:-5px;background:rgba(255,255,255,.96);padding:9px 0 2px;z-index:1}
+.chart-grid{gap:13px}
+.chart-grid>.card{padding:16px}
+.chart-grid .card-head h3{font-size:13px}
+.chart-box{min-height:178px}
+.pie-svg{width:148px;height:148px}
+.bar-chart{height:150px}
+.line-svg{height:150px}
+.mood-grid{gap:9px}
+.mood{padding:12px 4px;background:#f8faf8}
+.mood.selected{background:var(--accent-soft)}
+.memory-item{padding:11px 0}
+input,select,textarea{background:#fbfcfb;border-radius:10px}
+:focus-visible{outline:3px solid rgba(53,107,86,.3);outline-offset:2px}
+.modal{border-radius:18px}
 
 @media print{
   body{background:#fff !important}
@@ -390,9 +471,49 @@ body.minimal-interface{background:var(--bg)}
   .mobile-menu{display:inline-grid}
   .chart-grid,.two-col,.three-col,.four-col{grid-template-columns:1fr}
 }
+@media(min-width:701px) and (max-width:960px){
+  .chart-grid,.two-col,.three-col,.four-col{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #areaSummaryGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:700px){
+  main{padding:18px 14px 88px}
+  .topbar{align-items:flex-start;gap:10px;margin-bottom:17px;padding-bottom:14px}
+  .topbar>div:first-child{gap:8px!important}
+  .top-actions{width:100%;padding-left:46px}
+  .sidebar,.sidebar.open{inset:auto 0 0;width:100%;height:auto;transform:none;padding:7px 8px calc(7px + env(safe-area-inset-bottom));gap:0;border-top:1px solid rgba(255,255,255,.12);box-shadow:0 -8px 28px rgba(20,40,28,.18)}
+  .sidebar .brand,.sidebar .profile-mini,.sidebar .nav-label,.sidebar .sidebar-bottom{display:none}
+  .sidebar>div:nth-child(3){width:100%}
+  .sidebar nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .nav-btn{justify-content:center;flex-direction:column;gap:2px;padding:7px 3px;font-size:10px}
+  .nav-icon{font-size:17px;width:auto}
+  .nav-btn.active::before{display:none}
+  .mobile-menu{display:none!important}
+  .history-insights{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .history-insight{padding:10px 11px}
+  .history-trend{grid-template-columns:1fr;gap:4px}
+  .history-layout{grid-template-columns:1fr}
+  .history-list{max-height:30vh}
+  .history-preview{max-height:55vh}
+  .card{padding:15px}
+  .four-col{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #areaSummaryGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .report-category .excel-table{min-width:0;table-layout:fixed;font-size:10px}
+  .report-category .excel-table th,.report-category .excel-table td{padding:7px 6px}
+  .report-category .excel-table th:nth-child(1){width:32%}
+  .report-category .excel-table th:nth-child(2){width:28%}
+  .report-category .excel-table th:nth-child(3){width:18%}
+  .report-category .excel-table th:nth-child(4){width:22%}
+  .report-category .subject-chip{font-size:9px;padding:2px 6px;margin-top:3px}
+  .period-bar{align-items:flex-start}
+  .period-controls{width:100%}
+  .planner-date-control input{min-width:0}
+  .cal-day{min-height:46px;padding:5px}
+  .cal-grid{gap:3px}
+  .chart-grid{grid-template-columns:1fr}
+}
 </style>
 </head>
-<body class="minimal-interface">
+<body>
 <div class="app">
 <aside class="sidebar" id="sidebar">
   <div class="brand">
@@ -409,10 +530,10 @@ body.minimal-interface{background:var(--bg)}
   <div>
     <div class="nav-label">YOUR SPACE</div>
     <nav>
-      <button class="nav-btn active" data-view="dashboard">Dashboard</button>
-      <button class="nav-btn" data-view="planner">Planning</button>
-      <button class="nav-btn" data-view="journal">Journal</button>
-      <button class="nav-btn" data-view="history">History</button>
+      <button class="nav-btn active" data-view="dashboard"><span class="nav-icon" aria-hidden="true">◫</span>Dashboard</button>
+      <button class="nav-btn" data-view="planner"><span class="nav-icon" aria-hidden="true">▦</span>Planning</button>
+      <button class="nav-btn" data-view="journal"><span class="nav-icon" aria-hidden="true">✎</span>Journal</button>
+      <button class="nav-btn" data-view="history"><span class="nav-icon" aria-hidden="true">◷</span>History</button>
     </nav>
   </div>
   <div class="sidebar-bottom">
@@ -886,7 +1007,7 @@ const formatNiceDate=(dateStr,opts={weekday:'long',month:'long',day:'numeric'})=
   new Date(dateStr+'T00:00:00').toLocaleDateString(undefined,opts);
 
 const AREAS=['Health','Study','Work','Finances','Home'];
-const AREA_COLORS={Health:'#74776f',Study:'#96988f',Work:'#4c5049',Finances:'#b6b7af',Home:'#d0d1ca',Routine:'#b4a38d'};
+const AREA_COLORS={Health:'#56a27d',Study:'#8b70c8',Work:'#5387b7',Finances:'#d29a46',Home:'#d47778',Routine:'#789184'};
 const subjectSets={
   JEE:['Physics','Chemistry','Maths'],
   NEET:['Physics','Chemistry','Biology'],
@@ -1069,6 +1190,16 @@ function setupWorkspaceLayout(){
       <div class="eyebrow">DAILY RECORDS</div>
       <h1>History</h1>
       <p>Open any day to read everything planned, completed, and recorded.</p>
+    </div>
+    <div class="history-insights">
+      <div class="history-insight"><small>Days in history</small><strong id="historyDaysTracked">0</strong><p>Across your workspace</p></div>
+      <div class="history-insight"><small>Completed this week</small><strong id="historyWeekDone">0</strong><p id="historyWeekTotal">of 0 tracked items</p></div>
+      <div class="history-insight"><small>Study this week</small><strong id="historyStudyTime">0m</strong><p>Logged focus time</p></div>
+      <div class="history-insight"><small>Categories</small><strong id="historyCategoryCount">0</strong><p>Types of activity</p></div>
+      <div class="history-insight history-trend">
+        <div><small>Last 7 days</small><strong style="font-size:14px;letter-spacing:0">Daily completions</strong></div>
+        <div class="bar-chart" id="historyTrendBox" role="img" aria-label="Daily completion trend for the last seven days"></div>
+      </div>
     </div>
     <div class="period-bar">
       <div class="period-controls">
@@ -1424,7 +1555,7 @@ function getDayPlanRows(date){
     status:record.routines&&record.routines[routine.id]?'Completed':'Pending',progressItem:true
   }));
   state.study.filter(session=>session.date===date).forEach(session=>rows.push({
-    date,category:'Study session',name:[session.subject,session.topic].filter(Boolean).join(' · '),
+    date,category:'Study session',name:session.topic||'Study session',subject:session.subject||'',
     area:'Study',target:[session.time,session.minutes+' min'].filter(Boolean).join(' · '),
     status:session.done===false?'Scheduled':'Completed',progressItem:true
   }));
@@ -1811,26 +1942,42 @@ function groupRowsByCategory(rows){
   });
   return [...groups.entries()];
 }
-function renderCategorizedTables(rows){
+function categoryTone(category){
+  const key=String(category||'').toLowerCase();
+  if(key.includes('habit'))return 'habit';
+  if(key.includes('routine'))return 'routine';
+  if(key.includes('study'))return 'study';
+  if(key.includes('mock'))return 'mock';
+  if(key.includes('revision'))return 'revision';
+  if(key.includes('journal'))return 'journal';
+  if(key.includes('memory'))return 'memory';
+  if(key.includes('check-in'))return 'checkin';
+  if(key.includes('goal'))return 'goal';
+  if(key.includes('reminder'))return 'reminder';
+  if(key.includes('intention'))return 'intention';
+  return 'task';
+}
+function renderCategorizedTables(rows,collapsible=false){
   const groups=groupRowsByCategory(rows);
   if(!groups.length)return '<div class="empty">No items recorded for this day.</div>';
-  return groups.map(([category,items])=>`
-    <section class="report-category">
-      <div class="report-category-heading"><h4>${safe(category)}</h4><span>${items.length} item${items.length===1?'':'s'}</span></div>
+  return groups.map(([category,items])=>{
+    const heading=`<div class="report-category-heading"><h4>${safe(category)}</h4><span>${items.length} item${items.length===1?'':'s'}</span></div>`;
+    const table=`
       <div class="sheet-wrap">
         <table class="excel-table">
           <thead><tr><th>Item</th><th>Details</th><th>Area</th><th>Status</th></tr></thead>
-          <tbody>${items.map(row=>`<tr><td><b>${safe(row.name)}</b></td><td>${safe(row.target)}</td><td>${safe(row.area)}</td><td>${safe(row.status)}</td></tr>`).join('')}</tbody>
+          <tbody>${items.map(row=>`<tr><td><b>${safe(row.name)}</b>${row.subject?`<span class="subject-chip">${safe(row.subject)}</span>`:''}</td><td>${safe(row.target)}</td><td>${safe(row.area)}</td><td>${safe(row.status)}</td></tr>`).join('')}</tbody>
         </table>
-      </div>
-    </section>`).join('');
+      </div>`;
+    return `<section class="report-category tone-${categoryTone(category)}">${collapsible?`<details><summary>${heading}</summary>${table}</details>`:`${heading}${table}`}</section>`;
+  }).join('');
 }
 function downloadCategoryExcel(filename,rows,title){
   const tables=groupRowsByCategory(rows).map(([category,items])=>`
     <h3>${safe(category)}</h3>
     <table border="1" cellspacing="0" cellpadding="6">
-      <tr style="background:#30302d;color:#ffffff;font-weight:bold"><th>Date</th><th>Item</th><th>Details</th><th>Area</th><th>Status</th></tr>
-      ${items.map(row=>`<tr><td>${safe(row.date)}</td><td>${safe(row.name)}</td><td>${safe(row.target)}</td><td>${safe(row.area)}</td><td>${safe(row.status)}</td></tr>`).join('')}
+      <tr style="background:#30302d;color:#ffffff;font-weight:bold"><th>Date</th><th>Item</th><th>Subject</th><th>Details</th><th>Area</th><th>Status</th></tr>
+      ${items.map(row=>`<tr><td>${safe(row.date)}</td><td>${safe(row.name)}</td><td>${safe(row.subject||'')}</td><td>${safe(row.target)}</td><td>${safe(row.area)}</td><td>${safe(row.status)}</td></tr>`).join('')}
     </table>`).join('');
   const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"></head><body><h2>${safe(title)}</h2>${tables||'<p>No items recorded for this day.</p>'}</body></html>`;
   const blob=new Blob([html],{type:'application/vnd.ms-excel'});
@@ -1880,25 +2027,43 @@ function showHistoryDate(date){
   $('#historyDayPreview').innerHTML=`
     <div class="tiny muted">${locked(date)?'Read-only':date===today()?'In progress':'Planned'} · ${completed} completed of ${tracked} tracked items</div>
     ${record.mood||record.energy?`<div class="history-checkin"><b>Check-in</b> · ${safe(record.mood||'No mood recorded')}${record.energy?' · '+safe(record.energy)+' energy':''}</div>`:''}
-    ${renderCategorizedTables(rows)}
+    ${renderCategorizedTables(rows,true)}
     <div class="history-actions"><button class="btn sm primary" onclick="openReport('${date}')">Open daily report</button><button class="btn sm sage" onclick="downloadDayExcel('${date}')">Download Excel</button><button class="btn sm" onclick="printDayReport('${date}')">Print / PDF</button></div>`;
+  $$('#historyList .history-day').forEach(button=>button.classList.toggle('selected',button.dataset.date===date));
 }
 function renderHistory(){
   const dates=getHistoryDates();
+  const weekDates=Array.from({length:7},(_,index)=>addDays(today(),index-6));
+  const weekRows=weekDates.flatMap(getDayPlanRows);
+  const weekTracked=weekRows.filter(row=>row.progressItem);
+  const weekDone=weekTracked.filter(row=>row.status==='Completed').length;
+  const weekMinutes=state.study.filter(session=>weekDates.includes(session.date)&&session.done!==false).reduce((total,session)=>total+session.minutes,0);
+  const categories=new Set(dates.flatMap(date=>getDayPlanRows(date).map(row=>row.category)));
+  $('#historyDaysTracked').textContent=dates.length;
+  $('#historyWeekDone').textContent=weekDone;
+  $('#historyWeekTotal').textContent='of '+weekTracked.length+' tracked items';
+  $('#historyStudyTime').textContent=weekMinutes>=60?Math.floor(weekMinutes/60)+'h '+weekMinutes%60+'m':weekMinutes+'m';
+  $('#historyCategoryCount').textContent=categories.size;
+  const maxDone=Math.max(1,...weekDates.map(date=>getDayPlanRows(date).filter(row=>row.progressItem&&row.status==='Completed').length));
+  $('#historyTrendBox').innerHTML=weekDates.map(date=>{
+    const completed=getDayPlanRows(date).filter(row=>row.progressItem&&row.status==='Completed').length;
+    const label=new Date(date+'T00:00:00').toLocaleDateString(undefined,{weekday:'short'});
+    return `<div class="bar-wrap" title="${safe(formatNiceDate(date,{weekday:'long',month:'short',day:'numeric'}))}: ${completed} completed"><div class="bar sage" style="height:${Math.max(5,Math.round(completed/maxDone*100))}%"></div><small>${safe(label)}</small></div>`;
+  }).join('');
   const query=$('#historySearch').value.trim().toLowerCase();
   const filtered=dates.filter(date=>{
     if(!query)return true;
-    const content=[date,formatNiceDate(date,{weekday:'long',month:'long',day:'numeric',year:'numeric'}),...getDayPlanRows(date).flatMap(row=>[row.name,row.category,row.target,row.status])].join(' ').toLowerCase();
+    const content=[date,formatNiceDate(date,{weekday:'long',month:'long',day:'numeric',year:'numeric'}),...getDayPlanRows(date).flatMap(row=>[row.name,row.subject,row.category,row.target,row.status])].join(' ').toLowerCase();
     return content.includes(query);
   });
   $('#historyCount').textContent=filtered.length+' day'+(filtered.length===1?'':'s');
   $('#historyList').innerHTML=filtered.map(date=>`
-    <button class="history-day" onclick="showHistoryDate('${date}')">
-      <span><b>${formatNiceDate(date,{weekday:'short',month:'short',day:'numeric',year:'numeric'})}</b><small>${getDayPlanRows(date).filter(row=>row.progressItem).length} planned items</small></span>
+    <button class="history-day" data-date="${date}" onclick="showHistoryDate('${date}')">
+      <span><b>${formatNiceDate(date,{weekday:'short',month:'short',day:'numeric',year:'numeric'})}</b><small>${getDayPlanRows(date).length} records · ${getDayPlanRows(date).filter(row=>row.progressItem&&row.status==='Completed').length} done</small></span>
       <span aria-hidden="true">›</span>
     </button>`).join('')||'<div class="empty">No matching days found.</div>';
   if(!$('#historyDate').value)$('#historyDate').value=today();
-  showHistoryDate($('#historyDate').value);
+  showHistoryDate(filtered.includes($('#historyDate').value)?$('#historyDate').value:(filtered[0]||$('#historyDate').value));
 }
 function printDayReport(date){
   openReport(date);
