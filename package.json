@@ -1,0 +1,64 @@
+{
+  "name": "dayforge-planner",
+  "version": "1.0.0",
+  "description": "Dayforge offline personal planner",
+  "private": true,
+  "author": "Dayforge",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "icons:generate": "node scripts/generate-icons.js",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win nsis",
+    "dist:win:portable": "electron-builder --win portable",
+    "dist:all": "electron-builder --win nsis --mac dmg --linux AppImage",
+    "dist:mac": "electron-builder --mac dmg",
+    "dist:linux": "electron-builder --linux AppImage"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "sharp": "^0.35.6"
+  },
+  "build": {
+    "appId": "com.dayforge.planner",
+    "productName": "Dayforge",
+    "artifactName": "Dayforge-${version}-${arch}.${ext}",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "dayforge_plus_offline_planner-v3.html",
+      "Dayforge Logo.png",
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "mac": {
+      "icon": "build/icon.png",
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.productivity"
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "target": [
+        "AppImage"
+      ],
+      "category": "Utility"
+    }
+  }
+}

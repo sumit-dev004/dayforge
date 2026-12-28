@@ -1403,7 +1403,7 @@ function normalizeState(data){
   return normalized;
 }
 
-let state, stateLoadWarning='', rawSavedData=null;
+let state, stateLoadWarning='', rawSavedData=null, desktopStorageFailed=false, desktopSaveWarningShown=false;
 let dataFileHandle=null, dataFileStatus='browser', dataFileWriteQueue=Promise.resolve();
 try{
   rawSavedData=localStorage.getItem('dayforge-v4-data')||localStorage.getItem('dayforge-v3-data');
@@ -1505,6 +1505,13 @@ async function writeDataFile(handle,text){
 function renderDataFileStatus(){
   const status=$('#dataFileStatus');
   const supported=typeof window.showSaveFilePicker==='function'&&!!window.indexedDB;
+  if(window.dayforgeDesktop&&window.dayforgeDesktop.isDesktop){
+    $('#connectDataFileBtn').hidden=true;
+    $('#disconnectDataFileBtn').hidden=true;
+    $('#dataFileFallback').hidden=true;
+    status.textContent='Your planner is saved automatically to a local JSON data file on this device.';
+    return;
+  }
   $('#connectDataFileBtn').hidden=!supported;
   $('#disconnectDataFileBtn').hidden=!supported||!dataFileHandle;
   $('#dataFileFallback').hidden=supported;
@@ -1645,6 +1652,17 @@ function save(){
     notify('Browser storage is full; saving to the connected local file.');
   }
   queueDataFileWrite(fileText);
+  if(window.dayforgeDesktop&&window.dayforgeDesktop.isDesktop&&!desktopStorageFailed){
+    window.dayforgeDesktop.saveData(fileText).then(()=>{
+      desktopSaveWarningShown=false;
+    }).catch(error=>{
+      console.error('Could not save the Dayforge desktop data file:',error);
+      if(!desktopSaveWarningShown){
+        notify('Could not save the local data file. Your browser copy remains available; export a backup.');
+        desktopSaveWarningShown=true;
+      }
+    });
+  }
   return true;
 }
 function refreshCurrentSnapshots(){
@@ -3342,6 +3360,18 @@ $('#emailSetting').value=state.profile.email||'';
 $('#classSetting').value=state.profile.class;
 
 async function initializeApp(){
+  if(window.dayforgeDesktop&&window.dayforgeDesktop.isDesktop){
+    try{
+      const desktopData=await window.dayforgeDesktop.loadData();
+      if(desktopData)state=normalizeState(desktopData);
+      else await window.dayforgeDesktop.saveData(JSON.stringify(state,null,2));
+      localStorage.setItem('dayforge-v4-data',JSON.stringify(state));
+    }catch(error){
+      desktopStorageFailed=true;
+      stateLoadWarning='The local Dayforge data file could not be read or initialized. Changes are kept in app storage; export a backup before closing.';
+      console.error('Could not initialize the Dayforge desktop data file:',error);
+    }
+  }
   if(typeof window.showSaveFilePicker==='function'&&window.indexedDB){
     try{await restoreConnectedDataFile()}
     catch(error){

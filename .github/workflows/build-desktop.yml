@@ -1,0 +1,57 @@
+name: Build Dayforge desktop apps
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: win
+            artifact: dayforge-windows
+          - os: macos-latest
+            target: mac
+            artifact: dayforge-macos
+          - os: ubuntu-latest
+            target: linux
+            artifact: dayforge-linux
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Windows installer
+        if: matrix.target == 'win'
+        run: npm run dist:win
+
+      - name: Build macOS disk image
+        if: matrix.target == 'mac'
+        run: npm run dist:mac
+
+      - name: Build Linux AppImage
+        if: matrix.target == 'linux'
+        run: npm run dist:linux
+
+      - name: Upload desktop package
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: dist/*
+          if-no-files-found: error
