@@ -366,10 +366,16 @@ input:focus,select:focus,textarea:focus{
 #reportModalBody{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:18px clamp(16px,2vw,28px) 28px}
 .daily-report-title{margin:0 0 5px;font-size:24px;letter-spacing:-.7px}
 .daily-report-meta{margin-bottom:16px;color:var(--muted);font-size:12px;line-height:1.6}
-.agenda-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:17px}
+.agenda-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:17px}
 .agenda-summary-card{min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#f8f8f8}
 .agenda-summary-card b{display:block;font-size:19px;line-height:1.2}
 .agenda-summary-card span{display:block;margin-top:4px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.45px;text-transform:uppercase}
+.agenda-section{margin-top:20px}
+.agenda-section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+.agenda-section-heading h3{margin:0;font-size:15px}
+.agenda-section-heading p{margin:3px 0 0;color:var(--muted);font-size:11px}
+.agenda-separated-section{padding-top:18px;border-top:2px solid #e8e8e8}
+.agenda-separated-section .agenda-section-heading{align-items:flex-start}
 .agenda-list{display:grid;gap:9px}
 .agenda-item{--agenda-color:#476eaa;display:grid;grid-template-columns:74px minmax(0,1fr) auto;align-items:center;gap:13px;padding:12px 14px;border:1px solid var(--line);border-left:3px solid var(--agenda-color);border-radius:12px;background:#fff}
 .agenda-item.tone-habit{--agenda-color:#328164}
@@ -658,6 +664,7 @@ body.app-ready .launch-screen{display:none!important}
   #reportModalBody{padding:14px 12px 20px}
   .daily-report-title{font-size:20px}
   .agenda-summary{gap:6px}
+  .agenda-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
   .agenda-summary-card{padding:9px 8px}
   .agenda-summary-card b{font-size:16px}
   .agenda-summary-card span{font-size:9px}
@@ -2552,39 +2559,51 @@ function sortAgendaRows(rows){
     return timeA.localeCompare(timeB)||a.index-b.index;
   }).map(entry=>entry.row);
 }
+function renderAgendaItem(row,date,readOnly){
+  const validTime=/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(row.time||'');
+  const timeLabel=validTime?row.time:row.statusType==='task'||row.statusType==='habit'?'Flexible':row.statusType==='study'?'Unscheduled':'—';
+  let detail=String(row.target||'');
+  if(row.time&&detail.startsWith(row.time))detail=detail.slice(row.time.length).replace(/^\s*[·|]\s*/,'').trim();
+  if(row.statusType==='task'&&!row.time)detail='';
+  const statusButton=row.statusEditable
+    ?readOnly?'<span class="agenda-readonly">Read only</span>':`<button class="btn sm agenda-toggle" type="button" data-report-status data-status-type="${safe(row.statusType)}" data-status-id="${safe(String(row.statusId===undefined?'':row.statusId))}" data-date="${safe(date)}" aria-label="${row.status==='Completed'?'Mark pending':'Mark completed'}: ${safe(row.name)}">${row.status==='Completed'?'Mark pending':'Mark completed'}</button>`
+    :'';
+  const photo=safeImageDataUrl(row.photo)?`<img class="agenda-photo" src="${safe(row.photo)}" alt="${safe(row.name)}">`:'';
+  return `<article class="agenda-item tone-${categoryTone(row.category)}">
+    <div class="agenda-time">${safe(timeLabel)}</div>
+    <div class="agenda-content">
+      <div class="agenda-item-heading"><span class="agenda-category">${safe(row.category)}</span><strong>${safe(row.name)}</strong>${row.subject?`<span class="subject-chip">${safe(row.subject)}</span>`:''}</div>
+      ${detail?`<div class="agenda-detail">${safe(detail)}</div>`:''}
+      <div class="agenda-detail">${safe(row.area||'General')}${row.statusType==='study'&&row.target.includes('min')&&!detail?` · ${safe(row.target)}`:''}</div>
+      ${photo}
+    </div>
+    <div class="agenda-status"><span class="agenda-status-label ${row.status==='Completed'?'is-complete':''}">${safe(row.status)}</span>${statusButton}</div>
+  </article>`;
+}
 function renderDailyAgenda(rows,date,readOnly){
-  const tracked=rows.filter(row=>row.progressItem);
+  const journalCategories=new Set(['Check-in','Day intention','Journal','Memory']);
+  const scheduleRows=rows.filter(row=>!journalCategories.has(row.category));
+  const journalRows=rows.filter(row=>journalCategories.has(row.category));
+  const tracked=scheduleRows.filter(row=>row.progressItem);
   const completed=tracked.filter(row=>row.status==='Completed').length;
   const studyMinutes=state.study.filter(session=>session.date===date).reduce((total,session)=>total+(Number(session.minutes)||0),0);
   const formattedStudy=studyMinutes>=60?Math.floor(studyMinutes/60)+'h '+studyMinutes%60+'m':studyMinutes+'m';
-  const timeline=sortAgendaRows(rows);
-  const items=timeline.map(row=>{
-    const validTime=/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(row.time||'');
-    const timeLabel=validTime?row.time:row.statusType==='task'||row.statusType==='habit'?'Flexible':row.statusType==='study'?'Unscheduled':'—';
-    let detail=String(row.target||'');
-    if(row.time&&detail.startsWith(row.time))detail=detail.slice(row.time.length).replace(/^\s*[·|]\s*/,'').trim();
-    if(row.statusType==='task'&&!row.time)detail='';
-    const statusButton=row.statusEditable
-      ?readOnly?'<span class="agenda-readonly">Read only</span>':`<button class="btn sm agenda-toggle" type="button" data-report-status data-status-type="${safe(row.statusType)}" data-status-id="${safe(String(row.statusId===undefined?'':row.statusId))}" data-date="${safe(date)}" aria-label="${row.status==='Completed'?'Mark pending':'Mark completed'}: ${safe(row.name)}">${row.status==='Completed'?'Mark pending':'Mark completed'}</button>`
-      :'<span class="agenda-readonly">—</span>';
-    const photo=safeImageDataUrl(row.photo)?`<img class="agenda-photo" src="${safe(row.photo)}" alt="${safe(row.name)}">`:'';
-    return `<article class="agenda-item tone-${categoryTone(row.category)}">
-      <div class="agenda-time">${safe(timeLabel)}</div>
-      <div class="agenda-content">
-        <div class="agenda-item-heading"><span class="agenda-category">${safe(row.category)}</span><strong>${safe(row.name)}</strong>${row.subject?`<span class="subject-chip">${safe(row.subject)}</span>`:''}</div>
-        ${detail?`<div class="agenda-detail">${safe(detail)}</div>`:''}
-        <div class="agenda-detail">${safe(row.area||'General')}${row.statusType==='study'&&row.target.includes('min')&&!detail?` · ${safe(row.target)}`:''}</div>
-        ${photo}
-      </div>
-      <div class="agenda-status"><span class="agenda-status-label ${row.status==='Completed'?'is-complete':''}">${safe(row.status)}</span>${statusButton}</div>
-    </article>`;
-  }).join('');
+  const scheduleItems=sortAgendaRows(scheduleRows).map(row=>renderAgendaItem(row,date,readOnly)).join('');
+  const journalItems=sortAgendaRows(journalRows).map(row=>renderAgendaItem(row,date,readOnly)).join('');
   return `<div class="agenda-summary">
       <div class="agenda-summary-card"><b>${completed}<span style="display:inline;font:inherit;color:var(--muted)"> / ${tracked.length}</span></b><span>Items completed</span></div>
-      <div class="agenda-summary-card"><b>${rows.length}</b><span>Day records</span></div>
+      <div class="agenda-summary-card"><b>${scheduleRows.length}</b><span>Schedule items</span></div>
+      <div class="agenda-summary-card"><b>${journalRows.length}</b><span>Journal records</span></div>
       <div class="agenda-summary-card"><b>${safe(formattedStudy)}</b><span>Study time</span></div>
     </div>
-    <div class="agenda-list">${items||'<div class="empty">Nothing is recorded for this day yet. Add tasks, routines, or study sessions from Planning.</div>'}</div>`;
+    <section class="agenda-section" aria-labelledby="reportScheduleTitle">
+      <div class="agenda-section-heading"><div><h3 id="reportScheduleTitle">Day schedule</h3><p>Scheduled and tracked activities in time order.</p></div><span class="tag">${scheduleRows.length} items</span></div>
+      <div class="agenda-list">${scheduleItems||'<div class="empty">Nothing is scheduled for this day yet.</div>'}</div>
+    </section>
+    <section class="agenda-section agenda-separated-section" aria-labelledby="reportJournalTitle">
+      <div class="agenda-section-heading"><div><h3 id="reportJournalTitle">Journal & memories</h3><p>Personal reflections and saved moments are kept separate from your schedule.</p></div><span class="tag">${journalRows.length} entries</span></div>
+      <div class="agenda-list">${journalItems||'<div class="empty">No journal entries, check-ins, or memories recorded for this day.</div>'}</div>
+    </section>`;
 }
 let reportReturnFocus=null;
 function openReport(d){

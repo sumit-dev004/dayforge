@@ -9,7 +9,7 @@ Dayforge is an offline-first planner that runs locally in a browser.
 - Date-based task, habit, routine, and study-session planning
 - Read-only past days to preserve completed records
 - Goals, reminders, syllabus topics, mock tests, and revision notes
-- Near-full-screen daily timelines ordered by time, with status controls for tasks, habits, routines, and study sessions; archived days remain read-only
+- Near-full-screen daily reports with a time-ordered schedule and a separate Journal & Memories section; status controls remain available for scheduled activities
 - Category-separated report and history tables for plans, progress, check-ins, and journal entries
 - Searchable day history with Excel and print/PDF exports
 - Journal check-ins, reflection summaries, searchable memory cards, and photo previews
